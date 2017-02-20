@@ -10,7 +10,8 @@ LetterPoker = (function () {
     gameController,
     view,
     input,
-    model;
+    model,
+    players = [];
 
   function onGameStarted() {
    
@@ -29,9 +30,8 @@ LetterPoker = (function () {
 
  
 
-  function init() {
-    //var testButton = document.getElementsByClassName(">><<")[0],
-    //testButton2 = document.getElementsByClassName("button)[0];
+  function init(numberOfPlayers) {
+   
     
    
     gameController = new LetterPoker.GameController()
@@ -41,8 +41,13 @@ LetterPoker = (function () {
 
     model = new LetterPoker.Model();
     view = new LetterPoker.GameView();
-      console.log(model.drawLetter());
-   
+      for (var i = 0; i < numberOfPlayers; i++){
+          var p = new LetterPoker.Player(i+1);
+          p.setHand(model.drawLetter(),model.drawLetter());
+          players.push(p);
+      }
+
+      
   }
 
   that.init = init;

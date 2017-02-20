@@ -15,8 +15,9 @@ LetterPoker.Model = function () {
     
     function drawLetter(){
         var r = Math.floor((Math.random() * letterStack.length));
+        var c = letterStack.charAt(r)
         letterStack = letterStack.slice(0, r) + letterStack.slice(r+1);
-        return r;
+        return c;
     }
 
     function getScoreForChar(char){

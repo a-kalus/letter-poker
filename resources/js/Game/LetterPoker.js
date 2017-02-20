@@ -13,7 +13,7 @@ LetterPoker = (function () {
     model;
 
   function onGameStarted() {
-    
+   
   }
 
  
@@ -41,7 +41,7 @@ LetterPoker = (function () {
 
     model = new LetterPoker.Model();
     view = new LetterPoker.GameView();
-
+      console.log(model.drawLetter());
    
   }
 

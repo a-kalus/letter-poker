@@ -15,7 +15,7 @@ LetterPoker.GameController = function (leaveGame, raise, check, fold) {
     raise.addEventListener("click", onRaise);
     check.addEventListener("click", onCheck);
     fold.addEventListener("click", onFold);
-    leaveGame.addEventListener("click", onLeaveGame);
+    //leaveGame.addEventListener("click", onLeaveGame);
   }
 
   function onStartButtonClicked() {

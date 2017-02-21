@@ -10,7 +10,8 @@ LetterPoker = (function () {
     gameController,
     view,
     input,
-    model;
+    model,
+    raiseAmount;
 
   function onGameStarted() {
     preFlop();
@@ -53,7 +54,11 @@ LetterPoker = (function () {
   }
   
   function onRaiseClicked(){
-      model.onRaise();
+      raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
+      if(raiseAmount >0){
+        model.onRaise(raiseAmount);
+      }
+      else{ alert("no Raise");}
   }
   
   function onFoldClicked(){
@@ -68,7 +73,7 @@ LetterPoker = (function () {
 
 
 
-    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[0], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
+    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
 
     gameController.init();
     gameController.setGameStartedListener(onGameStarted);

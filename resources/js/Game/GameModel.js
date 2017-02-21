@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.Model = function () {
+LetterPoker.GameModel = function () {
   "use strict";
   var that = {},
     letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ__",
@@ -12,7 +12,10 @@ LetterPoker.Model = function () {
 	FIVE_POINT_CHARS = "K",
 	EIGHT_POINT_CHARS = "JX",
 	TEN_POINT_CHARS = "QZ",
-		community = Array(5);
+    community = Array(5),
+    players =[],
+    currentPlayer,
+      blind = 10;
 
     function drawLetter(){
         var r = Math.floor((Math.random() * letterStack.length));
@@ -26,6 +29,14 @@ LetterPoker.Model = function () {
         community[i] = drawLetter();
       }
     }
+    function initPlayers (numberOfPlayers){
+         for (var i = 0; i < numberOfPlayers; i++){
+          var p = new LetterPoker.GameModel.Player(i+1);
+          p.setHand(drawLetter(),drawLetter());
+          players.push(p);
+      }
+        
+    };
 
 		function getCommunity(){
 			return community;
@@ -56,7 +67,8 @@ LetterPoker.Model = function () {
 		return 0;
         
     }
-
+    that.players = players
+    that.initPlayers = initPlayers;
     that.drawLetter = drawLetter;
 		that.setCommunity = setCommunity;
 		that.getCommunity = getCommunity;

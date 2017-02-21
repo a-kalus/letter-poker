@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameController = function () {
+LetterPoker.GameController = function (leaveGame, raise, check, fold) {
   "use strict";
   var that = {},
     onRaiseClicked,
@@ -12,10 +12,10 @@ LetterPoker.GameController = function () {
   
 
   function init() {
-    document.getElementsByClassName("btn btn-primary")[1].addEventListener("click", onRaise);
-    document.getElementsByClassName("btn btn-primary")[2].addEventListener("click", onCheck);
-    document.getElementsByClassName("btn btn-primary")[3].addEventListener("click", onFold);
-    document.getElementsByClassName("btn btn-primary")[0].addEventListener("click", onLeaveGame);
+    raise.addEventListener("click", onRaise);
+    check.addEventListener("click", onCheck);
+    fold.addEventListener("click", onFold);
+    leaveGame.addEventListener("click", onLeaveGame);
   }
 
   function onStartButtonClicked() {

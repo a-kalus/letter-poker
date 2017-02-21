@@ -19,15 +19,15 @@ LetterPoker = (function () {
     //turn();
   }
 
- 
+
   function lookUpWord() {
     if (LetterPoker.DataProvider.entryExists()) {
      //calculate wordValue
-     
+
     } else {
       //wordValue = 0;
     }
-   
+
   }
 
  function preFlop(){
@@ -46,13 +46,21 @@ LetterPoker = (function () {
   function river(){
     view.onRiver(model.getCommunity());
   }
+  
+  function onCheckClicked(){}
+  
+  function onRaiseClicked(){}
+  
+  function onFoldClicked(){}
+  
+  function onLeaveGameClicked(){}
 
   function init(numberOfPlayers) {
-   
-    
-   
-    gameController = new LetterPoker.GameController()
-    
+
+
+
+    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-primary")[1], document.getElementsByClassName("btn btn-primary")[2], document.getElementsByClassName("btn btn-primary")[3]);
+
     gameController.init();
     gameController.setGameStartedListener(onGameStarted);
 
@@ -60,11 +68,15 @@ LetterPoker = (function () {
     model.initPlayers(numberOfPlayers);
     //console.log(model.players[1].getHand()[1])
     view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
-    
 
-   
+    gameController.setOnCheckListener(onCheckClicked);
+    gameController.setOnRaiseListener(onRaiseClicked);
+    gameController.setOnFoldListener(onFoldClicked);
+    gameController.setOnLeaveGameListener(onLeaveGameClicked);
 
-   
+
+
+
     onGameStarted();
 
       

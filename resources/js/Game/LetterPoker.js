@@ -32,7 +32,7 @@ LetterPoker = (function () {
 
  function preFlop(){
    model.setCommunity();
-   view.onHand(model.players[0].getHand());
+   view.onHand(model.getCurrentPlayer().getHand());
  }
 
   function flop(){

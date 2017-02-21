@@ -6,19 +6,19 @@ LetterPoker.GameView = function (communityStackView, handView) {
   var that = {};
 
 
-  function onPreflop(community){
+  function onFlop(community){
     for(var i=0; i<= 2; i++){
       communityStackView[i].innerHTML = community[i];
       communityStackView[i].style.visibility = "visible";
     }
   }
 
-  function onFlop(community){
+  function onTurn(community){
     communityStackView[3].innerHTML = community[3];
     communityStackView[3].style.visibility = "visible";
   }
 
-  function onTurn(community){
+  function onRiver(community){
     communityStackView[4].innerHTML = community[4];
     communityStackView[4].style.visibility = "visible";
   }
@@ -31,7 +31,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
     
 
   that.onHand = onHand;
-  that.onPreflop = onPreflop;
+  that.onRiver = onRiver;
   that.onFlop = onFlop;
   that.onTurn = onTurn;
   return that;

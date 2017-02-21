@@ -14,8 +14,8 @@ LetterPoker = (function () {
     players = [];
 
   function onGameStarted() {
-    view.onHand(players[0].getHand());
     preFlop();
+    //Flop();
     //flop();
     //turn();
   }
@@ -32,8 +32,8 @@ LetterPoker = (function () {
   }
 
  function preFlop(){
-     model.setCommunity();
-     view.onPreflop(model.getCommunity());
+   model.setCommunity();
+   view.onHand(players[0].getHand());
  }
 
   function flop(){
@@ -42,6 +42,10 @@ LetterPoker = (function () {
 
   function turn(){
     view.onTurn(model.getCommunity());
+  }
+
+  function river(){
+    view.onRiver(model.getCommunity());
   }
 
   function init(numberOfPlayers) {

@@ -14,7 +14,7 @@ LetterPoker = (function () {
     players = [];
 
   function onGameStarted() {
-   
+   preFlop();
   }
 
  
@@ -28,7 +28,10 @@ LetterPoker = (function () {
    
   }
 
- 
+ function preFlop(){
+     model.setCommunity();
+     
+ }
 
   function init(numberOfPlayers) {
    
@@ -40,9 +43,12 @@ LetterPoker = (function () {
     gameController.setGameStartedListener(onGameStarted);
 
     model = new LetterPoker.Model();
-    view = new LetterPoker.GameView();
-    model.setCommunity();
-    console.log(model.getCommunity());
+    
+    view = new LetterPoker.GameView(document.getElementsByClassName("community"));
+    
+  onGameStarted();
+   
+      //initPLayers
     for (var i = 0; i < numberOfPlayers; i++){
           var p = new LetterPoker.Player(i+1);
           p.setHand(model.drawLetter(),model.drawLetter());

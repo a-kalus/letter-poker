@@ -1,13 +1,15 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameView = function () {
+LetterPoker.GameView = function (communityStackView) {
   "use strict";
   var that = {},
-    communityStack = document.getElementsByClassName("community");
+    communityStack = communityStackView;
   
-
-
+    function onPreflop(){
+        
+        
+    }
     
 
   return that;

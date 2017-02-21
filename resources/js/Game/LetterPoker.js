@@ -15,6 +15,8 @@ LetterPoker = (function () {
 
   function onGameStarted() {
    preFlop();
+    flop();
+    turn();
   }
 
  
@@ -30,8 +32,16 @@ LetterPoker = (function () {
 
  function preFlop(){
      model.setCommunity();
-     
+     view.onPreflop(model.getCommunity());
  }
+
+  function flop(){
+    view.onFlop(model.getCommunity());
+  }
+
+  function turn(){
+    view.onTurn(model.getCommunity());
+  }
 
   function init(numberOfPlayers) {
    

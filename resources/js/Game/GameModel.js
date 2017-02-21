@@ -37,21 +37,43 @@ LetterPoker.GameModel = function () {
             players.push(p);
 
         }
-        
+
         currentPlayerIndex = 0;
-       
+
     }
 
-    function nextPlayer() {
-        if (currentPlayerIndex < players.length) {
-            currentPlayerIndex ++;
+    function nextPlayer(playersIn) {
+        if (currentPlayerIndex < players.length - 1) {
+
+            currentPlayerIndex++;
+
         } else {
             currentPlayerIndex = 0;
         }
+
+        if (players[currentPlayerIndex].getIfOut() == true) {
+
+            if (playersIn != 0) {
+                console.log("Player " + currentPlayerIndex + " must be skipped!")
+                nextPlayer(playersIn - 1);
+            } else {
+                console.log("No player is in!")
+            }
+        }
+
     }
-    function getCurrentPlayer(){
-        return players[currentPlayerIndex]
+
+    function getCurrentPlayer() {
+        return players[currentPlayerIndex];
     }
+
+    function onFold() {
+        players[currentPlayerIndex].setOut();
+        console.log("Player " + currentPlayerIndex + " is out!")
+        nextPlayer(players.length);
+        console.log("Player " + currentPlayerIndex + " is on turn")
+    }
+
     function getCommunity() {
         return community;
     }
@@ -87,5 +109,6 @@ LetterPoker.GameModel = function () {
     that.setCommunity = setCommunity;
     that.getCommunity = getCommunity;
     that.getCurrentPlayer = getCurrentPlayer;
+    that.onFold = onFold
     return that;
 };

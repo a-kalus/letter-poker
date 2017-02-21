@@ -7,6 +7,7 @@ LetterPoker.GameModel.Player = function (number) {
       chipstack=0,
       id="Player_"+number,
       hand= new Array(2),
+      out=false,
     
       States ={
           undecided:0,
@@ -21,13 +22,22 @@ LetterPoker.GameModel.Player = function (number) {
         hand[1]=c2;
     }
     
+    function setOut(){
+        out = true;
+    }
   
     function getHand(){
         return hand;
     }
+    
+    function getIfOut(){
+        return out;
+    }
 
     that.States=States
     that.state = state
+    that.setOut = setOut
+    that.getIfOut = getIfOut
     that.setHand = setHand
     that.getHand = getHand
   return that;

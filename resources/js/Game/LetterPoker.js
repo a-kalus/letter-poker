@@ -51,7 +51,9 @@ LetterPoker = (function () {
   
   function onRaiseClicked(){}
   
-  function onFoldClicked(){}
+  function onFoldClicked(){
+      model.onFold();
+  }
   
   function onLeaveGameClicked(){}
 
@@ -66,7 +68,7 @@ LetterPoker = (function () {
 
     model = new LetterPoker.GameModel();
     model.initPlayers(numberOfPlayers);
-    //console.log(model.players[1].getHand()[1])
+   
     view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
 
     gameController.setOnCheckListener(onCheckClicked);

@@ -49,19 +49,15 @@ LetterPoker = (function () {
   }
   
   function onCheckClicked(){
-    console.log("as");
   }
   
   function onRaiseClicked(){
-    console.log("as");
   }
   
   function onFoldClicked(){
-    console.log("as");
   }
   
   function onLeaveGameClicked(){
-    console.log("as");
   }
 
   function init(numberOfPlayers) {

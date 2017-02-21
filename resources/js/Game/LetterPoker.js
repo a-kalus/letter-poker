@@ -13,7 +13,7 @@ LetterPoker = (function () {
         model;
 
     function onGameStarted() {
-        preFlop();
+        //preFlop();
         //flop();
         //turn();
         //river();
@@ -32,23 +32,23 @@ LetterPoker = (function () {
     }
 
     function preFlop() {
-        model.preFlop();
+       
         
         view.onHand(model.getCurrentPlayer().getHand());
     }
 
     function flop() {
-        model.flop();
+       
         view.onFlop(model.getCommunity());
     }
 
     function turn() {
-        model.turn();
+        
         view.onTurn(model.getCommunity());
     }
 
     function river() {
-        model.river();
+
         view.onRiver(model.getCommunity());
     }
 
@@ -77,7 +77,7 @@ LetterPoker = (function () {
         gameController.setGameStartedListener(onGameStarted);
 
         model = new LetterPoker.GameModel();
-        model.initPlayers(numberOfPlayers);
+        
 
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
 
@@ -86,11 +86,13 @@ LetterPoker = (function () {
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
 
+        model.setOnPreFlopListener(preFlop);
+        model.setOnFlopListener(flop);
+        model.setOnTurnListener(turn);
+        model.setOnRiverListener(river);
 
-
-
-        onGameStarted();
-
+        //onGameStarted();
+        model.startGame(numberOfPlayers);
 
     }
 

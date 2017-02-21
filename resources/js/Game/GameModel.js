@@ -17,8 +17,18 @@ LetterPoker.GameModel = function () {
         currentPlayerIndex,
         smallBlind = 10,
         pot = 0,
-        bigBlind = 10;
-
+        bettingRound = 0,
+        bigBlind = 10,
+        onPreFlopped,
+        onFlopped,
+        onTurned,
+        onRivered;
+    
+    function startGame(numberOfPlayers){
+        initPlayers(numberOfPlayers);
+        nextBettingRound();
+        
+    }
     function drawLetter() {
         var r = Math.floor((Math.random() * letterStack.length));
         var c = letterStack.charAt(r)
@@ -41,26 +51,28 @@ LetterPoker.GameModel = function () {
         }
 
         currentPlayerIndex = 0;
-        players[getPreviousPlayerInIndex(currentPlayerIndex)].setlastPlayerToMove();
-        console.log("last Player to move is Player " + getPreviousPlayerInIndex(currentPlayerIndex));
+        players[getIndexOfFinalPlayer(currentPlayerIndex)].setlastPlayerToMove();
+        console.log("last Player to move is Player " + getIndexOfFinalPlayer(currentPlayerIndex));
 
     }
 
     function preFlop() {
         setCommunity();
-
+        onPreFlopped();
 
     }
 
     function flop() {
-
+        onFlopped();
     }
 
     function turn() {
+        onTurned();
 
     }
 
     function river() {
+        onRivered();
 
     }
 
@@ -99,17 +111,28 @@ LetterPoker.GameModel = function () {
     function onCheck() {
         players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
         pot = pot + smallBlind + bigBlind;
-        console.log("Player " + currentPlayerIndex + " bets " + smallBlind + bigBlind + " . Pot: " + pot);
+        console.log("Player " + currentPlayerIndex + " checks " + smallBlind + bigBlind + " . Pot: " + pot);
         nextPlayer(players.length);
-        console.log("Player " + currentPlayerIndex + " is on turn")
+        console.log("Player " + currentPlayerIndex + " is on turn");
+
+        if (players[currentPlayerIndex].getIflastPlayerToMove) {
+            nextBettingRound();
+        }
 
     }
 
+
+
     function onRaise(input) {
-        players[getPreviousPlayerInIndex(currentPlayerIndex)].setlastPlayerToMove(true);
-        console.log("last Player to move is Player " + getPreviousPlayerInIndex(currentPlayerIndex));
+        adjustFinalPlayer();
+
         bigBlind = bigBlind + input;
-        onCheck();
+        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
+        pot = pot + smallBlind + bigBlind;
+        console.log("Player " + currentPlayerIndex + " raises by "+
+            input + " . Pot: " + pot);
+        nextPlayer(players.length);
+        console.log("Player " + currentPlayerIndex + " is on turn")
 
     }
 
@@ -117,15 +140,25 @@ LetterPoker.GameModel = function () {
         return community;
     }
 
-    function getPreviousPlayerInIndex(i) {
+    //get index of the player who ends the round
+    function getIndexOfFinalPlayer(i) {
         if (i > 0) {
             var j = i - 1;
-            if (players[j].getIfOut()==false) {
+            if (players[j].getIfOut() == false) {
                 return j;
             }
-            return getPreviousPlayerInIndex(j)
+            return getIndexOfFinalPlayer(j)
         }
-        return getPreviousPlayerInIndex(players.length);
+        return getIndexOfFinalPlayer(players.length);
+    }
+
+    //rechooses the player who ends the round
+    function adjustFinalPlayer() {
+        for (var i = 0; i < players.length - 1; i++) {
+            players[i].setlastPlayerToMove(false);
+        }
+        players[getIndexOfFinalPlayer(currentPlayerIndex)].setlastPlayerToMove(true);
+        console.log("last Player to move is Player " + getIndexOfFinalPlayer(currentPlayerIndex));
     }
 
     function getPlayersStillInCount() {
@@ -138,6 +171,26 @@ LetterPoker.GameModel = function () {
             return count;
         }
 
+    }
+
+    function nextBettingRound() {
+        bettingRound++;
+        switch (bettingRound) {
+        case 1:
+            preFlop();
+            break;
+        case 2:
+            flop();
+            break;
+        case 3:
+            turn();
+            break;
+        case 4:
+            river();
+            break;
+        default:
+            break;
+        }
     }
 
     function getScoreForChar(char) {
@@ -165,8 +218,24 @@ LetterPoker.GameModel = function () {
         return 0;
 
     }
+    
+    function setOnPreFlopListener(listener){
+        onPreFlopped=listener
+    }
+    
+    function setOnFlopListener(listener){
+        onFlopped=listener
+    }
+    
+    function setOnTurnListener(listener){
+        onTurned=listener
+    }
+    
+    function setOnRiverListener(listener){
+        onRivered=listener
+    }
     that.players = players
-    that.initPlayers = initPlayers;
+    that.startGame = startGame;
     that.drawLetter = drawLetter;
     that.setCommunity = setCommunity;
     that.getCommunity = getCommunity;
@@ -174,9 +243,9 @@ LetterPoker.GameModel = function () {
     that.onFold = onFold
     that.onCheck = onCheck
     that.onRaise = onRaise
-    that.preFlop = preFlop
-    that.flop = flop
-    that.turn = turn
-    that.river = river
+    that.setOnPreFlopListener = setOnPreFlopListener
+    that.setOnFlopListener = setOnFlopListener
+    that.setOnTurnListener = setOnTurnListener
+    that.setOnRiverListener = setOnRiverListener
     return that;
 };

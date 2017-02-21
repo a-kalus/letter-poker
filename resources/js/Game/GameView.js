@@ -3,7 +3,9 @@
 
 LetterPoker.GameView = function () {
   "use strict";
-  var that = {};
+  var that = {},
+    communityStack = document.getElementsByClassName("community");
+  
 
 
     

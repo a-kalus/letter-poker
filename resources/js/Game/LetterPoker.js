@@ -41,9 +41,9 @@ LetterPoker = (function () {
 
     model = new LetterPoker.Model();
     view = new LetterPoker.GameView();
-    console.log(model.getCommunity());
     model.setCommunity();
-      for (var i = 0; i < numberOfPlayers; i++){
+    console.log(model.getCommunity());
+    for (var i = 0; i < numberOfPlayers; i++){
           var p = new LetterPoker.Player(i+1);
           p.setHand(model.drawLetter(),model.drawLetter());
           players.push(p);

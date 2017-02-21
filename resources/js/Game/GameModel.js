@@ -12,8 +12,8 @@ LetterPoker.Model = function () {
 	FIVE_POINT_CHARS = "K",
 	EIGHT_POINT_CHARS = "JX",
 	TEN_POINT_CHARS = "QZ",
-	communityStack = document.getElementsByClassName("community");
-    
+		community = Array(5);
+
     function drawLetter(){
         var r = Math.floor((Math.random() * letterStack.length));
         var c = letterStack.charAt(r)
@@ -22,13 +22,13 @@ LetterPoker.Model = function () {
     }
 
 		function setCommunity(){
-      for(var i=0; i<= communityStack.length-1; i++){
-        communityStack[i].innerHTML = drawLetter();
+      for(var i=0; i<= community.length-1; i++){
+        community[i] = drawLetter();
       }
     }
 
 		function getCommunity(){
-			return communityStack;
+			return community;
 		}
 
     function getScoreForChar(char){

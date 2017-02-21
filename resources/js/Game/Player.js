@@ -8,6 +8,7 @@ LetterPoker.GameModel.Player = function (number) {
       id="Player_"+number,
       hand= new Array(2),
       out=false,
+      lastPlayerToMove=false,
     
       States ={
           undecided:0,
@@ -24,11 +25,14 @@ LetterPoker.GameModel.Player = function (number) {
     
     function changeChipStack(difference){
         chipstack = chipstack + difference;
-        
     }
     
     function setOut(){
         out = true;
+    }
+    
+    function setlastPlayerToMove(lastToMove){
+       lastPlayerToMove = lastToMove;
     }
   
     function getHand(){
@@ -38,10 +42,16 @@ LetterPoker.GameModel.Player = function (number) {
     function getIfOut(){
         return out;
     }
+    
+    function getIflastPlayerToMove(){
+        return lastPlayerToMove;
+    }
 
     that.States=States
     that.state = state
     that.setOut = setOut
+    that.setlastPlayerToMove=setlastPlayerToMove
+    that.getIflastPlayerToMove=getIflastPlayerToMove
     that.changeChipStack = changeChipStack
     that.getIfOut = getIfOut
     that.setHand = setHand

@@ -11,7 +11,8 @@ LetterPoker.Model = function () {
 	FOUR_POINT_CHARS = "FHVWY",
 	FIVE_POINT_CHARS = "K",
 	EIGHT_POINT_CHARS = "JX",
-	TEN_POINT_CHARS = "QZ";
+	TEN_POINT_CHARS = "QZ",
+	communityStack = document.getElementsByClassName("community");
     
     function drawLetter(){
         var r = Math.floor((Math.random() * letterStack.length));
@@ -19,6 +20,16 @@ LetterPoker.Model = function () {
         letterStack = letterStack.slice(0, r) + letterStack.slice(r+1);
         return c;
     }
+
+		function setCommunity(){
+      for(var i=0; i<= communityStack.length-1; i++){
+        communityStack[i].innerHTML = drawLetter();
+      }
+    }
+
+		function getCommunity(){
+			return communityStack;
+		}
 
     function getScoreForChar(char){
         if (ONE_POINT_CHARS.indexOf(char) != -1) {
@@ -47,5 +58,7 @@ LetterPoker.Model = function () {
     }
 
     that.drawLetter = drawLetter;
+		that.setCommunity = setCommunity;
+		that.getCommunity = getCommunity;
   return that;
 };

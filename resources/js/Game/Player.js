@@ -1,7 +1,7 @@
 /* eslint-env browser */
-/* global LetterPoker */
+/* global GameModel */
 
-LetterPoker.Player = function (number) {
+LetterPoker.GameModel.Player = function (number) {
   "use strict";
   var that = {},
       chipstack=0,

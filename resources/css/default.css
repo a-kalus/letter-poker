@@ -1,0 +1,99 @@
+
+
+.page-header {
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+}
+
+#leaveGame {
+    margin-left: 50px;
+}
+
+.points {
+    border-style: solid;
+    border-width: 4px;
+    height: 40px;
+    width: 100px;
+    font-size:32px;
+}
+
+#leaveGame {
+    margin-left: 150px;
+}
+
+.players {
+    float: left;
+    width: 50px;
+    height: 50px;
+    margin: 40px;
+    font-size: 20px;
+}
+
+
+.btn-group {
+    float: left;
+    margin-left: 150px;
+}
+
+.btn-primary {
+    height: 45px;
+}
+
+.word-input {
+    float: right;
+    display: block;
+    width: 200px;
+    height: 40px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #16183F;
+    background-color: #FFF;
+    text-align: center;
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-right: 200px;
+}
+
+.container {
+    background-color: green;
+    border: 40px solid green;
+    padding: 50px;
+    margin: 25px;
+}
+
+.community {
+    display: block;
+    float: left;
+    width: 70px;
+    height: 70px;
+    margin: 0 50px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #16183F;
+    background-color: #FFF;
+    line-height: 60px;
+    text-align: center;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.hand {
+    float: left;
+    width: 50px;
+    height: 50px;
+    margin: 0 10px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #16183F;
+    background-color: #FFF;
+    line-height: 60px;
+    text-align: center;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+
+

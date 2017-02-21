@@ -4,20 +4,69 @@
     <meta charset="UTF-8">
     <title>Letter Poker</title>
 
+    <link rel="stylesheet" href="resources/css/default.css">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 </head>
 <body>
 
-    <div class="container">
+    <div id="game-screen">
         <div class="page-header">
             <h1>Letter Poker</h1>
         </div>
+        <button type="button" class="btn btn-primary" id="leaveGame">Aufstehen & Zurück in die Lobby</button>
+        <br>
 
-    <div class="jumbotron">
-        <h1>Spielfeld</h1>
-    </div>
+        <div class="otherPlayers">
+            <span class="players" id="player1">Name #1 </br> Punktestand: </span>
+            <span class="players" id="player2">Name #2 </br> Punktestand: </span>
+            <span class="players" id="player3">Name #3 </br> Punktestand: </span>
+            <span class="players" id="player4">Name #4 </br> Punktestand: </span>
+            <span class="players" id="player5">Name #5 </br> Punktestand: </span>
+            <span class="players" id="player6">Name #6 </br> Punktestand: </span>
+            <span class="players" id="player7">Name #7 </br> Punktestand: </span>
+            <span class="players" id="player8">Name #8 </br> Punktestand: </span>
+            <span class="players" id="player9">Name #9 </br> Punktestand: </span>
+        </div>
+        </br></br></br></br></br></br>
+
+
+        <div class="container">
+
+            <div>
+                <div class="community_">
+                    <span class="community">?</span>
+                    <span class="community">?</span>
+                    <span class="community">?</span>
+                    <span class="community">?</span>
+                    <span class="community">?</span>
+                </div>
+
+            </div>
+        </div>
+
+        <input type="text" class="word-input" maxlength="5" />
+
 
     </div>
+    <script src=""></script>
+    <script src=""></script>
+
+        <div class="btn-group" role="group" aria-label="...">
+            <button type="button" class="btn btn-primary">Rise!</button>
+            <button type="button" class="btn btn-primary">Check!</button>
+            <button type="button" class="btn btn-primary">Out!</button>
+        </div>
+        <div class="hands">
+            <span class="hand"></span>
+            <span class="hand"></span>
+        </div>
+        <span class="points">Punktestand</span>
+
+
+        </div>
+
+
+
     <script src=""></script>
     <script src=""></script>
     <script src="resources/js/Game/LetterPoker.js"></script>
@@ -27,7 +76,7 @@
     <script src="resources/js/Game/GameView.js"></script>
     <script src="resources/js/Game/Player.js"></script>
     <script>
-    LetterPoker.init(5);
+        LetterPoker.init(5);
     </script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>

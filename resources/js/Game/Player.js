@@ -22,6 +22,11 @@ LetterPoker.GameModel.Player = function (number) {
         hand[1]=c2;
     }
     
+    function changeChipStack(difference){
+        chipstack = chipstack + difference;
+        
+    }
+    
     function setOut(){
         out = true;
     }
@@ -37,6 +42,7 @@ LetterPoker.GameModel.Player = function (number) {
     that.States=States
     that.state = state
     that.setOut = setOut
+    that.changeChipStack = changeChipStack
     that.getIfOut = getIfOut
     that.setHand = setHand
     that.getHand = getHand

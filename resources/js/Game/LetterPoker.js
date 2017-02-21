@@ -15,8 +15,9 @@ LetterPoker = (function () {
   function onGameStarted() {
     preFlop();
     //flop();
-    //flop();
     //turn();
+    //river();
+
   }
 
 
@@ -47,21 +48,27 @@ LetterPoker = (function () {
     view.onRiver(model.getCommunity());
   }
   
-  function onCheckClicked(){}
+  function onCheckClicked(){
+      model.onCheck();
+  }
   
-  function onRaiseClicked(){}
+  function onRaiseClicked(){
+      model.onRaise();
+  }
   
   function onFoldClicked(){
       model.onFold();
+
   }
   
-  function onLeaveGameClicked(){}
+  function onLeaveGameClicked(){
+  }
 
   function init(numberOfPlayers) {
 
 
 
-    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-primary")[1], document.getElementsByClassName("btn btn-primary")[2], document.getElementsByClassName("btn btn-primary")[3]);
+    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[0], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
 
     gameController.init();
     gameController.setGameStartedListener(onGameStarted);

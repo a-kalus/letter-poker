@@ -15,7 +15,9 @@ LetterPoker.GameModel = function () {
         community = Array(5),
         players = [],
         currentPlayerIndex,
-        blind = 10;
+        smallBlind = 10,
+        pot = 0,
+        bigBlind = 10;
 
     function drawLetter() {
         var r = Math.floor((Math.random() * letterStack.length));
@@ -74,6 +76,22 @@ LetterPoker.GameModel = function () {
         console.log("Player " + currentPlayerIndex + " is on turn")
     }
 
+    function onCheck() {
+        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
+        pot = pot + smallBlind + bigBlind;
+        console.log("Player " + currentPlayerIndex + " bets "+smallBlind + bigBlind+ " . Pot: "
+            +pot);
+        nextPlayer(players.length);
+        console.log("Player " + currentPlayerIndex + " is on turn")
+
+    }
+
+    function onRaise(input) {
+        bigBlind = bigBlind + input;
+        onCheck();
+
+    }
+
     function getCommunity() {
         return community;
     }
@@ -110,5 +128,7 @@ LetterPoker.GameModel = function () {
     that.getCommunity = getCommunity;
     that.getCurrentPlayer = getCurrentPlayer;
     that.onFold = onFold
+    that.onCheck = onCheck
+    that.onRaise = onRaise
     return that;
 };

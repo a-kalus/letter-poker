@@ -14,9 +14,10 @@ LetterPoker = (function () {
     players = [];
 
   function onGameStarted() {
-   preFlop();
-    flop();
-    turn();
+    view.onHand(players[0].getHand());
+    preFlop();
+    //flop();
+    //turn();
   }
 
  
@@ -54,9 +55,9 @@ LetterPoker = (function () {
 
     model = new LetterPoker.Model();
     
-    view = new LetterPoker.GameView(document.getElementsByClassName("community"));
+    view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
     
-  onGameStarted();
+
    
       //initPLayers
     for (var i = 0; i < numberOfPlayers; i++){
@@ -64,6 +65,7 @@ LetterPoker = (function () {
           p.setHand(model.drawLetter(),model.drawLetter());
           players.push(p);
       }
+    onGameStarted();
 
       
   }

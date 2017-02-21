@@ -2,95 +2,100 @@
 
 var LetterPoker = LetterPoker || {};
 LetterPoker = (function () {
-  "use strict";
+    "use strict";
 
 
-  var that = {},
-    startMenu,
-    gameController,
-    view,
-    input,
-    model;
+    var that = {},
+        startMenu,
+        gameController,
+        view,
+        input,
+        model;
 
-  function onGameStarted() {
-    preFlop();
-    //flop();
-    //turn();
-    //river();
+    function onGameStarted() {
+        //preFlop();
+        //flop();
+        //turn();
+        //river();
 
-  }
-
-
-  function lookUpWord() {
-    if (LetterPoker.DataProvider.entryExists()) {
-     //calculate wordValue
-
-    } else {
-      //wordValue = 0;
     }
 
-  }
 
- function preFlop(){
-   model.setCommunity();
-   view.onHand(model.getCurrentPlayer().getHand());
- }
+    function lookUpWord() {
+        if (LetterPoker.DataProvider.entryExists()) {
+            //calculate wordValue
 
-  function flop(){
-    view.onFlop(model.getCommunity());
-  }
+        } else {
+            //wordValue = 0;
+        }
 
-  function turn(){
-    view.onTurn(model.getCommunity());
-  }
+    }
 
-  function river(){
-    view.onRiver(model.getCommunity());
-  }
-  
-  function onCheckClicked(){
-      model.onCheck();
-  }
-  
-  function onRaiseClicked(){
-      model.onRaise();
-  }
-  
-  function onFoldClicked(){
-      model.onFold();
+    function preFlop() {
+       
+        
+        view.onHand(model.getCurrentPlayer().getHand());
+    }
 
-  }
-  
-  function onLeaveGameClicked(){
-  }
+    function flop() {
+       
+        view.onFlop(model.getCommunity());
+    }
 
-  function init(numberOfPlayers) {
+    function turn() {
+        
+        view.onTurn(model.getCommunity());
+    }
 
+    function river() {
 
+        view.onRiver(model.getCommunity());
+    }
 
-    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[0], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
+    function onCheckClicked() {
+        model.onCheck();
+    }
 
-    gameController.init();
-    gameController.setGameStartedListener(onGameStarted);
+    function onRaiseClicked() {
+        model.onRaise();
+    }
 
-    model = new LetterPoker.GameModel();
-    model.initPlayers(numberOfPlayers);
-   
-    view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+    function onFoldClicked() {
+        model.onFold();
 
-    gameController.setOnCheckListener(onCheckClicked);
-    gameController.setOnRaiseListener(onRaiseClicked);
-    gameController.setOnFoldListener(onFoldClicked);
-    gameController.setOnLeaveGameListener(onLeaveGameClicked);
+    }
+
+    function onLeaveGameClicked() {}
+
+    function init(numberOfPlayers) {
 
 
 
+        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[0], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
 
-    onGameStarted();
+        gameController.init();
+        gameController.setGameStartedListener(onGameStarted);
 
-      
-  }
+        model = new LetterPoker.GameModel();
+        
 
-  that.init = init;
-  return that;
+        view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+
+        gameController.setOnCheckListener(onCheckClicked);
+        gameController.setOnRaiseListener(onRaiseClicked);
+        gameController.setOnFoldListener(onFoldClicked);
+        gameController.setOnLeaveGameListener(onLeaveGameClicked);
+
+        model.setOnPreFlopListener(preFlop);
+        model.setOnFlopListener(flop);
+        model.setOnTurnListener(turn);
+        model.setOnRiverListener(river);
+
+        //onGameStarted();
+        model.startGame(numberOfPlayers);
+
+    }
+
+    that.init = init;
+    return that;
 }());

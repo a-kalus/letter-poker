@@ -4,4 +4,5 @@ Letter Poker ist ein Online-Multiplayerspiel, das Spielelemente von Scrabble ode
 Der User kann zu Beginn entweder als Host eine neue Pokerrunde eröffnen oder sich einer bestehenden, noch nicht gestarteten Runde anschließen. Diese Runden werden in einer Übersicht angezeigt. Sobald zwei Spieler in einer Runde gelistet sind, kann der Host das Spiel starten. Bei zehn Spielern wird automatisch gestartet.
 Das Spiel verläuft in vier Wettrunden, analog zu den Texas Hold’em Wettrunden (siehe: https://de.wikipedia.org/wiki/Texas_Hold%E2%80%99em#Die_vier_Wettrunden). Wenn es zum Showdown kommt, müssen die Spieler aus den jeweiligen Pokerhand- und Community-Buchstaben ein Wort bilden. Es wird überprüft ob das Wort gültig ist (siehe Feature „Automatische Wortüberprüfung“). Für jedes Wort werden die Punkte der einzelnen Buchstaben addiert. Für ein ungültiges Wort gibt es keine Punkte. Der Spieler mit der höchsten Punktzahl erhält den Pott und die nächste Runde startet. Wenn ein Spieler den gesamten Pott hat endet das Spiel.
 
-![Screenshot des aktuellen Stands](/docs/screenshot#1.png)
+![2017-02-21_15-27-53](https://cloud.githubusercontent.com/assets/18328270/23169577/8b137c94-f84c-11e6-8f59-9027ece315e6.png)
+

@@ -43,6 +43,10 @@ LetterPoker.GameModel = function () {
         currentPlayerIndex = 0;
 
     }
+  
+    function onRaise(){
+      
+    }
 
     function nextPlayer(playersIn) {
         if (currentPlayerIndex < players.length - 1) {
@@ -96,6 +100,10 @@ LetterPoker.GameModel = function () {
         return community;
     }
 
+    function getPot(){
+      return pot;
+    }
+
     function getScoreForChar(char) {
         if (ONE_POINT_CHARS.indexOf(char) != -1) {
             return 1;
@@ -121,14 +129,17 @@ LetterPoker.GameModel = function () {
         return 0;
 
     }
-    that.players = players
+  
+    that.onRaise = onRaise;
+    that.players = players;
     that.initPlayers = initPlayers;
     that.drawLetter = drawLetter;
     that.setCommunity = setCommunity;
     that.getCommunity = getCommunity;
     that.getCurrentPlayer = getCurrentPlayer;
-    that.onFold = onFold
-    that.onCheck = onCheck
-    that.onRaise = onRaise
+    that.onFold = onFold;
+    that.onCheck = onCheck;
+    that.onRaise = onRaise;
+    that.getPot = getPot;
     return that;
 };

@@ -39,7 +39,7 @@ h1 {
     margin-left: 150px;
 }
 
-.btn-primary {
+.btn-primary .btn-danger .btn-success{
     height: 45px;
 }
 

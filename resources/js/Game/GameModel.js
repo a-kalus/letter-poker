@@ -31,11 +31,13 @@ LetterPoker.GameModel = function (dataProvider) {
         onTurned,
         onRivered,
         onShowdown,
-      sendMessage;
+      sendMessage,
+      onCurrentPlayer;
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
         nextBettingRound();
+      onCurrentPlayer(currentPlayerIndex);
 
     }
 
@@ -154,6 +156,8 @@ LetterPoker.GameModel = function (dataProvider) {
                 console.log("No player is in!")
             }
         }
+      onCurrentPlayer(currentPlayerIndex);
+
 
     }
 
@@ -203,6 +207,7 @@ LetterPoker.GameModel = function (dataProvider) {
         sendMessage("Player " + currentPlayerIndex + " raises by " + parseInt(input));
         nextPlayer(players.length);
         console.log("Player " + currentPlayerIndex + " is on turn");
+
 
 
     }
@@ -297,7 +302,11 @@ LetterPoker.GameModel = function (dataProvider) {
 
     }
 
-  function setMessageListener(listener){   sendMessage = listener; }
+    function setCurrentPlayerListener(listener){
+      onCurrentPlayer = listener;
+    }
+
+    function setMessageListener(listener){   sendMessage = listener; }
 
     function setOnPreFlopListener(listener) {
         onPreFlopped = listener
@@ -320,6 +329,8 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
 
+
+    that.setCurrentPlayerListener=setCurrentPlayerListener;
     that.setMessageListener=setMessageListener;
     that.players = players
     that.startGame = startGame;

@@ -36,7 +36,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function initPlayers(playerView, numberPl){
     for(var i =0; i < numberPl; i++){
       playerView[i].style.visibility = "visible";
-      playerView[i].innerHTML = "Player " + (i);
+      playerView[i].innerHTML = "Player " + i;
     }
   }
 
@@ -44,7 +44,17 @@ LetterPoker.GameView = function (communityStackView, handView) {
     actionView.innerHTML = "Event: " + message;
   }
 
+  function updateCurrentPlayer(playerInd, playerView){
+    for(var i=0; i < playerView.length; i++){
+      if(playerView[i].innerHTML === "Player " + playerInd){
+        playerView[i].style.background = "green";
+      }
+      else{ playerView[i].style.background = "sandybrown";}
+    }
+  }
 
+
+  that.updateCurrentPlayer=updateCurrentPlayer;
   that.updateActionAlert = updateActionAlert;
   that.initPlayers = initPlayers;
   that.updatePot = updatePot;

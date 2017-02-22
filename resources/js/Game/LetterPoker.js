@@ -81,6 +81,10 @@ LetterPoker = (function () {
     function sendMessage(message){
       view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
     }
+  
+    function onCurrentPlayer(currentPlayer){
+      view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));      
+    }
 
     function onLeaveGameClicked() {}
 
@@ -111,12 +115,15 @@ LetterPoker = (function () {
         model.setOnTurnListener(turn);
         model.setOnRiverListener(river);
         model.setOnShowdownListener(showdown);
-        //onGameStarted();
+      model.setCurrentPlayerListener(onCurrentPlayer);
+
+      //onGameStarted();
         model.startGame(numberOfPlayers);
         model.setMessageListener(sendMessage);
 
     }
 
+    that.onCurrentPlayer=onCurrentPlayer;
     that.sendMessage=sendMessage;
     that.init = init;
     return that;

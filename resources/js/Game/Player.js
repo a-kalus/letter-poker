@@ -1,10 +1,10 @@
 /* eslint-env browser */
 /* global GameModel */
 
-LetterPoker.GameModel.Player = function (number) {
+LetterPoker.GameModel.Player = function (number, chips) {
   "use strict";
   var that = {},
-      chipstack=0,
+      chipstack=chips,
       id="Player_"+number,
       hand= new Array(2),
       out=false,
@@ -34,6 +34,10 @@ LetterPoker.GameModel.Player = function (number) {
     function setlastPlayerToMove(lastToMove){
        lastPlayerToMove = lastToMove;
     }
+    
+    function getChipStack(){
+        return chipstack;
+    }
   
     function getHand(){
         return hand;
@@ -53,6 +57,7 @@ LetterPoker.GameModel.Player = function (number) {
     that.setlastPlayerToMove=setlastPlayerToMove
     that.getIflastPlayerToMove=getIflastPlayerToMove
     that.changeChipStack = changeChipStack
+    that.getChipStack = getChipStack
     that.getIfOut = getIfOut
     that.setHand = setHand
     that.getHand = getHand

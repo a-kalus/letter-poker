@@ -6,12 +6,9 @@ LetterPoker = (function () {
 
 
     var that = {},
-        startMenu,
         gameController,
         view,
-        input,
-        model,
-        dataProvider;
+        model;
 
     function onGameStarted() {
         //preFlop();
@@ -66,8 +63,7 @@ LetterPoker = (function () {
         var raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
         if (raiseAmount > 0) {
             model.onRaise(raiseAmount);
-        }
-        else {
+        } else {
             alert("no Raise");
         }
         view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
@@ -78,18 +74,18 @@ LetterPoker = (function () {
         model.onFold();
     }
 
-    function sendMessage(message){
-      view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
+    function sendMessage(message) {
+        view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
     }
-  
-    function onChangedPlayer(currentPlayer){
-      view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));      
+
+    function onChangedPlayer(currentPlayer) {
+        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));
     }
 
     function onLeaveGameClicked() {}
-    
-    function onPlayerLeft(playerOutId){
-      view.updatePlayerOut(playerOutId, document.getElementsByClassName("player"));
+
+    function onPlayerLeft(playerOutId) {
+        view.updatePlayerOut(playerOutId, document.getElementsByClassName("player"));
     }
 
     function init(numberOfPlayers) {
@@ -100,8 +96,8 @@ LetterPoker = (function () {
 
         gameController.init();
         gameController.setGameStartedListener(onGameStarted);
-        //dataProvider = new LetterPoker.DataProvider()
-        model = new LetterPoker.GameModel(dataProvider);
+
+        model = new LetterPoker.GameModel(LetterPoker.DataProvider);
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
         view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers);
 
@@ -110,27 +106,27 @@ LetterPoker = (function () {
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
-        
-        
-        
+
+
+
 
         model.setOnPreFlopListener(preFlop);
         model.setOnFlopListener(flop);
         model.setOnTurnListener(turn);
         model.setOnRiverListener(river);
         model.setOnShowdownListener(showdown);
-      model.setCurrentPlayerListener(onChangedPlayer);
-      model.setOnPlayerLeftListener(onPlayerLeft);
+        model.setCurrentPlayerListener(onChangedPlayer);
+        model.setOnPlayerLeftListener(onPlayerLeft);
 
-      //onGameStarted();
+        //onGameStarted();
         model.startGame(numberOfPlayers);
         model.setMessageListener(sendMessage);
 
     }
-    
-    that.onPlayerLeft=onPlayerLeft;
-    that.onChangedPlayer=onChangedPlayer;
-    that.sendMessage=sendMessage;
+
+    that.onPlayerLeft = onPlayerLeft;
+    that.onChangedPlayer = onChangedPlayer;
+    that.sendMessage = sendMessage;
     that.init = init;
     return that;
 }());

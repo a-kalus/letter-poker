@@ -31,14 +31,14 @@ LetterPoker.GameModel = function (dataProvider) {
         onTurned,
         onRivered,
         onShowdown,
-      sendMessage,
-      onChangedPlayer,
-      onPlayerLeft;
+        sendMessage,
+        onChangedPlayer,
+        onPlayerLeft;
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
         nextBettingRound();
-      onChangedPlayer(currentPlayerIndex);
+        onChangedPlayer(currentPlayerIndex);
 
     }
 
@@ -101,7 +101,7 @@ LetterPoker.GameModel = function (dataProvider) {
             //test
             //calcWinners(getBettingPlayerIndexes());
         onShowdown();
-      sendMessage("Showdown!");
+        sendMessage("Showdown!");
 
 
     }
@@ -157,7 +157,7 @@ LetterPoker.GameModel = function (dataProvider) {
                 console.log("No player is in!")
             }
         }
-      onChangedPlayer(currentPlayerIndex);
+        onChangedPlayer(currentPlayerIndex);
 
 
     }
@@ -173,22 +173,21 @@ LetterPoker.GameModel = function (dataProvider) {
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
             nextBettingRound();
         }
-        console.log("Player " + currentPlayerIndex + " is out!");
-      sendMessage("Player " + currentPlayerIndex + " is out!");
+       
+        sendMessage("Player " + currentPlayerIndex + " is out!");
         onPlayerLeft(currentPlayerIndex);
         nextPlayer(players.length);
-        console.log("Player " + currentPlayerIndex + " is on turn");
-
+        
     }
 
     function onCheck() {
         players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
         pot = pot + smallBlind + bigBlind;
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind) + " . Pot: " + pot);
-      sendMessage("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind));
+        sendMessage("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind));
 
 
-      if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
+        if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
             console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
             nextBettingRound();
         }
@@ -304,11 +303,13 @@ LetterPoker.GameModel = function (dataProvider) {
 
     }
 
-    function setCurrentPlayerListener(listener){
-      onChangedPlayer = listener;
+    function setCurrentPlayerListener(listener) {
+        onChangedPlayer = listener;
     }
 
-    function setMessageListener(listener){   sendMessage = listener; }
+    function setMessageListener(listener) { 
+        sendMessage = listener; 
+    }
 
     function setOnPreFlopListener(listener) {
         onPreFlopped = listener
@@ -329,15 +330,15 @@ LetterPoker.GameModel = function (dataProvider) {
     function setOnShowdownListener(listener) {
         onShowdown = listener
     }
-  
-    function setOnPlayerLeftListener(listener){
-      onPlayerLeft = listener;
+
+    function setOnPlayerLeftListener(listener) {
+        onPlayerLeft = listener;
     }
 
 
 
-    that.setCurrentPlayerListener=setCurrentPlayerListener;
-    that.setMessageListener=setMessageListener;
+    that.setCurrentPlayerListener = setCurrentPlayerListener;
+    that.setMessageListener = setMessageListener;
     that.players = players
     that.startGame = startGame;
     that.drawLetter = drawLetter;
@@ -354,6 +355,6 @@ LetterPoker.GameModel = function (dataProvider) {
     that.setOnTurnListener = setOnTurnListener
     that.setOnRiverListener = setOnRiverListener
     that.setOnShowdownListener = setOnShowdownListener
-    that.setOnPlayerLeftListener=setOnPlayerLeftListener;
+    that.setOnPlayerLeftListener = setOnPlayerLeftListener;
     return that;
 };

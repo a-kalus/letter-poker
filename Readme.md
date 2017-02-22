@@ -11,5 +11,5 @@ Um Letter Poker zu testen, einfach das Repository clonen. Have fun!
 Bei einem späteren Entwicklungsstand wird eine aktive Internetverbindung vorausgesetzt.
 
 ## Screenshot des aktuellen Stands
-![2017-02-21_15-27-53](https://cloud.githubusercontent.com/assets/18328270/23169577/8b137c94-f84c-11e6-8f59-9027ece315e6.png)
+![2017-02-22_18-18-09](https://cloud.githubusercontent.com/assets/18328270/23223425/584ba7b6-f92b-11e6-8ad5-791fcaa44b3a.png)
 

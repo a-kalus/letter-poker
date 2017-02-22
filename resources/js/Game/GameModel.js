@@ -4,7 +4,7 @@
 LetterPoker.GameModel = function (dataProvider) {
     "use strict";
     var that = {},
-        letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ__",
+        letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ", //add joker tiles
         ONE_POINT_CHARS = "AEILNORSTU",
         TWO_POINT_CHARS = "DG",
         THREE_POINT_CHARS = "BCMP",
@@ -98,9 +98,7 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function showdown() {
-        console.log("Showdown!")
-            //test
-            //calcWinners(getBettingPlayerIndexes());
+        
         onShowdown();
         sendMessage("Showdown!");
     }
@@ -113,11 +111,12 @@ LetterPoker.GameModel = function (dataProvider) {
             } else {
                 var word1 = players[bettingPlayerIndexes[i]].getWord();
                 var word2 = players[winningPlayersIndexes[0]].getWord();
-                if (getWordValue(word1) > getWordValue(word2)) {
+
+                if (getWordValue(word1, bettingPlayerIndexes[i]) > getWordValue(word2, winningPlayersIndexes[0])) {
                     winningPlayersIndexes = [];
                     winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 } else {
-                    if (getWordValue(word1) == getWordValue(word2)) {
+                    if (getWordValue(word1, bettingPlayerIndexes[i]) == getWordValue(word2, winningPlayersIndexes[0])) {
                         winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                     }
                 }
@@ -126,11 +125,19 @@ LetterPoker.GameModel = function (dataProvider) {
         return winningPlayersIndexes;
     }
 
-    function getWordValue(word) {
+    function getWordValue(word, playerIndex) {
+        console.log(playerIndex)
+        var c1 = players[playerIndex].getHand()[0],
+            c2 = players[playerIndex].getHand()[1];
+        console.log("Player "+ playerIndex +"s Hand is "+ c1+c2)
+        if (validCombination(word, c1, c2) == false) {
+            return 0;
+        }
         var value = 0;
         for (var i = 0; i < word.length; i++) {
             value += getScoreForChar(word.charAt(i));
         }
+        console.log("Community is btw"+getCommunity())
         return value;
 
     }
@@ -231,21 +238,20 @@ LetterPoker.GameModel = function (dataProvider) {
 
     function onAllWordsLoggedIn() {
         var winners = calcWinners(getBettingPlayerIndexes());
-        if (winners.length > 1) {
-            for (var i = 0; i < winners.length; i++){
-                players[winners[i]].changeChipStack(pot/winners.length);
-            }
+        if (winners.length < 1) {
+            console.log("no winner?");
         } else {
-            if (winners.length == 1) {
-                players[winners[0]].changeChipStack(+pot);
-            } else {
-                console.log("No winner?");
+            for (var i = 0; i < winners.length; i++) {
+                players[winners[i]].changeChipStack(pot / winners.length);
+                console.log(winners[i] + "is a winner");
             }
         }
+
+        //nextGame()!
     }
 
     function getCommunity() {
-        return community;
+        return community.slice();
     }
 
     //get index of the player who ends the round
@@ -288,10 +294,11 @@ LetterPoker.GameModel = function (dataProvider) {
 
         for (var i = 0; i < query.length; i++) {
             if (possibleLetters.indexOf(query.charAt(i)) === -1) {
+                console.log("invalid combi: "+ query+ " is not in "+ possibleLetters);
                 return false;
             }
             possibleLetters = possibleLetters.replace(query.charAt(i), " ");
-        }
+        }console.log("valid combi: "+ query+ " is in "+ possibleLetters);
         return true;
     }
 
@@ -394,6 +401,7 @@ LetterPoker.GameModel = function (dataProvider) {
     that.onFold = onFold
     that.onCheck = onCheck
     that.onRaise = onRaise
+    that.onWordInput = onWordInput
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar
     that.setOnPreFlopListener = setOnPreFlopListener

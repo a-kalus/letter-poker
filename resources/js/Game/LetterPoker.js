@@ -83,6 +83,10 @@ LetterPoker = (function () {
     }
 
     function onLeaveGameClicked() {}
+    
+    function onWordLogged(input){
+        model.onWordInput(input);
+    }
 
     function onPlayerLeft(playerOutId) {
         view.updatePlayerOut(playerOutId, document.getElementsByClassName("player"));
@@ -92,7 +96,7 @@ LetterPoker = (function () {
 
 
 
-        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
+        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementById("checkButton"), document.getElementsByClassName("btn btn-danger")[0], document.getElementById("logWordButton"), document.getElementById("wordInput"));
 
         gameController.init();
         gameController.setGameStartedListener(onGameStarted);
@@ -105,6 +109,7 @@ LetterPoker = (function () {
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
+        gameController.setOnWordListener(onWordLogged);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
 
 

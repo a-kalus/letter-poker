@@ -103,8 +103,6 @@ LetterPoker.GameModel = function (dataProvider) {
             //calcWinners(getBettingPlayerIndexes());
         onShowdown();
         sendMessage("Showdown!");
-
-
     }
 
     function calcWinners(bettingPlayerIndexes) {
@@ -123,9 +121,7 @@ LetterPoker.GameModel = function (dataProvider) {
                         winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                     }
                 }
-
             }
-
         }
         return winningPlayersIndexes;
     }
@@ -219,8 +215,33 @@ LetterPoker.GameModel = function (dataProvider) {
         nextPlayer(players.length);
         console.log("Player " + currentPlayerIndex + " is on turn");
 
+    }
 
+    function onWordInput(input) {
 
+        players[currentPlayerIndex].setWord(input);
+
+        if (players[currentPlayerIndex].getIflastPlayerToMove()) {
+            onAllWordsLoggedIn();
+        } else {
+            nextPlayer(players.length);
+        }
+
+    }
+
+    function onAllWordsLoggedIn() {
+        var winners = calcWinners(getBettingPlayerIndexes());
+        if (winners.length > 1) {
+            for (var i = 0; i < winners.length; i++){
+                players[winners[i]].changeChipStack(pot/winners.length);
+            }
+        } else {
+            if (winners.length == 1) {
+                players[winners[0]].changeChipStack(+pot);
+            } else {
+                console.log("No winner?");
+            }
+        }
     }
 
     function getCommunity() {

@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameModel = function () {
+LetterPoker.GameModel = function (dataProvider) {
     "use strict";
     var that = {},
         letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ__",
@@ -85,7 +85,7 @@ LetterPoker.GameModel = function () {
     }
 
     function showdown() {
-        
+        onShowdown();
         console.log("Showdown!")
 
     }

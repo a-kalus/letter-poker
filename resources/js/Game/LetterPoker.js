@@ -2,103 +2,113 @@
 
 var LetterPoker = LetterPoker || {};
 LetterPoker = (function () {
-  "use strict";
+    "use strict";
 
 
-  var that = {},
-    startMenu,
-    gameController,
-    view,
-    input,
-    model,
-    raiseAmount;
+    var that = {},
+        startMenu,
+        gameController,
+        view,
+        input,
+        model,
+        dataProvider;
 
-  function onGameStarted() {
-    //preFlop();
-    //flop();
-    //turn();
-    //river();
+    function onGameStarted() {
+        //preFlop();
+        //flop();
+        //turn();
+        //river();
 
-  }
-
-
-  function lookUpWord() {
-    if (LetterPoker.DataProvider.entryExists()) {
-      //calculate wordValue
-
-    } else {
-      //wordValue = 0;
     }
 
-  }
 
-  function preFlop() {
+    function lookUpWord() {
+        if (LetterPoker.DataProvider.entryExists()) {
+            //calculate wordValue
 
+        } else {
+            //wordValue = 0;
+        }
 
-    view.onHand(model.getCurrentPlayer().getHand());
-  }
+    }
 
-  function flop() {
-
-    view.onFlop(model.getCommunity());
-  }
-
-  function turn() {
-
-    view.onTurn(model.getCommunity());
-  }
-
-  function river() {
-
-    view.onRiver(model.getCommunity());
-  }
-
-  function onCheckClicked() {
-    model.onCheck();
-  }
-
-  function onRaiseClicked(){ 
-    raiseAmount = document.getElementsByClassName("raiseInput")[0].value; 
-    if(raiseAmount >0){ 
-      model.onRaise(raiseAmount); } 
-    else{ alert("no Raise");}   }
-
-  function onFoldClicked() {
-    model.onFold();
-
-  }
-
-  function onLeaveGameClicked() {}
-
-  function init(numberOfPlayers) {
+    function preFlop() {
 
 
+        view.onHand(model.getCurrentPlayer().getHand());
+    }
 
-    gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
+    function flop() {
 
-    gameController.init();
-    gameController.setGameStartedListener(onGameStarted);
+        view.onFlop(model.getCommunity());
+    }
 
-    model = new LetterPoker.GameModel();
+    function turn() {
+
+        view.onTurn(model.getCommunity());
+    }
+
+    function river() {
+
+        view.onRiver(model.getCommunity());
+    }
+
+    function showdown() {
+
+    }
+
+    function onCheckClicked() {
+        model.onCheck();
+    }
+
+    function onRaiseClicked() {
+        var raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
+        if (raiseAmount > 0) {
+            model.onRaise(raiseAmount);
+        }
+        else {
+            alert("no Raise");
+        }
+    }
+
+    function onFoldClicked() {
+        model.onFold();
+
+    }
+
+    function onLeaveGameClicked() {}
+
+    function init(numberOfPlayers) {
 
 
-    view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
 
-    gameController.setOnCheckListener(onCheckClicked);
-    gameController.setOnRaiseListener(onRaiseClicked);
-    gameController.setOnFoldListener(onFoldClicked);
-    gameController.setOnLeaveGameListener(onLeaveGameClicked);
+        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementsByClassName("btn btn-primary")[0], document.getElementsByClassName("btn btn-danger")[0]);
 
-    model.setOnPreFlopListener(preFlop);
-    model.setOnFlopListener(flop);
-    model.setOnTurnListener(turn);
-    model.setOnRiverListener(river);
+        gameController.init();
+        gameController.setGameStartedListener(onGameStarted);
+        //dataProvider = new LetterPoker.DataProvider()
+        model = new LetterPoker.GameModel(dataProvider);
 
-    //onGameStarted();
-    model.startGame(numberOfPlayers);
 
-  }
+        view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
 
-  that.init = init;
-  return that;
+        gameController.setOnCheckListener(onCheckClicked);
+        gameController.setOnRaiseListener(onRaiseClicked);
+        gameController.setOnFoldListener(onFoldClicked);
+        gameController.setOnLeaveGameListener(onLeaveGameClicked);
+        
+        
+
+        model.setOnPreFlopListener(preFlop);
+        model.setOnFlopListener(flop);
+        model.setOnTurnListener(turn);
+        model.setOnRiverListener(river);
+        model.setOnShowdownListener(showdown);
+        //onGameStarted();
+        model.startGame(numberOfPlayers);
+
+    }
+
+    that.init = init;
+    return that;
 }());

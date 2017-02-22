@@ -78,8 +78,7 @@ LetterPoker = (function () {
         model.onFold();
     }
 
-    function sendMessage(){
-      var message = model.getMessage();
+    function sendMessage(message){
       view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
     }
 

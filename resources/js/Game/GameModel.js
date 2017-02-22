@@ -98,25 +98,29 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function showdown() {
-        
+
         onShowdown();
         sendMessage("Showdown!");
     }
 
     function calcWinners(bettingPlayerIndexes) {
-        var winningPlayersIndexes = [];
+        var winningPlayersIndexes = [],
+            highestWordValue = 0;
         for (var i = 0; i < bettingPlayerIndexes.length; i++) {
+            
+            var wordVal=getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
+           
             if (winningPlayersIndexes.length == 0) {
                 winningPlayersIndexes.push(bettingPlayerIndexes[i]);
+                highestWordValue = wordVal;
             } else {
-                var word1 = players[bettingPlayerIndexes[i]].getWord();
-                var word2 = players[winningPlayersIndexes[0]].getWord();
-
-                if (getWordValue(word1, bettingPlayerIndexes[i]) > getWordValue(word2, winningPlayersIndexes[0])) {
+                
+                if (wordVal > highestWordValue) {
                     winningPlayersIndexes = [];
+                    highestWordValue=wordVal;
                     winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 } else {
-                    if (getWordValue(word1, bettingPlayerIndexes[i]) == getWordValue(word2, winningPlayersIndexes[0])) {
+                    if (wordVal == highestWordValue) {
                         winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                     }
                 }
@@ -129,7 +133,7 @@ LetterPoker.GameModel = function (dataProvider) {
         console.log(playerIndex)
         var c1 = players[playerIndex].getHand()[0],
             c2 = players[playerIndex].getHand()[1];
-        console.log("Player "+ playerIndex +"s Hand is "+ c1+c2)
+        console.log("Player " + playerIndex + "s Hand is " + c1 + c2)
         if (validCombination(word, c1, c2) == false) {
             return 0;
         }
@@ -137,7 +141,7 @@ LetterPoker.GameModel = function (dataProvider) {
         for (var i = 0; i < word.length; i++) {
             value += getScoreForChar(word.charAt(i));
         }
-        console.log("Community is btw"+getCommunity())
+       
         return value;
 
     }
@@ -294,11 +298,10 @@ LetterPoker.GameModel = function (dataProvider) {
 
         for (var i = 0; i < query.length; i++) {
             if (possibleLetters.indexOf(query.charAt(i)) === -1) {
-                console.log("invalid combi: "+ query+ " is not in "+ possibleLetters);
                 return false;
             }
             possibleLetters = possibleLetters.replace(query.charAt(i), " ");
-        }console.log("valid combi: "+ query+ " is in "+ possibleLetters);
+        }
         return true;
     }
 

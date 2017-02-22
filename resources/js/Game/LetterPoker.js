@@ -59,6 +59,7 @@ LetterPoker = (function () {
 
     function onCheckClicked() {
         model.onCheck();
+        view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
     }
 
     function onRaiseClicked() {
@@ -69,11 +70,17 @@ LetterPoker = (function () {
         else {
             alert("no Raise");
         }
+        view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
+
     }
 
     function onFoldClicked() {
         model.onFold();
+    }
 
+    function sendMessage(){
+      var message = model.getMessage();
+      view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
     }
 
     function onLeaveGameClicked() {}
@@ -88,14 +95,15 @@ LetterPoker = (function () {
         gameController.setGameStartedListener(onGameStarted);
         //dataProvider = new LetterPoker.DataProvider()
         model = new LetterPoker.GameModel(dataProvider);
-
-
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+        view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers);
+
 
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
+        
         
         
 
@@ -106,9 +114,11 @@ LetterPoker = (function () {
         model.setOnShowdownListener(showdown);
         //onGameStarted();
         model.startGame(numberOfPlayers);
+        model.setMessageListener(sendMessage);
 
     }
 
+    that.sendMessage=sendMessage;
     that.init = init;
     return that;
 }());

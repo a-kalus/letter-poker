@@ -19,13 +19,7 @@ h1 {
     margin-left: 50px;
 }
 
-.points {
-    border-style: solid;
-    border-width: 4px;
-    height: 40px;
-    width: 100px;
-    font-size:32px;
-}
+
 
 #leaveGame {
     margin-left: 150px;
@@ -46,14 +40,7 @@ h1 {
     font-size: 32px;
 }
 
-.players {
-    float: left;
-    width: 50px;
-    height: 50px;
-    margin: 30px;
-    font-size: 20px;
-    margin-left: 20px;
-}
+
 
 
 .well {margin: 20px;}
@@ -61,6 +48,7 @@ h1 {
 .btn-group {
     float: left;
     margin-left: 150px;
+
 }
 
 .btn-primary .btn-danger .btn-success{
@@ -68,8 +56,6 @@ h1 {
 }
 
 .word-input {
-    float: right;
-    display: block;
     width: 200px;
     height: 40px;
     border-style: solid;
@@ -78,13 +64,18 @@ h1 {
     background-color: #FFF;
     text-align: center;
     font-size: 32px;
-    text-transform: uppercase;
-    margin-right: 100px;
+    margin: 20px;
 }
 
-.raiseField {
-    float:left;
+.points {
+    border-style: solid;
+    border-width: 4px;
+    height: 40px;
+    width: 100px;
+    font-size:32px;
 }
+
+
 .container {
     background-color: green;
     padding: 50px;
@@ -94,18 +85,27 @@ h1 {
     border: 1em solid black;
 }
 
+#checkRaise {
+    margin: 10px;
+}
 
 
-.col
+.player
 {
     padding-bottom: 8%;
-    background: green;
+    background: sandybrown;
+    border: 1px solid black;
     float: left;
     width: 8%;
     margin: 1% 1%;
     visibility: hidden;
+    font-size: 20px;
+    text-align: center;
 }
 
+.alert {
+    font-size:30px;
+}
 .community {
     visibility:hidden;
     float: left;
@@ -126,7 +126,7 @@ h1 {
     float: left;
     width: 50px;
     height: 50px;
-    margin: 0 10px;
+    margin: 20px;
     border-style: solid;
     border-width: 4px;
     border-color: #16183F;

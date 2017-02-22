@@ -28,8 +28,26 @@ LetterPoker.GameView = function (communityStackView, handView) {
     handView[1].innerHTML = playerHand[1];
   }
 
-    
+  function updatePot (potView, pot){
+    console.log(potView.innerHTML);
+    potView.innerHTML = "Pot: " + pot;
+  }
+  
+  function initPlayers(playerView, numberPl){
+    for(var i =0; i < numberPl; i++){
+      playerView[i].style.visibility = "visible";
+      playerView[i].innerHTML = "Player " + (i);
+    }
+  }
 
+  function updateActionAlert(actionView, message){
+    actionView.innerHTML = "Event: " + message;
+  }
+
+
+  that.updateActionAlert = updateActionAlert;
+  that.initPlayers = initPlayers;
+  that.updatePot = updatePot;
   that.onHand = onHand;
   that.onRiver = onRiver;
   that.onFlop = onFlop;

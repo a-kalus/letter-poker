@@ -107,17 +107,17 @@ LetterPoker.GameModel = function (dataProvider) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
         for (var i = 0; i < bettingPlayerIndexes.length; i++) {
-            
-            var wordVal=getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
-           
+
+            var wordVal = getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
+
             if (winningPlayersIndexes.length == 0) {
                 winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 highestWordValue = wordVal;
             } else {
-                
+
                 if (wordVal > highestWordValue) {
                     winningPlayersIndexes = [];
-                    highestWordValue=wordVal;
+                    highestWordValue = wordVal;
                     winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 } else {
                     if (wordVal == highestWordValue) {
@@ -128,20 +128,28 @@ LetterPoker.GameModel = function (dataProvider) {
         }
         return winningPlayersIndexes;
     }
-
+    function lookUpWord(){
+         if (dataProvider.entryExists() == false) {
+            return false;
+        }
+    }
     function getWordValue(word, playerIndex) {
-        console.log(playerIndex)
+
         var c1 = players[playerIndex].getHand()[0],
             c2 = players[playerIndex].getHand()[1];
         console.log("Player " + playerIndex + "s Hand is " + c1 + c2)
         if (validCombination(word, c1, c2) == false) {
             return 0;
         }
+       
+        if ( dataProvider.update(lookUpWord, word) == false) {
+            return 0;
+        }
         var value = 0;
         for (var i = 0; i < word.length; i++) {
             value += getScoreForChar(word.charAt(i));
         }
-       
+
         return value;
 
     }
@@ -241,16 +249,19 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function onAllWordsLoggedIn() {
-        var winners = calcWinners(getBettingPlayerIndexes());
+        var winners = calcWinners(getBettingPlayerIndexes()),
+            winMessage = "Gewinner: Player ";
+
         if (winners.length < 1) {
             console.log("no winner?");
         } else {
             for (var i = 0; i < winners.length; i++) {
                 players[winners[i]].changeChipStack(pot / winners.length);
+                winMessage = winMessage + winners[i] + ", "
                 console.log(winners[i] + "is a winner");
             }
         }
-
+        sendMessage(winMessage);
         //nextGame()!
     }
 

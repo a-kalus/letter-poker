@@ -14,7 +14,7 @@ LetterPoker = (function () {
     raiseAmount;
 
   function onGameStarted() {
-    preFlop();
+    //preFlop();
     //flop();
     //turn();
     //river();
@@ -24,7 +24,7 @@ LetterPoker = (function () {
 
   function lookUpWord() {
     if (LetterPoker.DataProvider.entryExists()) {
-     //calculate wordValue
+      //calculate wordValue
 
     } else {
       //wordValue = 0;
@@ -32,41 +32,43 @@ LetterPoker = (function () {
 
   }
 
- function preFlop(){
-   model.setCommunity();
-   view.onHand(model.getCurrentPlayer().getHand());
- }
+  function preFlop() {
 
-  function flop(){
+
+    view.onHand(model.getCurrentPlayer().getHand());
+  }
+
+  function flop() {
+
     view.onFlop(model.getCommunity());
   }
 
-  function turn(){
+  function turn() {
+
     view.onTurn(model.getCommunity());
   }
 
-  function river(){
+  function river() {
+
     view.onRiver(model.getCommunity());
   }
 
-  function onCheckClicked(){
-      model.onCheck();
+  function onCheckClicked() {
+    model.onCheck();
   }
 
-  function onRaiseClicked(){
-      raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
-      if(raiseAmount >0) {model.onRaise(raiseAmount);}
-      else{alert("Raise must be over 0");}
+  function onRaiseClicked(){ 
+    raiseAmount = document.getElementsByClassName("raiseInput")[0].value; 
+    if(raiseAmount >0){ 
+      model.onRaise(raiseAmount); } 
+    else{ alert("no Raise");}   }
+
+  function onFoldClicked() {
+    model.onFold();
 
   }
 
-  function onFoldClicked(){
-      model.onFold();
-
-  }
-
-  function onLeaveGameClicked(){
-  }
+  function onLeaveGameClicked() {}
 
   function init(numberOfPlayers) {
 
@@ -78,7 +80,7 @@ LetterPoker = (function () {
     gameController.setGameStartedListener(onGameStarted);
 
     model = new LetterPoker.GameModel();
-    model.initPlayers(numberOfPlayers);
+
 
     view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
 
@@ -87,11 +89,13 @@ LetterPoker = (function () {
     gameController.setOnFoldListener(onFoldClicked);
     gameController.setOnLeaveGameListener(onLeaveGameClicked);
 
+    model.setOnPreFlopListener(preFlop);
+    model.setOnFlopListener(flop);
+    model.setOnTurnListener(turn);
+    model.setOnRiverListener(river);
 
-
-
-    onGameStarted();
-
+    //onGameStarted();
+    model.startGame(numberOfPlayers);
 
   }
 

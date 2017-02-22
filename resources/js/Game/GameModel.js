@@ -53,6 +53,7 @@ LetterPoker.GameModel = function (dataProvider) {
         for (var i = 0; i < community.length; i++) {
             community[i] = drawLetter();
         }
+
     }
 
     function initPlayers(numberOfPlayers) {
@@ -167,20 +168,26 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function onFold() {
+        if (bettingRound > 4) {
+            return;
+        }
         players[currentPlayerIndex].changeChipStack(-smallBlind);
         pot = pot + smallBlind;
         players[currentPlayerIndex].setOut();
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
             nextBettingRound();
         }
-       
+
         sendMessage("Player " + currentPlayerIndex + " is out!");
         onPlayerLeft(currentPlayerIndex);
         nextPlayer(players.length);
-        
+
     }
 
     function onCheck() {
+        if (bettingRound > 4) {
+            return;
+        }
         players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
         pot = pot + smallBlind + bigBlind;
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind) + " . Pot: " + pot);
@@ -198,6 +205,9 @@ LetterPoker.GameModel = function (dataProvider) {
 
 
     function onRaise(input) {
+        if (bettingRound > 4) {
+            return;
+        }
         adjustFinalPlayer();
         //TODO: check if Input is from type int
         bigBlind = bigBlind + parseInt(input);
@@ -247,6 +257,21 @@ LetterPoker.GameModel = function (dataProvider) {
 
         }
         return list;
+    }
+
+    function validCombination(query, char1, char2) {
+        var possibleLetters = getCommunity();
+        possibleLetters.push(char1);
+        possibleLetters.push(char2);
+        possibleLetters = possibleLetters.toString();
+
+        for (var i = 0; i < query.length; i++) {
+            if (possibleLetters.indexOf(query.charAt(i)) === -1) {
+                return false;
+            }
+            possibleLetters = possibleLetters.replace(query.charAt(i), " ");
+        }
+        return true;
     }
 
     function nextBettingRound() {

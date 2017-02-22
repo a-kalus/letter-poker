@@ -57,6 +57,7 @@ h1 {
 
 
 .well {margin: 20px;}
+
 .btn-group {
     float: left;
     margin-left: 150px;
@@ -91,6 +92,18 @@ h1 {
     width: 80%;
     margin: 20px;
     border: 1em solid black;
+}
+
+
+
+.col
+{
+    padding-bottom: 8%;
+    background: green;
+    float: left;
+    width: 8%;
+    margin: 1% 1%;
+    visibility: hidden;
 }
 
 .community {

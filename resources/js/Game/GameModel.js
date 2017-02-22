@@ -213,6 +213,10 @@ LetterPoker.GameModel = function (dataProvider) {
             break;
         }
     }
+  
+    function getPot (){
+      return pot;
+    }
 
     function getScoreForChar(char) {
         if (ONE_POINT_CHARS.indexOf(char) != -1) {
@@ -258,6 +262,8 @@ LetterPoker.GameModel = function (dataProvider) {
     function setOnShowdownListener(listener) {
         onShowdown = listener
     }
+  
+    that.getPot = getPot;
     that.players = players
     that.startGame = startGame;
     that.drawLetter = drawLetter;

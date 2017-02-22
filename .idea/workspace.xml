@@ -3,6 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="bdb0cd34-2b26-4e65-8a26-9a6494b6b2c5" name="Default" comment="">
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/css/default.css" afterPath="$PROJECT_DIR$/resources/css/default.css" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/js/Game/GameModel.js" afterPath="$PROJECT_DIR$/resources/js/Game/GameModel.js" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/js/Game/GameView.js" afterPath="$PROJECT_DIR$/resources/js/Game/GameView.js" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/js/Game/LetterPoker.js" afterPath="$PROJECT_DIR$/resources/js/Game/LetterPoker.js" />
@@ -31,18 +32,18 @@
       <file leaf-file-name="index.html" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/index.html">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="316">
+            <state relative-caret-position="375">
               <caret line="25" column="34" selection-start-line="25" selection-start-column="34" selection-end-line="25" selection-end-column="34" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="default.css" pinned="false" current-in-tab="false">
+      <file leaf-file-name="default.css" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/css/default.css">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="473">
-              <caret line="95" column="26" selection-start-line="95" selection-start-column="16" selection-end-line="95" selection-end-column="26" />
+            <state relative-caret-position="512">
+              <caret line="103" column="9" selection-start-line="103" selection-start-column="9" selection-end-line="103" selection-end-column="9" />
               <folding />
             </state>
           </provider>
@@ -51,8 +52,8 @@
       <file leaf-file-name="GameModel.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/js/Game/GameModel.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="150">
-              <caret line="40" column="0" selection-start-line="40" selection-start-column="0" selection-end-line="40" selection-end-column="0" />
+            <state relative-caret-position="671">
+              <caret line="356" column="57" selection-start-line="356" selection-start-column="57" selection-end-line="356" selection-end-column="57" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -60,11 +61,11 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="LetterPoker.js" pinned="false" current-in-tab="true">
+      <file leaf-file-name="LetterPoker.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/js/Game/LetterPoker.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="551">
-              <caret line="118" column="0" selection-start-line="118" selection-start-column="0" selection-end-line="118" selection-end-column="0" />
+            <state relative-caret-position="476">
+              <caret line="91" column="83" selection-start-line="91" selection-start-column="83" selection-end-line="91" selection-end-column="83" />
               <folding>
                 <element signature="n#!!doc" expanded="true" />
               </folding>
@@ -75,8 +76,8 @@
       <file leaf-file-name="GameView.js" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/js/Game/GameView.js">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="536">
-              <caret line="51" column="56" selection-start-line="51" selection-start-column="56" selection-end-line="51" selection-end-column="56" />
+            <state relative-caret-position="341">
+              <caret line="49" column="47" selection-start-line="49" selection-start-column="47" selection-end-line="49" selection-end-column="47" />
               <folding />
             </state>
           </provider>
@@ -107,10 +108,10 @@
         <option value="$PROJECT_DIR$/resources/js/Game/Player.js" />
         <option value="$PROJECT_DIR$/resources/js/Game/GameController.js" />
         <option value="$PROJECT_DIR$/index.html" />
-        <option value="$PROJECT_DIR$/resources/css/default.css" />
-        <option value="$PROJECT_DIR$/resources/js/Game/GameView.js" />
         <option value="$PROJECT_DIR$/resources/js/Game/GameModel.js" />
         <option value="$PROJECT_DIR$/resources/js/Game/LetterPoker.js" />
+        <option value="$PROJECT_DIR$/resources/js/Game/GameView.js" />
+        <option value="$PROJECT_DIR$/resources/css/default.css" />
       </list>
     </option>
   </component>
@@ -1029,7 +1030,7 @@
       <workItem from="1487762690180" duration="163000" />
       <workItem from="1487763894006" duration="94000" />
       <workItem from="1487764532605" duration="17000" />
-      <workItem from="1487764707369" duration="14859000" />
+      <workItem from="1487764707369" duration="16395000" />
     </task>
     <task id="LOCAL-00001" summary="programmstruktur 0.1">
       <created>1487600572044</created>
@@ -1115,11 +1116,18 @@
       <option name="project" value="LOCAL" />
       <updated>1487783835133</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="markCurrentPlayer (View/model/main)">
+      <created>1487785688541</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1487785688542</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="36630000" />
+    <option name="totallyTimeSpent" value="38166000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1440" height="900" extended-state="0" />
@@ -1191,7 +1199,8 @@
     <MESSAGE value="getPot(model) + playerDivs (index)" />
     <MESSAGE value="message (model, main, view)" />
     <MESSAGE value="messageEventListener" />
-    <option name="LAST_COMMIT_MESSAGE" value="messageEventListener" />
+    <MESSAGE value="markCurrentPlayer (View/model/main)" />
+    <option name="LAST_COMMIT_MESSAGE" value="markCurrentPlayer (View/model/main)" />
     <option name="PRESELECT_EXISTING_CHANGELIST" value="false" />
   </component>
   <component name="XDebuggerManager">
@@ -1605,18 +1614,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/css/default.css">
+    <entry file="file://$PROJECT_DIR$/resources/js/Game/LetterPoker.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="473">
-          <caret line="95" column="26" selection-start-line="95" selection-start-column="16" selection-end-line="95" selection-end-column="26" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/js/Game/GameModel.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="150">
-          <caret line="40" column="0" selection-start-line="40" selection-start-column="0" selection-end-line="40" selection-end-column="0" />
+        <state relative-caret-position="476">
+          <caret line="91" column="83" selection-start-line="91" selection-start-column="83" selection-end-line="91" selection-end-column="83" />
           <folding>
             <element signature="n#!!doc" expanded="true" />
           </folding>
@@ -1625,27 +1626,35 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/index.html">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="316">
+        <state relative-caret-position="375">
           <caret line="25" column="34" selection-start-line="25" selection-start-column="34" selection-end-line="25" selection-end-column="34" />
           <folding />
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/resources/js/Game/GameModel.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="671">
+          <caret line="356" column="57" selection-start-line="356" selection-start-column="57" selection-end-line="356" selection-end-column="57" />
+          <folding>
+            <element signature="n#!!doc" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/resources/js/Game/GameView.js">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="536">
-          <caret line="51" column="56" selection-start-line="51" selection-start-column="56" selection-end-line="51" selection-end-column="56" />
+        <state relative-caret-position="341">
+          <caret line="49" column="47" selection-start-line="49" selection-start-column="47" selection-end-line="49" selection-end-column="47" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/js/Game/LetterPoker.js">
+    <entry file="file://$PROJECT_DIR$/resources/css/default.css">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="551">
-          <caret line="118" column="0" selection-start-line="118" selection-start-column="0" selection-end-line="118" selection-end-column="0" />
-          <folding>
-            <element signature="n#!!doc" expanded="true" />
-          </folding>
+        <state relative-caret-position="512">
+          <caret line="103" column="9" selection-start-line="103" selection-start-column="9" selection-end-line="103" selection-end-column="9" />
+          <folding />
         </state>
       </provider>
     </entry>

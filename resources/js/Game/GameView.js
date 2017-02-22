@@ -47,13 +47,20 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updateCurrentPlayer(playerInd, playerView){
     for(var i=0; i < playerView.length; i++){
       if(playerView[i].innerHTML === "Player " + playerInd){
-        playerView[i].style.background = "green";
+        playerView[i].style.borderColor = "gold";
       }
-      else{ playerView[i].style.background = "sandybrown";}
+      else{ playerView[i].style.borderColor = "black";}
     }
   }
 
+  function updatePlayerOut(id, playerView){
+    for(var i=0; i < playerView.length; i++){
+      if(playerView[i].innerHTML === "Player " + id){
+        playerView[i].style.background = "red";
+    }}
+  }
 
+  that.updatePlayerOut=updatePlayerOut;
   that.updateCurrentPlayer=updateCurrentPlayer;
   that.updateActionAlert = updateActionAlert;
   that.initPlayers = initPlayers;

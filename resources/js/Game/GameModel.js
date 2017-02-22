@@ -32,12 +32,13 @@ LetterPoker.GameModel = function (dataProvider) {
         onRivered,
         onShowdown,
       sendMessage,
-      onCurrentPlayer;
+      onChangedPlayer,
+      onPlayerLeft;
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
         nextBettingRound();
-      onCurrentPlayer(currentPlayerIndex);
+      onChangedPlayer(currentPlayerIndex);
 
     }
 
@@ -156,7 +157,7 @@ LetterPoker.GameModel = function (dataProvider) {
                 console.log("No player is in!")
             }
         }
-      onCurrentPlayer(currentPlayerIndex);
+      onChangedPlayer(currentPlayerIndex);
 
 
     }
@@ -174,6 +175,7 @@ LetterPoker.GameModel = function (dataProvider) {
         }
         console.log("Player " + currentPlayerIndex + " is out!");
       sendMessage("Player " + currentPlayerIndex + " is out!");
+        onPlayerLeft(currentPlayerIndex);
         nextPlayer(players.length);
         console.log("Player " + currentPlayerIndex + " is on turn");
 
@@ -303,7 +305,7 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function setCurrentPlayerListener(listener){
-      onCurrentPlayer = listener;
+      onChangedPlayer = listener;
     }
 
     function setMessageListener(listener){   sendMessage = listener; }
@@ -327,6 +329,10 @@ LetterPoker.GameModel = function (dataProvider) {
     function setOnShowdownListener(listener) {
         onShowdown = listener
     }
+  
+    function setOnPlayerLeftListener(listener){
+      onPlayerLeft = listener;
+    }
 
 
 
@@ -348,5 +354,6 @@ LetterPoker.GameModel = function (dataProvider) {
     that.setOnTurnListener = setOnTurnListener
     that.setOnRiverListener = setOnRiverListener
     that.setOnShowdownListener = setOnShowdownListener
+    that.setOnPlayerLeftListener=setOnPlayerLeftListener;
     return that;
 };

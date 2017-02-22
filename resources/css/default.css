@@ -93,14 +93,15 @@ h1 {
 .player
 {
     padding-bottom: 8%;
-    background: sandybrown;
-    border: 1px solid black;
+    background: green;
+    border: 5px solid black;
     float: left;
     width: 8%;
     margin: 1% 1%;
     visibility: hidden;
     font-size: 20px;
     text-align: center;
+    color: white;
 }
 
 .alert {

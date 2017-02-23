@@ -32,22 +32,22 @@ LetterPoker = (function () {
     function preFlop() {
 
 
-        view.onHand(model.getCurrentPlayer().getHand());
+        view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
+        
     }
 
     function flop() {
-
-        view.onFlop(model.getCommunity());
+        var flopScore = [model.getScoreForChar(model.getCommunity()[0]), model.getScoreForChar(model.getCommunity()[1]), model.getScoreForChar(model.getCommunity()[2])];
+        view.onFlop(model.getCommunity(), flopScore);
     }
 
     function turn() {
-
-        view.onTurn(model.getCommunity());
+        view.onTurn(model.getCommunity(), model.getScoreForChar(model.getCommunity()[3]));
     }
 
     function river() {
 
-        view.onRiver(model.getCommunity());
+        view.onRiver(model.getCommunity(), model.getScoreForChar(model.getCommunity()[4]));
     }
 
     function showdown() {

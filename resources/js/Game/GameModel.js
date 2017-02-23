@@ -157,7 +157,6 @@ LetterPoker.GameModel = function (dataProvider) {
 
     function nextPlayer(playersIn) {
         console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack());
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         if (currentPlayerIndex < players.length - 1) {
 
             currentPlayerIndex++;
@@ -203,8 +202,11 @@ LetterPoker.GameModel = function (dataProvider) {
         }
 
         sendMessage("Player " + currentPlayerIndex + " is out!");
-        onPlayerLeft(currentPlayerIndex);
-        nextPlayer(players.length);
+      onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+
+      onPlayerLeft(currentPlayerIndex);
+      nextPlayer(players.length);
+
 
     }
 
@@ -222,8 +224,11 @@ LetterPoker.GameModel = function (dataProvider) {
             console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
             nextBettingRound();
         }
-        nextPlayer(players.length);
+      onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+
+      nextPlayer(players.length);
         console.log("Player " + currentPlayerIndex + " is on turn");
+
     }
 
 
@@ -240,8 +245,10 @@ LetterPoker.GameModel = function (dataProvider) {
         console.log("Player " + currentPlayerIndex + " raises by " +
             parseInt(input) + " . Pot: " + pot);
         sendMessage("Player " + currentPlayerIndex + " raises by " + parseInt(input));
-        nextPlayer(players.length);
+      onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+      nextPlayer(players.length);
         console.log("Player " + currentPlayerIndex + " is on turn");
+
 
     }
 
@@ -442,17 +449,17 @@ LetterPoker.GameModel = function (dataProvider) {
     that.setCommunity = setCommunity;
     that.getCommunity = getCommunity;
     that.getCurrentPlayer = getCurrentPlayer;
-    that.onFold = onFold
-    that.onCheck = onCheck
-    that.onRaise = onRaise
-    that.onWordInput = onWordInput
+    that.onFold = onFold;
+    that.onCheck = onCheck;
+    that.onRaise = onRaise;
+    that.onWordInput = onWordInput;
     that.getPot = getPot;
-    that.getScoreForChar = getScoreForChar
-    that.setOnPreFlopListener = setOnPreFlopListener
-    that.setOnFlopListener = setOnFlopListener
-    that.setOnTurnListener = setOnTurnListener
-    that.setOnRiverListener = setOnRiverListener
-    that.setOnShowdownListener = setOnShowdownListener
+    that.getScoreForChar = getScoreForChar;
+    that.setOnPreFlopListener = setOnPreFlopListener;
+    that.setOnFlopListener = setOnFlopListener;
+    that.setOnTurnListener = setOnTurnListener;
+    that.setOnRiverListener = setOnRiverListener;
+    that.setOnShowdownListener = setOnShowdownListener;
     that.setOnPlayerLeftListener = setOnPlayerLeftListener;
     return that;
 };

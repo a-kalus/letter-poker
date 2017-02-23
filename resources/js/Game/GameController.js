@@ -45,6 +45,7 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
     
     function onWord(){
         onWordLogged(wordInputEl.value);
+        
     }
 
 

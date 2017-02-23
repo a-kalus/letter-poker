@@ -91,7 +91,8 @@ LetterPoker = (function () {
     function onLeaveGameClicked() {}
     
     function onWordLogged(input){
-        model.onWordInput(input);
+      model.onWordInput(input);
+      document.getElementById("wordInput").value = "";
     }
 
     function onPlayerLeft(playerOutId) {

@@ -40,6 +40,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i =0; i < numberPl; i++){
       playerView[i].style.visibility = "visible";
       playerView[i].innerHTML = "Player " + i + " " + chipsPerPlayer;
+      console.log(playerView[i].innerHTML);
+
     }
   }
   

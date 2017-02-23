@@ -194,18 +194,19 @@ LetterPoker.GameModel = function (dataProvider) {
         players[currentPlayerIndex].changeChipStack(-smallBlind);
         pot = pot + smallBlind;
         players[currentPlayerIndex].setOut();
+        sendMessage("Player " + currentPlayerIndex + " is out!");
+        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+        onPlayerLeft(currentPlayerIndex);
+
+
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
             console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
             adjustFinalPlayer();
             nextBettingRound();
+        } else {
+            nextPlayer(players.length);
+            console.log("Player " + currentPlayerIndex + " is on turn");
         }
-
-        sendMessage("Player " + currentPlayerIndex + " is out!");
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
-
-        onPlayerLeft(currentPlayerIndex);
-        nextPlayer(players.length);
-
 
     }
 
@@ -215,6 +216,7 @@ LetterPoker.GameModel = function (dataProvider) {
         }
         players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
         pot = pot + smallBlind + bigBlind;
+        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind) + " . Pot: " + pot);
         sendMessage("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind));
 
@@ -222,11 +224,10 @@ LetterPoker.GameModel = function (dataProvider) {
         if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
             console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
             nextBettingRound();
+        } else {
+            nextPlayer(players.length);
+            console.log("Player " + currentPlayerIndex + " is on turn");
         }
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
-
-        nextPlayer(players.length);
-        console.log("Player " + currentPlayerIndex + " is on turn");
 
     }
 
@@ -274,8 +275,9 @@ LetterPoker.GameModel = function (dataProvider) {
             console.log("no winner?");
         } else {
             for (var i = 0; i < winners.length; i++) {
-                players[winners[i]].changeChipStack(pot / winners.length);
+                players[winners[i]].changeChipStack(Math.round(pot / winners.length));
                 winMessage = winMessage + winners[i] + ", "
+                onChipstackUpdated(winners[i], players[winners[i]].getChipStack());
                 console.log(winners[i] + "is a winner");
             }
         }
@@ -300,10 +302,10 @@ LetterPoker.GameModel = function (dataProvider) {
         nextPlayer(players.length);
         adjustFinalPlayer();
         console.log("DEALER: " + dealerIndex + "FIRST PLAYER: " + currentPlayerIndex + "FINAL PLAYER: " + getIndexOfFinalPlayer(currentPlayerIndex));
-        
+
         setCommunity();
         onNewGameRound();
-       
+
     }
 
     function getCommunity() {
@@ -312,8 +314,8 @@ LetterPoker.GameModel = function (dataProvider) {
 
     function getFirstPosition(playersIn, dealer) {
         var firstPos;
-        if (dealerIndex < players.length - 1) {
-            firstPos = dealerIndex + 1;
+        if (dealer < players.length - 1) {
+            firstPos = dealer + 1;
 
         } else {
             firstPos = 0;
@@ -378,6 +380,10 @@ LetterPoker.GameModel = function (dataProvider) {
     function nextBettingRound() {
         bettingRound++;
         bigBlind = 0;
+        currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
+        console.log("Betting Phase " + bettingRound + " jetzt wieder am Zug: " + currentPlayerIndex)
+        adjustFinalPlayer();
+        onChangedPlayer(currentPlayerIndex);
         switch (bettingRound) {
         case 1:
             preFlop();
@@ -397,6 +403,8 @@ LetterPoker.GameModel = function (dataProvider) {
         default:
             break;
         }
+
+
     }
 
     function getPot() {
@@ -471,7 +479,7 @@ LetterPoker.GameModel = function (dataProvider) {
 
 
 
-    
+
     that.players = players;
     that.startGame = startGame;
     that.drawLetter = drawLetter;

@@ -30,10 +30,8 @@ LetterPoker = (function () {
     }
 
     function preFlop() {
-
-
         view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-        
+
     }
 
     function flop() {
@@ -80,6 +78,12 @@ LetterPoker = (function () {
 
     function onChangedPlayer(currentPlayer) {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));
+        view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
+
+    }
+  
+    function onHideShowHand(){
+        view.hideShowHand();
     }
 
     function onLeaveGameClicked() {}
@@ -96,7 +100,8 @@ LetterPoker = (function () {
 
 
 
-        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementsByClassName("btn btn-success")[1], document.getElementById("checkButton"), document.getElementsByClassName("btn btn-danger")[0], document.getElementById("logWordButton"), document.getElementById("wordInput"));
+        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementById("checkRaise"), document.getElementById("checkButton"),
+          document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
 
         gameController.init();
         gameController.setGameStartedListener(onGameStarted);
@@ -105,12 +110,12 @@ LetterPoker = (function () {
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
         view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers);
 
-
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnWordListener(onWordLogged);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
+        gameController.setHideShowListener(onHideShowHand);
 
 
 

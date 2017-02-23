@@ -1,22 +1,25 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl) {
+LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, hideShowButton) {
     "use strict";
     var that = {},
         onRaiseClicked,
         onCheckClicked,
         onFoldClicked,
         onWordLogged,
-        onLeaveGameClicked;
+        onLeaveGameClicked,
+        onHideShowHand;
 
 
 
     function init() {
+        hideShowButton.addEventListener("click", hideShowHand);
         raiseEl.addEventListener("click", onRaise);
         checkEl.addEventListener("click", onCheck);
         foldEl.addEventListener("click", onFold);
         logWordEl.addEventListener("click", onWord);
+        
         //leaveGame.addEventListener("click", onLeaveGame);
     }
 
@@ -32,6 +35,10 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onCheckClicked();
     }
 
+    function hideShowHand(){
+        onHideShowHand();
+    }
+
     function onFold() {
         onFoldClicked();
     }
@@ -43,6 +50,10 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
 
     function onLeaveGame() {
         onLeaveGameClicked();
+    }
+
+    function setHideShowListener(listener){
+        onHideShowHand = listener;
     }
 
     function setOnRaiseListener(listener) {
@@ -70,8 +81,9 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
 
     }
 
+    that.hideShowHand=hideShowHand;
     that.setGameStartedListener = setGameStartedListener;
-
+    that.setHideShowListener=setHideShowListener;
     that.onRaise = onRaise;
     that.onCheck = onCheck;
     that.onFold = onFold;

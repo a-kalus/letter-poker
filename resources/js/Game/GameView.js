@@ -26,6 +26,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function onHand(playerHand, hand1Score, hand2Score){
     handView[0].innerHTML = playerHand[0] + "(" + hand1Score + ")";
     handView[1].innerHTML = playerHand[1] + "(" + hand2Score + ")";
+    handView[0].style.background ="black";
+    handView[1].style.background ="black";
   }
 
   function updatePot (potView, pot){
@@ -59,7 +61,22 @@ LetterPoker.GameView = function (communityStackView, handView) {
         playerView[i].style.background = "red";
     }}
   }
+  
+  function changeHandToCurrentPlayer(){
+    
+  }
 
+  function hideShowHand(){
+    if(handView[0].style.background === "black"){ handView[0].style.background ="white";
+      handView[1].style.background ="white";}
+    else{ handView[0].style.background ="black";
+      handView[1].style.background ="black";}
+
+
+  }
+
+  that.hideShowHand=hideShowHand;
+  that.changeHandToCurrentPlayer=changeHandToCurrentPlayer;
   that.updatePlayerOut=updatePlayerOut;
   that.updateCurrentPlayer=updateCurrentPlayer;
   that.updateActionAlert = updateActionAlert;

@@ -33,6 +33,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updatePot (potView, pot){
     console.log(potView.innerHTML);
     potView.innerHTML = "Pot: " + pot;
+    
   }
   
   function initPlayers(playerView, numberPl, chipsPerPlayer){
@@ -44,8 +45,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
   
   function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){
     var playerStr  = "Player " + currentPlayer;
-    console.log(playerStr);
-    console.log(updatedPlayerStack);
     for(var i=0; i < playerView.length; i++){
       if(!playerView[i].innerHTML.indexOf(playerStr)){
         playerView[i].innerHTML = "Player " + i + " " + updatedPlayerStack;

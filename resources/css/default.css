@@ -19,12 +19,11 @@ h1 {
     margin-left: 50px;
 }
 
-
+#game-screen{}
 
 #leaveGame {
     margin-left: 150px;
 }
-
 .collapse {
     margin: 20px;
 }
@@ -55,6 +54,8 @@ h1 {
 }
 
 .word-input {
+    margin-right: 5px;
+    margin-left: 5px;
     float: right;
     width: 200px;
     height: 40px;
@@ -97,12 +98,12 @@ h1 {
 
 .player
 {
-    padding-bottom: 8%;
+    padding-bottom: 3%;
     background: green;
     border: 5px solid black;
     float: left;
-    width: 8%;
-    margin: 1% 1%;
+    width: 9%;
+    margin: 4px;
     visibility: hidden;
     font-size: 20px;
     text-align: center;
@@ -130,6 +131,7 @@ h1 {
 
 #logWordButton {
     float:right;
+    margin-right:10px;
 }
 
 

@@ -81,8 +81,7 @@ LetterPoker = (function () {
     function onChangedPlayer(currentPlayer) {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));
         view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-
-
+        
     }
   
     function onHideShowHand(){
@@ -107,7 +106,7 @@ LetterPoker = (function () {
 
 
 
-        gameController = new LetterPoker.GameController(document.getElementsByClassName("btn btn-warning")[0], document.getElementById("checkRaise"), document.getElementById("checkButton"),
+        gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("checkRaise"), document.getElementById("checkButton"),
           document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
 
         gameController.init();

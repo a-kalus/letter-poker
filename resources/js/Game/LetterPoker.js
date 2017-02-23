@@ -88,7 +88,11 @@ LetterPoker = (function () {
         view.hideShowHand();
     }
     
-    function setupNewGameRound(){}
+    function setupNewGameRound(){
+      view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
+      view.resetGameView(document.getElementsByClassName("player"));
+      view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
+    }
 
     function onLeaveGameClicked() {}
     

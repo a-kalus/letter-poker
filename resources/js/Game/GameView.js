@@ -18,6 +18,16 @@ LetterPoker.GameView = function (communityStackView, handView) {
     communityStackView[3].style.visibility = "visible";
   }
 
+  function resetGameView(playerView){
+    for(var i=0; i < playerView.length; i++){
+      playerView[i].style.background = "green";
+    }
+    for(var y=0; y< communityStackView.length;y++){
+      communityStackView[y].style.visibility = "hidden";
+    }
+
+  }
+
   function onRiver(community, riverScore){
     communityStackView[4].innerHTML = community[4] + "(" + riverScore + ")";
     communityStackView[4].style.visibility = "visible";
@@ -89,6 +99,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   }
 
+  that.resetGameView=resetGameView;
   that.updatePlayerStack=updatePlayerStack;
   that.hideShowHand=hideShowHand;
   that.changeHandToCurrentPlayer=changeHandToCurrentPlayer;

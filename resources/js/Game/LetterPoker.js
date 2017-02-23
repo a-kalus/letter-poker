@@ -87,6 +87,8 @@ LetterPoker = (function () {
     function onHideShowHand(){
         view.hideShowHand();
     }
+    
+    function setupNewGameRound(){}
 
     function onLeaveGameClicked() {}
     
@@ -135,6 +137,7 @@ LetterPoker = (function () {
         model.setCurrentPlayerListener(onChangedPlayer);
         model.setOnPlayerLeftListener(onPlayerLeft);
         model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
+        model.setOnNewGameRoundListener(setupNewGameRound);
 
         //onGameStarted();
         model.startGame(numberOfPlayers, chipsPerPlayer);

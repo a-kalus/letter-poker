@@ -63,6 +63,7 @@ LetterPoker = (function () {
         if (raiseAmount > 0) {
             model.onRaise(raiseAmount);
           document.getElementById("noRaise").style.visibility = "hidden";
+          document.getElementById("collapseExample"). className = "collapse";
         } else {
           document.getElementById("noRaise").style.visibility = "visible";
         }

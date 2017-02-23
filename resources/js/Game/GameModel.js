@@ -281,14 +281,11 @@ LetterPoker.GameModel = function (dataProvider) {
         }
         
         currentPlayerIndex=dealerIndex;
-        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
-        players[dealerIndex].setlastPlayerToMove(true);
         nextPlayer(players.length);
-        dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex);
-        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
         dealerIndex=currentPlayerIndex;
         nextPlayer(players.length);
-        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
+        adjustFinalPlayer();
+        console.log("DEALER: "+dealerIndex+ "FIRST PLAYER: " +currentPlayerIndex+"FINAL PLAYER: "+getIndexOfFinalPlayer(currentPlayerIndex));
     }
 
     function getCommunity() {

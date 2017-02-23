@@ -63,16 +63,17 @@ LetterPoker.GameModel = function (dataProvider) {
             players.push(p);
 
         }
-
+        //setRandom?
         currentPlayerIndex = 0;
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex);
+        console.log("DEALER: "+dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
-        console.log("last Player to move is Player " + getIndexOfFinalPlayer(currentPlayerIndex));
+       
 
     }
 
     function preFlop() {
-        smallBlind = standardBlind;
+        //smallBlind = standardBlind;
         setCommunity();
         onPreFlopped();
         console.log("preFlop")
@@ -98,7 +99,6 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function showdown() {
-
         onShowdown();
         sendMessage("Showdown!");
     }
@@ -190,6 +190,8 @@ LetterPoker.GameModel = function (dataProvider) {
         pot = pot + smallBlind;
         players[currentPlayerIndex].setOut();
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
+            console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
+            adjustFinalPlayer();
             nextBettingRound();
         }
 
@@ -237,6 +239,9 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function onWordInput(input) {
+        if (bettingRound !=5) {
+            return;
+        }
 
         players[currentPlayerIndex].setWord(input);
 
@@ -262,7 +267,28 @@ LetterPoker.GameModel = function (dataProvider) {
             }
         }
         sendMessage(winMessage);
-        //nextGame()!
+        initNextGameRound();
+    }
+    
+    function initNextGameRound(){
+        bettingRound = 0,
+        pot = 0,
+        smallBlind = standardBlind,
+        bigBlind = 0;
+        
+        for (var i = 0; i < players.length; i++){
+            players[i].onNextGameRound();
+        }
+        
+        currentPlayerIndex=dealerIndex;
+        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
+        players[dealerIndex].setlastPlayerToMove(true);
+        nextPlayer(players.length);
+        dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex);
+        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
+        dealerIndex=currentPlayerIndex;
+        nextPlayer(players.length);
+        console.log("DEALER: "+dealerIndex+ "current " +currentPlayerIndex)
     }
 
     function getCommunity() {
@@ -287,7 +313,6 @@ LetterPoker.GameModel = function (dataProvider) {
             players[i].setlastPlayerToMove(false);
         }
         players[getIndexOfFinalPlayer(currentPlayerIndex)].setlastPlayerToMove(true);
-        //console.log("last Player to move is Player " + getIndexOfFinalPlayer(currentPlayerIndex));
     }
 
     function getBettingPlayerIndexes() {

@@ -2,68 +2,76 @@
 /* global GameModel */
 
 LetterPoker.GameModel.Player = function (number, chips) {
-  "use strict";
-  var that = {},
-      chipstack=chips,
-      id="Player_"+number,
-      hand= new Array(2),
-      out=false,
-      lastPlayerToMove=false,
-      word="",
-    
-      States ={
-          undecided:0,
-          call:1,
-          raise:2,
-          fold:3
-      },
-      state=States.undecided;
-    
-    function setHand(c1, c2){
-        hand[0]=c1;
-        hand[1]=c2;
+    "use strict";
+    var that = {},
+        chipstack = chips,
+        id = "Player_" + number,
+        hand = new Array(2),
+        out = false,
+        lastPlayerToMove = false,
+        word = "",
+
+        States = {
+            undecided: 0,
+            call: 1,
+            raise: 2,
+            fold: 3
+        },
+        state = States.undecided;
+
+    function setHand(c1, c2) {
+        hand[0] = c1;
+        hand[1] = c2;
     }
-    
-    function changeChipStack(difference){
+
+    function changeChipStack(difference) {
         chipstack = chipstack + difference;
     }
-    
-    function setWord(input){
-        word=input;
+
+    function setWord(input) {
+        word = input;
     }
-    
-    function setOut(){
+
+    function setOut() {
         out = true;
     }
-    
-    function setlastPlayerToMove(lastToMove){
-       lastPlayerToMove = lastToMove;
+
+    function onNextGameRound() {
+        hand = new Array(2),
+        out = false,
+        lastPlayerToMove = false,
+        word = "";
     }
-    
-    function getChipStack(){
+
+    function setlastPlayerToMove(lastToMove) {
+        lastPlayerToMove = lastToMove;
+    }
+
+    function getChipStack() {
         return chipstack;
     }
-  
-    function getHand(){
+
+    function getHand() {
         return hand;
     }
-    
-    function getIfOut(){
+
+    function getIfOut() {
         return out;
     }
-    
-    function getIflastPlayerToMove(){
+
+    function getIflastPlayerToMove() {
         return lastPlayerToMove;
     }
-    function getWord(){
+
+    function getWord() {
         return word;
     }
 
-    that.States=States
+    that.States = States
     that.state = state
     that.setOut = setOut
-    that.setlastPlayerToMove=setlastPlayerToMove
-    that.getIflastPlayerToMove=getIflastPlayerToMove
+    that.setlastPlayerToMove = setlastPlayerToMove
+    that.getIflastPlayerToMove = getIflastPlayerToMove
     that.changeChipStack = changeChipStack
     that.getChipStack = getChipStack
     that.getIfOut = getIfOut
@@ -71,5 +79,6 @@ LetterPoker.GameModel.Player = function (number, chips) {
     that.getHand = getHand
     that.getWord = getWord
     that.setWord = setWord
-  return that;
+    that.onNextGameRound = onNextGameRound
+    return that;
 };

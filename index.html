@@ -75,8 +75,9 @@
 
 <div class="collapse" id="collapseExample"> 
     <div class="well"> 
-        <input type="text" class="raiseInput" maxlength="4" /> 
+        <input type="text" class="raiseInput" id="raiseInput" maxlength="4" /> 
     <button type="button" class="btn btn-success btn-lg" id="checkRaise">Raise blind by this amount!</button> 
+        <span id="noRaise"> Raise field is null or empty. </span>
     </div> 
 </div>
 </div>
@@ -93,7 +94,7 @@
 <script src="resources/js/Game/GameView.js"></script>
 <script src="resources/js/Game/Player.js"></script>
 <script>
-    LetterPoker.init(5);
+    LetterPoker.init(5, 1000);
 </script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>

@@ -35,10 +35,21 @@ LetterPoker.GameView = function (communityStackView, handView) {
     potView.innerHTML = "Pot: " + pot;
   }
   
-  function initPlayers(playerView, numberPl){
+  function initPlayers(playerView, numberPl, chipsPerPlayer){
     for(var i =0; i < numberPl; i++){
       playerView[i].style.visibility = "visible";
-      playerView[i].innerHTML = "Player " + i;
+      playerView[i].innerHTML = "Player " + i + " " + chipsPerPlayer;
+    }
+  }
+  
+  function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){
+    var playerStr  = "Player " + currentPlayer;
+    console.log(playerStr);
+    console.log(updatedPlayerStack);
+    for(var i=0; i < playerView.length; i++){
+      if(!playerView[i].innerHTML.indexOf(playerStr)){
+        playerView[i].innerHTML = "Player " + i + " " + updatedPlayerStack;
+      }
     }
   }
 
@@ -46,9 +57,10 @@ LetterPoker.GameView = function (communityStackView, handView) {
     actionView.innerHTML = "Event: " + message;
   }
 
-  function updateCurrentPlayer(playerInd, playerView){
+  function updateCurrentPlayer(playerId, playerView){
     for(var i=0; i < playerView.length; i++){
-      if(playerView[i].innerHTML === "Player " + playerInd){
+      var playerStr  = "Player " + playerId;
+      if(!playerView[i].innerHTML.indexOf(playerStr)){
         playerView[i].style.borderColor = "gold";
       }
       else{ playerView[i].style.borderColor = "black";}
@@ -57,7 +69,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   function updatePlayerOut(id, playerView){
     for(var i=0; i < playerView.length; i++){
-      if(playerView[i].innerHTML === "Player " + id){
+      var playerStr  = "Player " + id;
+      if(!playerView[i].innerHTML.indexOf(playerStr)){
         playerView[i].style.background = "red";
     }}
   }
@@ -75,6 +88,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   }
 
+  that.updatePlayerStack=updatePlayerStack;
   that.hideShowHand=hideShowHand;
   that.changeHandToCurrentPlayer=changeHandToCurrentPlayer;
   that.updatePlayerOut=updatePlayerOut;

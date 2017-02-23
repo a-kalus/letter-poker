@@ -59,10 +59,12 @@ LetterPoker = (function () {
 
     function onRaiseClicked() {
         var raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
+        document.getElementById("raiseInput").value = "";
         if (raiseAmount > 0) {
             model.onRaise(raiseAmount);
+          document.getElementById("noRaise").style.visibility = "hidden";
         } else {
-            alert("no Raise");
+          document.getElementById("noRaise").style.visibility = "visible";
         }
         view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
 
@@ -80,6 +82,7 @@ LetterPoker = (function () {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));
         view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
 
+
     }
   
     function onHideShowHand(){
@@ -96,7 +99,11 @@ LetterPoker = (function () {
         view.updatePlayerOut(playerOutId, document.getElementsByClassName("player"));
     }
 
-    function init(numberOfPlayers) {
+    function onChipstackUpdated(currentPlayer, updatedStack){
+      view.updatePlayerStack(document.getElementsByClassName("player"), updatedStack, currentPlayer);
+    }
+
+    function init(numberOfPlayers, chipsPerPlayer) {
 
 
 
@@ -108,7 +115,7 @@ LetterPoker = (function () {
 
         model = new LetterPoker.GameModel(LetterPoker.DataProvider);
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
-        view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers);
+        view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers, chipsPerPlayer);
 
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);
@@ -127,9 +134,10 @@ LetterPoker = (function () {
         model.setOnShowdownListener(showdown);
         model.setCurrentPlayerListener(onChangedPlayer);
         model.setOnPlayerLeftListener(onPlayerLeft);
+        model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
 
         //onGameStarted();
-        model.startGame(numberOfPlayers);
+        model.startGame(numberOfPlayers, chipsPerPlayer);
         model.setMessageListener(sendMessage);
 
     }

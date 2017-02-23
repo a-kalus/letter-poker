@@ -33,7 +33,8 @@ LetterPoker.GameModel = function (dataProvider) {
         onShowdown,
         sendMessage,
         onChangedPlayer,
-        onPlayerLeft;
+        onPlayerLeft,
+      onChipstackUpdated;
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
@@ -155,7 +156,8 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function nextPlayer(playersIn) {
-        console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack())
+        console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack());
+        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         if (currentPlayerIndex < players.length - 1) {
 
             currentPlayerIndex++;
@@ -177,6 +179,11 @@ LetterPoker.GameModel = function (dataProvider) {
 
 
     }
+
+    function setPlayersChipstackUpdatedListener(listener){
+      onChipstackUpdated = listener;
+    }
+
 
     function getCurrentPlayer() {
         return players[currentPlayerIndex];
@@ -429,9 +436,10 @@ LetterPoker.GameModel = function (dataProvider) {
 
 
 
+    that.setPlayersChipstackUpdatedListener = setPlayersChipstackUpdatedListener;
     that.setCurrentPlayerListener = setCurrentPlayerListener;
     that.setMessageListener = setMessageListener;
-    that.players = players
+    that.players = players;
     that.startGame = startGame;
     that.drawLetter = drawLetter;
     that.setCommunity = setCommunity;

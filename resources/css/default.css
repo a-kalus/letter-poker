@@ -89,6 +89,11 @@ h1 {
     margin: 10px;
 }
 
+#noRaise {
+    visibility: hidden;
+    color:red;
+}
+
 
 .player
 {

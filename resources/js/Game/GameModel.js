@@ -76,7 +76,6 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function preFlop() {
-        //smallBlind = standardBlind;
         setCommunity();
         onPreFlopped();
         console.log("preFlop")
@@ -102,10 +101,14 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function showdown() {
-        onShowdown();
+        //onShowdown();
         sendMessage("Showdown!");
     }
 
+    /**
+     * Returns an array that contains the index of the player with the most valued word
+     * and the players who got a word with the same value
+     */
     function calcWinners(bettingPlayerIndexes) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
@@ -132,12 +135,6 @@ LetterPoker.GameModel = function (dataProvider) {
         return winningPlayersIndexes;
     }
 
-    function lookUpWord() {
-        if (dataProvider.entryExists() == false) {
-            return false;
-        }
-    }
-
     function getWordValue(word, playerIndex) {
 
         var c1 = players[playerIndex].getHand()[0],
@@ -147,9 +144,6 @@ LetterPoker.GameModel = function (dataProvider) {
             return 0;
         }
 
-        if (dataProvider.update(lookUpWord, word) == false) {
-            return 0;
-        }
         var value = 0;
         for (var i = 0; i < word.length; i++) {
             value += getScoreForChar(word.charAt(i));
@@ -158,6 +152,11 @@ LetterPoker.GameModel = function (dataProvider) {
         return value;
 
     }
+
+    /**
+     * Determines the player who is next and saves his index in currentPlayerIndex.
+     * Informs the listener that this player is on turn now.
+     */
 
     function nextPlayer(playersIn) {
         console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack());
@@ -179,13 +178,8 @@ LetterPoker.GameModel = function (dataProvider) {
             }
         }
         onChangedPlayer(currentPlayerIndex);
-
-
     }
 
-    function getCurrentPlayer() {
-        return players[currentPlayerIndex];
-    }
 
     function onFold() {
         if (bettingRound > 4) {
@@ -252,18 +246,26 @@ LetterPoker.GameModel = function (dataProvider) {
 
     }
 
-    function onWordInput(input) {
-        if (bettingRound != 5) {
-            return;
+    function lookUpWord() {
+        if (dataProvider.entryExists() == false) {
+            players[currentPlayerIndex].setWord(players[currentPlayerIndex].getWord() + "(>invalid word<)");
         }
-
-        players[currentPlayerIndex].setWord(input);
-
+        console.log("player"+currentPlayerIndex+"s word "+players[currentPlayerIndex].getWord())
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
             onAllWordsLoggedIn();
         } else {
             nextPlayer(players.length);
         }
+
+    }
+
+    function onWordInput(input) {
+        if (bettingRound != 5) {
+            return;
+        }
+        players[currentPlayerIndex].setWord(input);
+        dataProvider.update(lookUpWord, input.toLowerCase());
+
 
     }
 
@@ -283,10 +285,11 @@ LetterPoker.GameModel = function (dataProvider) {
         }
         sendMessage(winMessage);
         initNextGameRound();
+
     }
 
     function initNextGameRound() {
-        bettingRound = 0,
+        bettingRound = 1,
             pot = 0,
             smallBlind = standardBlind,
             bigBlind = 0;
@@ -301,7 +304,6 @@ LetterPoker.GameModel = function (dataProvider) {
         dealerIndex = currentPlayerIndex;
         nextPlayer(players.length);
         adjustFinalPlayer();
-        console.log("DEALER: " + dealerIndex + "FIRST PLAYER: " + currentPlayerIndex + "FINAL PLAYER: " + getIndexOfFinalPlayer(currentPlayerIndex));
 
         setCommunity();
         onNewGameRound();
@@ -312,6 +314,9 @@ LetterPoker.GameModel = function (dataProvider) {
         return community.slice();
     }
 
+    /**
+     * Returns the betting player on the dealer's left
+     */
     function getFirstPosition(playersIn, dealer) {
         var firstPos;
         if (dealer < players.length - 1) {
@@ -357,11 +362,13 @@ LetterPoker.GameModel = function (dataProvider) {
             if (players[i].getIfOut() == false) {
                 list.push(i);
             }
-
         }
         return list;
     }
 
+    /**
+     * Returns whether the query is a combination of the community letters and char1 and char2
+     */
     function validCombination(query, char1, char2) {
         var possibleLetters = getCommunity();
         possibleLetters.push(char1);
@@ -381,7 +388,6 @@ LetterPoker.GameModel = function (dataProvider) {
         bettingRound++;
         bigBlind = 0;
         currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
-        console.log("Betting Phase " + bettingRound + " jetzt wieder am Zug: " + currentPlayerIndex)
         adjustFinalPlayer();
         onChangedPlayer(currentPlayerIndex);
         switch (bettingRound) {
@@ -405,10 +411,6 @@ LetterPoker.GameModel = function (dataProvider) {
         }
 
 
-    }
-
-    function getPot() {
-        return pot;
     }
 
     function getScoreForChar(char) {
@@ -437,12 +439,24 @@ LetterPoker.GameModel = function (dataProvider) {
 
     }
 
+
+    function getPot() {
+        return pot;
+    }
+
+
+    function getCurrentPlayer() {
+        return players[currentPlayerIndex];
+    }
+
+
+
     function setCurrentPlayerListener(listener) {
         onChangedPlayer = listener;
     }
 
-    function setMessageListener(listener) { 
-        sendMessage = listener; 
+    function setMessageListener(listener) {
+        sendMessage = listener;
     }
 
     function setOnPreFlopListener(listener) {
@@ -478,20 +492,17 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
 
-
-
     that.players = players;
     that.startGame = startGame;
-    that.drawLetter = drawLetter;
-    that.setCommunity = setCommunity;
-    that.getCommunity = getCommunity;
-    that.getCurrentPlayer = getCurrentPlayer;
     that.onFold = onFold;
     that.onCheck = onCheck;
     that.onRaise = onRaise;
     that.onWordInput = onWordInput;
+    that.getCommunity = getCommunity;
+    that.getCurrentPlayer = getCurrentPlayer;
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar;
+
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;
     that.setOnTurnListener = setOnTurnListener;

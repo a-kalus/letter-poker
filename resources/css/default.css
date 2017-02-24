@@ -1,15 +1,70 @@
-
+p {
+    text-align:center;
+}
 
 .page-header {
     text-align: center;
+}
+
+.pot {
+    color: cornsilk;
 }
 
 h1 {
     text-align: center;
 }
 
+
 #leaveGame {
     margin-left: 50px;
+}
+
+#game-screen{}
+
+#leaveGame {
+    margin-left: 150px;
+}
+.collapse {
+    margin: 20px;
+}
+
+.raiseInput {
+    width: 100px;
+    height: 40px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #16183F;
+    background-color: #FFF;
+    text-align: center;
+    font-size: 32px;
+}
+
+
+
+
+.well {margin: 20px;}
+
+.btn-group {
+    float: left;
+    margin-left: 50px;
+
+}
+
+.btn-primary .btn-danger .btn-success{
+}
+
+.word-input {
+    margin-right: 5px;
+    margin-left: 5px;
+    float: right;
+    width: 200px;
+    height: 40px;
+    border-style: solid;
+    border-width: 4px;
+    border-color: #16183F;
+    background-color: #FFF;
+    text-align: center;
+    font-size: 32px;
 }
 
 .points {
@@ -20,56 +75,49 @@ h1 {
     font-size:32px;
 }
 
-#leaveGame {
-    margin-left: 150px;
-}
-
-.players {
-    float: left;
-    width: 50px;
-    height: 50px;
-    margin: 30px;
-    font-size: 20px;
-    margin-left: 20px;
-}
-
-
-.btn-group {
-    float: left;
-    margin-left: 150px;
-}
-
-.btn-primary .btn-danger .btn-success{
-    height: 45px;
-}
-
-.word-input {
-    float: right;
-    display: block;
-    width: 200px;
-    height: 40px;
-    border-style: solid;
-    border-width: 4px;
-    border-color: #16183F;
-    background-color: #FFF;
-    text-align: center;
-    font-size: 32px;
-    text-transform: uppercase;
-    margin-right: 100px;
-}
 
 .container {
+    position: relative;
     background-color: green;
-    border: 40px solid green;
     padding: 50px;
+    height: 300px;
+    width: 80%;
     margin: 20px;
+    border: 1em solid black;
 }
 
+#checkRaise {
+    margin: 10px;
+}
+
+#noRaise {
+    visibility: hidden;
+    color:red;
+}
+
+
+.player
+{
+    padding-bottom: 3%;
+    background: green;
+    border: 5px solid black;
+    float: left;
+    width: 9%;
+    margin: 4px;
+    visibility: hidden;
+    font-size: 20px;
+    text-align: center;
+    color: white;
+}
+
+.alert {
+    font-size:30px;
+}
 .community {
     visibility:hidden;
     float: left;
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
     margin: 0 50px;
     border-style: solid;
     border-width: 4px;
@@ -81,20 +129,27 @@ h1 {
     text-transform: uppercase;
 }
 
+#logWordButton {
+    float:right;
+    margin-right:10px;
+}
+
+
 .hand {
     float: left;
-    width: 50px;
-    height: 50px;
-    margin: 0 10px;
+    width: 80px;
+    height: 80px;
+    margin-left: 5px;
+    margin-right: 5px;
     border-style: solid;
     border-width: 4px;
     border-color: #16183F;
-    background-color: #FFF;
+    background-color: black;
+    color: black;
     line-height: 60px;
     text-align: center;
     font-size: 32px;
     text-transform: uppercase;
+
 }
-
-
 

@@ -9,91 +9,91 @@
 </head>
 <body>
 
-    <div id="game-screen">
-        <div class="page-header">
-            <h1>Letter Poker</h1>
-        </div>
-        <!--<button type="button" class="btn btn-warning btn-lg" id="leaveGame">Aufstehen & Zurück in die Lobby</button>-->
-        <!--<br>-->
+<div id="game-screen">
+    <div class="page-header">
+        <h1>Letter Poker</h1>
+    </div>
+    <!--<button type="button" class="btn btn-warning btn-lg" id="leaveGame">Aufstehen & Zurück in die Lobby</button>
+    <br>-->
+    <div class="alert alert-success" role="alert">Event: </div>
 
-        <div class="otherPlayers">
-            <span class="players" id="player1">#1 </br> Punkte: </span>
-            <span class="players" id="player2">#2 </br> Punkte: </span>
-            <span class="players" id="player3">#3 </br> Punkte: </span>
-            <span class="players" id="player4">#4 </br> Punkte: </span>
-            <span class="players" id="player5">#5 </br> Punkte: </span>
-            <span class="players" id="player6">#6 </br> Punkte: </span>
-            <span class="players" id="player7">#7 </br> Punkte: </span>
-            <span class="players" id="player8">#8 </br> Punkte: </span>
-            <span class="players" id="player9">#9 </br> Punkte: </span>
-        </div>
-        </br> </br> </br> </br>  </br> </br>
 
+    <div class="columns">
+        <div class="player"></div>
+        <div class="player"></div>
+        <div class="player"></div>
+        <div class="player"></div>
+        <div class="player"></div>
+    </div>
+
+    </br></br></br></br></br></br>
 
 
 
+    <div class="container">
 
-
-        <div class="container">
+        <div>
+            <div class="community_">
+                <span class="community"></span>
+                <span class="community"></span>
+                <span class="community"></span>
+                <span class="community"></span>
+                <span class="community"></span>
+            </div>
+            </br></br></br>
             <div>
-                <div class="community_">
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                </div>
-                </br> </br> </br> </br></br> </br> </br> </br>
-                <div>
-                    <h2 class="pot">Pot: </h2>
-                </div>
-
+            <h2 class="pot">Pot: </h2>
             </div>
         </div>
-
-        <input type="text" class="word-input" maxlength="7" />
-
-
-        <div class="btn-group" role="group" aria-label="...">
-            <button type="button" class="btn btn-success btn-lg" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">Raise!</button>
-            <button type="button" class="btn btn-primary btn-lg" id="checkButton">Check!</button>
-            <button type="button" class="btn btn-danger btn-lg" id="foldButton">Fold!</button>
-        </div>
-
-        <div class="hands">
-            <span class="hand"></span>
-            <span class="hand"></span>
-        </div>
-        <span class="points">Punktestand</span>
-        </div>
-    </br>
-
-
-    <div class="collapse" id="collapseExample">
-        <div class="well">
-            <input type="text" class="raiseInput" maxlength="4" />
-            <button type="button" class="btn btn-success btn-lg" id="checkRaise">Raise this amount!</button>
-        </div>
-    </div>
-
     </div>
 
 
 
+</div>
+<script src=""></script>
+<script src=""></script>
 
-    <script src=""></script>
-    <script src=""></script>
-    <script src="resources/js/Game/LetterPoker.js"></script>
-    <script src="resources/js/Data/DataProvider.js"></script>
-    <script src="resources/js/Game/GameController.js"></script>
-    <script src="resources/js/Game/GameModel.js"></script>
-    <script src="resources/js/Game/GameView.js"></script>
-    <script src="resources/js/Game/Player.js"></script>
-    <script>
-        LetterPoker.init(5);
-    </script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<div class="collapse" id="collapseExample"> 
+        <input type="text" class="raiseInput" id="raiseInput" maxlength="4" /> 
+        <button type="button" class="btn btn-success btn-lg" id="checkRaise">Raise blind by this amount!</button> 
+        <span id="noRaise"> Raise field is null or empty. </span>
+
+</div>
+
+<div class="btn-group" role="group" aria-label="...">
+    <button type="button" class="btn btn-success btn-lg" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+        Raise!</button>
+    <button type="button" class="btn btn-primary btn-lg" id="checkButton">Check!</button>
+    <button type="button" class="btn btn-danger btn-lg" id="foldButton">Fold!</button>
+</div>
+<div class="hands">
+    <span class="hand" id="handTile1"></span>
+    <span class="hand" id="handTile2"></span>
+</div>
+<button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide Hand!</button>
+<button type="button" class="btn btn-primary btn-lg" id="logWordButton">Log word!</button>
+
+<input type="text" class="word-input" id= "wordInput" maxlength="7" />
+
+</div>
+
+
+
+<script src=""></script>
+<script src=""></script>
+<script src="vendors/request/request.js"></script>
+<script src="resources/js/Game/LetterPoker.js"></script>
+<script src="resources/js/Data/DataProvider.js"></script>
+<script src="resources/js/Game/GameController.js"></script>
+<script src="resources/js/Game/GameModel.js"></script>
+<script src="resources/js/Game/GameView.js"></script>
+<script src="resources/js/Game/Player.js"></script>
+<script>
+    LetterPoker.init(5, 1000);
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 
 
 </body>

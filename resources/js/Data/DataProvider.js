@@ -3,37 +3,63 @@
 
 var LetterPoker = LetterPoker || {};
 LetterPoker.DataProvider = (function () {
-  "use strict";
+    "use strict";
 
-  const API_URL = "https://en.wiktionary.org/w/api.php?action=query&origin=*&format=json&titles={{title}}",
-    KEY = "key";
-  var that = {},
-    data;
+    const API_URL = "https://en.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
+        KEY = "key";
+    var that = {},
+        data;
 
-  function onSuccess(callback, dataForQuery) {
-    data[KEY] = JSON.parse(dataForQuery);
-    callback();
-  }
-
-  function update(callback, query) {
-    var options;
-    data = {};
-    options = {
-      url: API_URL.replace("{{title}}", query),
-      success: onSuccess.bind(query, callback),
-    };
-    //TODO: on success failed
-    request.get(options);
-  }
-
-  function entryExists() {
-    if (parseInt(Object.keys(data[KEY].query.pages)[0]) === -1) {
-      return false;
+    function onSuccess(callback, dataForQuery) {
+        data[KEY] = JSON.parse(dataForQuery);
+        callback();
     }
-    return true;
-  }
 
-  that.update = update;
-  that.entryExists = entryExists;
-  return that;
+    function update(callback, query) {
+        var options;
+        data = {};
+        options = {
+            url: API_URL.replace("{{title}}", query),
+            success: onSuccess.bind(query, callback),
+        };
+        //TODO: on success failed
+        request.get(options);
+    }
+
+    /**
+     * Checks whether the entry's word has a meaning in a specific language
+     * this is necessay to guarantee that the entry does not only refer to other languages
+     */
+    function extractContainsLanguage() {
+        var extract = JSON.stringify(data[KEY]);
+        if (extract.indexOf("English") != -1) {
+            return true
+        }
+        if (extract.indexOf("Translingual") != -1) {
+            return true
+        }
+        return false;
+    }
+    //TODO: rename to wordExists in all ressouces
+    function wordExists() {
+        
+        //check if entry exists
+        console.log(extractContainsLanguage());
+        var id = parseInt(Object.keys(data[KEY].query.pages)[0])
+        if (id === -1) {
+            return false;
+        }
+        
+        //check the language
+        if(extractContainsLanguage()==false){
+            return false;
+        }
+        
+
+        return true;
+    }
+
+    that.update = update;
+    that.wordExists = wordExists;
+    return that;
 }());

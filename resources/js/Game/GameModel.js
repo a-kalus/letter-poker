@@ -247,7 +247,7 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function lookUpWord() {
-        if (dataProvider.entryExists() == false) {
+        if (dataProvider.wordExists() == false) {
             players[currentPlayerIndex].setWord(players[currentPlayerIndex].getWord() + "(>invalid word<)");
         }
         console.log("player"+currentPlayerIndex+"s word "+players[currentPlayerIndex].getWord())

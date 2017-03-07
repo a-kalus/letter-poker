@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameModel = function (dataProvider) {
+LetterPoker.GameModel = function (dataProvider, language) {
     "use strict";
     var that = {},
         letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ", //add joker tiles
@@ -10,6 +10,7 @@ LetterPoker.GameModel = function (dataProvider) {
         THREE_POINT_CHARS = "BCMP",
         FOUR_POINT_CHARS = "FHVWY",
         FIVE_POINT_CHARS = "K",
+        SIX_POINT_CHARS = "",
         EIGHT_POINT_CHARS = "JX",
         TEN_POINT_CHARS = "QZ",
         CHIPS_PER_PLAYER = 1000,
@@ -36,6 +37,18 @@ LetterPoker.GameModel = function (dataProvider) {
         onPlayerLeft,
         onChipstackUpdated,
         onNewGameRound;
+   
+    if (language == "de") {
+        letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ", //add joker tiles
+        ONE_POINT_CHARS = "ENSIRTUAD",
+        TWO_POINT_CHARS = "HGLO",
+        THREE_POINT_CHARS = "MBWZ",
+        FOUR_POINT_CHARS = "CFKP",
+        FIVE_POINT_CHARS = "",
+        SIX_POINT_CHARS = "ÄJÜV",
+        EIGHT_POINT_CHARS = "ÖX",
+        TEN_POINT_CHARS = "QY";
+    }
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
@@ -71,7 +84,7 @@ LetterPoker.GameModel = function (dataProvider) {
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex);
         console.log("DEALER: " + dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
-
+        console.log(dataProvider)
 
     }
 
@@ -250,11 +263,27 @@ LetterPoker.GameModel = function (dataProvider) {
         if (dataProvider.wordExists() == false) {
             players[currentPlayerIndex].setWord(players[currentPlayerIndex].getWord() + "(>invalid word<)");
         }
-        console.log("player"+currentPlayerIndex+"s word "+players[currentPlayerIndex].getWord())
+        onWordEvaluated();
+    }
+
+    function onWordEvaluated() {
+        console.log("player" + currentPlayerIndex + "s word " + players[currentPlayerIndex].getWord())
         if (players[currentPlayerIndex].getIflastPlayerToMove()) {
             onAllWordsLoggedIn();
         } else {
             nextPlayer(players.length);
+        }
+    }
+
+    /**
+     * Necessary because german nounsc start uppercase and the german wiktionary is case sensitive
+     */
+    function lookUpWordCapitalized() {
+        if (dataProvider.wordExists() == false) {
+            var lowerCaseQuery = players[currentPlayerIndex].getWord().toLowerCase();
+            dataProvider.update(lookUpWord, lowerCaseQuery, language);
+        } else {
+            onWordEvaluated();
         }
 
     }
@@ -264,7 +293,15 @@ LetterPoker.GameModel = function (dataProvider) {
             return;
         }
         players[currentPlayerIndex].setWord(input);
-        dataProvider.update(lookUpWord, input.toLowerCase());
+
+        if (language != "de") {
+            dataProvider.update(lookUpWord, input.toLowerCase(), language);
+        } else {
+            input = input.toLowerCase();
+            input = input.charAt(0).toUpperCase() + input.slice(1);
+            console.log("input " + input);
+            dataProvider.update(lookUpWordCapitalized, input, language);
+        }
 
 
     }
@@ -375,6 +412,7 @@ LetterPoker.GameModel = function (dataProvider) {
         possibleLetters.push(char2);
         possibleLetters = possibleLetters.toString();
 
+        query = query.toUpperCase();
         for (var i = 0; i < query.length; i++) {
             if (possibleLetters.indexOf(query.charAt(i)) === -1) {
                 return false;
@@ -414,25 +452,28 @@ LetterPoker.GameModel = function (dataProvider) {
     }
 
     function getScoreForChar(char) {
-        if (ONE_POINT_CHARS.indexOf(char) != -1) {
+        if (ONE_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 1;
         }
-        if (TWO_POINT_CHARS.indexOf(char) != -1) {
+        if (TWO_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 2;
         }
-        if (THREE_POINT_CHARS.indexOf(char) != -1) {
+        if (THREE_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 3;
         }
-        if (FOUR_POINT_CHARS.indexOf(char) != -1) {
+        if (FOUR_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 4;
         }
-        if (FIVE_POINT_CHARS.indexOf(char) != -1) {
+        if (FIVE_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 5;
         }
-        if (EIGHT_POINT_CHARS.indexOf(char) != -1) {
+        if (SIX_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
+            return 5;
+        }
+        if (EIGHT_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 8;
         }
-        if (TEN_POINT_CHARS.indexOf(char) != -1) {
+        if (TEN_POINT_CHARS.indexOf(char.toUpperCase()) != -1) {
             return 10;
         }
         return 0;

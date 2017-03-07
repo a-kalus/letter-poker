@@ -5,9 +5,10 @@ var LetterPoker = LetterPoker || {};
 LetterPoker.DataProvider = (function () {
     "use strict";
 
-    const API_URL = "https://en.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
+    const API_URL = "https://{{lang}}.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
         KEY = "key";
     var that = {},
+        language,
         data;
 
     function onSuccess(callback, dataForQuery) {
@@ -15,11 +16,16 @@ LetterPoker.DataProvider = (function () {
         callback();
     }
 
-    function update(callback, query) {
+    function update(callback, query, lang) {
+        language = lang;
+        var url = API_URL;
+        url = url.replace("{{lang}}", lang.toLowerCase());
+        url = url.replace("{{title}}", query);
+        console.log(url)
         var options;
         data = {};
         options = {
-            url: API_URL.replace("{{title}}", query),
+            url: url,
             success: onSuccess.bind(query, callback),
         };
         //TODO: on success failed
@@ -32,29 +38,38 @@ LetterPoker.DataProvider = (function () {
      */
     function extractContainsLanguage() {
         var extract = JSON.stringify(data[KEY]);
-        if (extract.indexOf("English") != -1) {
-            return true
-        }
-        if (extract.indexOf("Translingual") != -1) {
-            return true
+        if (language == "en") {
+            if (extract.indexOf("English") != -1) {
+                return true
+            }
+            if (extract.indexOf("Translingual") != -1) {
+                return true
+            }
+        } else if (language == "de") {
+            if (extract.toLowerCase().indexOf("deutsch") != -1) {
+                return true
+            }
+            if (extract.toLowerCase().indexOf("international") != -1) {
+                return true
+            }
         }
         return false;
     }
     //TODO: rename to wordExists in all ressouces
     function wordExists() {
-        
+
         //check if entry exists
         console.log(extractContainsLanguage());
         var id = parseInt(Object.keys(data[KEY].query.pages)[0])
         if (id === -1) {
             return false;
         }
-        
+
         //check the language
-        if(extractContainsLanguage()==false){
+        if (extractContainsLanguage() == false) {
             return false;
         }
-        
+
 
         return true;
     }

@@ -121,7 +121,7 @@ LetterPoker = (function () {
         gameController.init();
         gameController.setGameStartedListener(onGameStarted);
 
-        model = new LetterPoker.GameModel(LetterPoker.DataProvider);
+        model = new LetterPoker.GameModel(LetterPoker.DataProvider, "de");
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
         view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers, chipsPerPlayer);
 

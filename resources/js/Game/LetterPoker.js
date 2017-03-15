@@ -92,7 +92,7 @@ LetterPoker = (function () {
     function setupNewGameRound(){
       view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
       view.resetGameView(document.getElementsByClassName("player"));
-      view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
+      //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
       view.updatePot(document.getElementsByClassName("pot")[0], 0);
     }
 
@@ -121,7 +121,7 @@ LetterPoker = (function () {
         gameController.init();
         gameController.setGameStartedListener(onGameStarted);
 
-        model = new LetterPoker.GameModel(LetterPoker.DataProvider);
+        model = new LetterPoker.GameModel(LetterPoker.DataProvider, "de");
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
         view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers, chipsPerPlayer);
 

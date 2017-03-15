@@ -10,7 +10,6 @@ LetterPoker.GameModel.Player = function (number, chips) {
         out = false,
         lastPlayerToMove = false,
         word = "",
-        broke = false,
         allIn = false;
 
     function setHand(c1, c2) {
@@ -32,10 +31,6 @@ LetterPoker.GameModel.Player = function (number, chips) {
 
     function setOut() {
         out = true;
-    }
-
-    function setBroke() {
-        broke = true;
     }
 
     function onNextGameRound() {
@@ -60,7 +55,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
     }
 
     function getIfOut() {
-        if (broke == true) {
+        if (getIfBroke() == true) {
             return true;
         }
         return out;
@@ -70,19 +65,24 @@ LetterPoker.GameModel.Player = function (number, chips) {
         return lastPlayerToMove;
     }
 
+    function getIfBroke() {
+        if (chipstack <= 0) {
+            return true
+        }
+        return false;
+    }
+
     function getWord() {
         return word;
     }
 
-    that.States = States
-    that.state = state
     that.setOut = setOut
-    that.setBroke = setBroke
     that.setlastPlayerToMove = setlastPlayerToMove
     that.getIflastPlayerToMove = getIflastPlayerToMove
     that.changeChipStack = changeChipStack
     that.getChipStack = getChipStack
     that.getIfOut = getIfOut
+    that.getIfBroke = getIfBroke
     that.setHand = setHand
     that.getHand = getHand
     that.getWord = getWord

@@ -20,7 +20,6 @@ LetterPoker.GameModel.Player = function (number, chips) {
     function changeChipStack(difference) {
         chipstack = chipstack + difference;
         if (chipstack <= 0) {
-            out = true;
             allIn = true;
         }
     }
@@ -34,8 +33,11 @@ LetterPoker.GameModel.Player = function (number, chips) {
     }
 
     function onNextGameRound() {
-        if (broke == false) {
-            out = false;
+
+        out = false;
+        if (getIfBroke()) {
+            console.log("ersbroke")
+            out = true;
         }
         hand = new Array(2),
             lastPlayerToMove = false,
@@ -55,9 +57,9 @@ LetterPoker.GameModel.Player = function (number, chips) {
     }
 
     function getIfOut() {
-        if (getIfBroke() == true) {
+        /*if (allIn) {
             return true;
-        }
+        }*/
         return out;
     }
 

@@ -11,23 +11,10 @@ LetterPoker = (function () {
         model;
 
     function onGameStarted() {
-        //preFlop();
-        //flop();
-        //turn();
-        //river();
+
 
     }
 
-
-    function lookUpWord() {
-        if (LetterPoker.DataProvider.entryExists()) {
-            //calculate wordValue
-
-        } else {
-            //wordValue = 0;
-        }
-
-    }
 
     function preFlop() {
         view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
@@ -131,8 +118,6 @@ LetterPoker = (function () {
         gameController.setOnWordListener(onWordLogged);
         gameController.setOnLeaveGameListener(onLeaveGameClicked);
         gameController.setHideShowListener(onHideShowHand);
-
-
 
 
         model.setOnPreFlopListener(preFlop);

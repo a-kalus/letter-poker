@@ -74,8 +74,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
         return word;
     }
 
-    that.States = States
-    that.state = state
+    
     that.setOut = setOut
     that.setBroke = setBroke
     that.setlastPlayerToMove = setlastPlayerToMove

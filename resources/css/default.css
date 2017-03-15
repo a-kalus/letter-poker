@@ -1,6 +1,18 @@
+:root {
+    --poker-brown: hsl(10, 65%, 40%);
+    --poker-brown-dark: hsl(10, 65%, 20%);
+    --scrabble-tile: hsl(62, 81%, 88%);
+    /*--scrabble-tile-dark: hsl(38, 81%, 82%);*/
+    /*--scrabble-tile-dark: rgba(246, 219, 172, 0.8);*/
+    --scrabble-tile-dark: rgba(51, 34, 5, 0.8);
+    --poker-table-brown: hsl(28, 94%, 60%);
+}
+
 p {
     text-align:center;
 }
+
+
 
 .page-header {
     text-align: center;
@@ -28,6 +40,12 @@ h1 {
     margin: 20px;
 }
 
+.playerControl{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .raiseInput {
     width: 100px;
     height: 40px;
@@ -39,14 +57,12 @@ h1 {
     font-size: 32px;
 }
 
-
-
-
 .well {margin: 20px;}
 
 .btn-group {
-    float: left;
     margin-left: 50px;
+    margin-right: 10px;
+
 
 }
 
@@ -54,9 +70,8 @@ h1 {
 }
 
 .word-input {
-    margin-right: 5px;
-    margin-left: 5px;
-    float: right;
+    margin-right: 7px;
+    margin-left: 10px;
     width: 200px;
     height: 40px;
     border-style: solid;
@@ -95,61 +110,170 @@ h1 {
     color:red;
 }
 
-
-.player
-{
-    padding-bottom: 3%;
-    background: green;
-    border: 5px solid black;
-    float: left;
-    width: 9%;
-    margin: 4px;
-    visibility: hidden;
-    font-size: 20px;
+#PlayerContainer {
     text-align: center;
-    color: white;
 }
+
+#hideShowHand {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+
+#PlayerContainer .player {
+    margin-right: 20px;
+}
+
+#PlayerContainer .player:last-of-type {
+    margin-right: 0px;
+}
+
 
 .alert {
     font-size:30px;
 }
 .community {
     visibility:hidden;
-    float: left;
     width: 80px;
     height: 80px;
-    margin: 0 50px;
-    border-style: solid;
-    border-width: 4px;
-    border-color: #16183F;
-    background-color: #FFF;
-    line-height: 60px;
+    border-radius: 5px;
+    background-color: var(--scrabble-tile);
+    /*line-height: 60px;*/
     text-align: center;
-    font-size: 32px;
+    font-size: 45px;
     text-transform: uppercase;
+    padding-top: 5px;
+    margin: 10px;
+    color: var(--scrabble-tile-dark);
+    font-family: Arial;
+    text-shadow: 1px 4px 6px var(--scrabble-tile), 0 0 0 #000, 1px 4px 6px var(--scrabble-tile);
+    box-shadow: 3px 3px 2px #333;
 }
 
 #logWordButton {
-    float:right;
     margin-right:10px;
 }
 
 
 .hand {
     float: left;
-    width: 80px;
-    height: 80px;
-    margin-left: 5px;
-    margin-right: 5px;
-    border-style: solid;
-    border-width: 4px;
-    border-color: #16183F;
-    background-color: black;
-    color: black;
+    width: 70px;
+    height: 70px;
+    border-radius: 5px;
+    background: var(--scrabble-tile);
     line-height: 60px;
+    padding-top: 5px;
+    padding-left: 3px;
     text-align: center;
-    font-size: 32px;
+    font-size: 40px;
     text-transform: uppercase;
+    margin-left: 8px;
+    margin-right: 8px;
+    color: black;
+    font-family: Arial;
+    box-shadow: 3px 3px 2px #333;
 
 }
 
+.clearfix {
+    clear: both;
+}
+
+.poker {
+    display: flex;
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.poker-table-container {
+    position: absolute;
+    z-index: -1;
+    width: 1000px;
+    height: 600px;
+    padding: 130px;
+    display: flex;
+}
+
+.poker-table {
+    flex: 1;
+    border-radius: 200px;
+    background-color: darkgreen;
+    border: 20px solid var(--poker-brown);
+    box-shadow: 4px 6px 6px #333;
+    display:flex;
+    justify-content: space-around;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seat-container {
+    width: 1000px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.seat-row {
+    padding-left: 50px;
+    padding-right: 50px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.community-row{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+}
+
+.pot-row{}
+
+.seat-inner-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.inner-row-top {
+    padding-bottom: 30px;
+}
+.inner-row-bottom {
+    padding-top: 30px;
+}
+
+.seat {
+    width: 100px;
+    height: 100px;
+    background-color: var(--poker-brown);
+    border-radius: 50px;
+    box-shadow: 2px 4px 4px #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: none;
+    color: white;
+    font-size: 14pt;
+    text-align: center;
+    border: 4px solid black;
+}
+
+.seat-active {
+    animation: pulse 3s ease-in-out infinite alternate;
+}
+
+
+@keyframes pulse {
+    0% {
+        background: var(--poker-brown-dark);
+    }
+    50% {
+        background: var(--poker-brown);
+    }
+    100% {
+        background: var(--poker-brown-dark);
+    }
+}

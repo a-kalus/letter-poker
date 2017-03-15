@@ -80,7 +80,7 @@ LetterPoker = (function () {
     }
 
     function onChangedPlayer(currentPlayer) {
-        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("player"));
+        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seat"));
         view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
         
     }
@@ -91,7 +91,7 @@ LetterPoker = (function () {
     
     function setupNewGameRound(){
       view.onHand(model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]),model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-      view.resetGameView(document.getElementsByClassName("player"));
+      view.resetGameView(document.getElementsByClassName("seat"));
       //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
       view.updatePot(document.getElementsByClassName("pot")[0], 0);
     }
@@ -104,11 +104,11 @@ LetterPoker = (function () {
     }
 
     function onPlayerLeft(playerOutId) {
-        view.updatePlayerOut(playerOutId, document.getElementsByClassName("player"));
+        view.updatePlayerOut(playerOutId, document.getElementsByClassName("seat"));
     }
 
     function onChipstackUpdated(currentPlayer, updatedStack){
-      view.updatePlayerStack(document.getElementsByClassName("player"), updatedStack, currentPlayer);
+      view.updatePlayerStack(document.getElementsByClassName("seat"), updatedStack, currentPlayer);
     }
 
     function init(numberOfPlayers, chipsPerPlayer) {
@@ -123,7 +123,7 @@ LetterPoker = (function () {
 
         model = new LetterPoker.GameModel(LetterPoker.DataProvider, "de");
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
-        view.initPlayers(document.getElementsByClassName("player"), numberOfPlayers, chipsPerPlayer);
+        view.initPlayers(document.getElementsByClassName("seat"), numberOfPlayers, chipsPerPlayer);
 
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);

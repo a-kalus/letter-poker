@@ -27,7 +27,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   function resetGameView(playerView){
     for(var i=0; i < playerView.length; i++){
-      playerView[i].style.background = "green";
+      console.log("funkt");
+      playerView[i].style.color = "white";
     }
     for(var y=0; y< communityStackView.length;y++){
       communityStackView[y].style.visibility = "hidden";

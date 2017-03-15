@@ -1,11 +1,14 @@
 :root {
-    --poker-brown: hsl(10, 65%, 40%);
+    --poker-brown: hsl(352, 70%, 40%);
     --poker-brown-dark: hsl(10, 65%, 20%);
     --scrabble-tile: hsl(62, 81%, 88%);
     /*--scrabble-tile-dark: hsl(38, 81%, 82%);*/
     /*--scrabble-tile-dark: rgba(246, 219, 172, 0.8);*/
     --scrabble-tile-dark: rgba(51, 34, 5, 0.8);
-    --poker-table-brown: hsl(28, 94%, 60%);
+    --poker-table-brown: hsl(38, 93%, 38%);
+    --player-is-on-row-light: hsl(113, 51.6%, 43.7%);
+    --player-is-on-row-dark: hsl(113, 51.6%, 27%);
+    --table-color: hsl(101, 44%, 50%);
 }
 
 p {
@@ -24,6 +27,7 @@ p {
 
 h1 {
     text-align: center;
+    font-color: black;
 }
 
 
@@ -198,8 +202,8 @@ h1 {
 .poker-table {
     flex: 1;
     border-radius: 200px;
-    background-color: darkgreen;
-    border: 20px solid var(--poker-brown);
+    background: var(--table-color);
+    border: 10px solid black;
     box-shadow: 4px 6px 6px #333;
     display:flex;
     justify-content: space-around;
@@ -268,12 +272,12 @@ h1 {
 
 @keyframes pulse {
     0% {
-        background: var(--poker-brown-dark);
+        background: var(--player-is-on-row-dark);
     }
     50% {
-        background: var(--poker-brown);
+        background: var(--player-is-on-row-light);
     }
     100% {
-        background: var(--poker-brown-dark);
+        background: var(--player-is-on-row-dark);
     }
 }

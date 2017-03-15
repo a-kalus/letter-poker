@@ -1,13 +1,14 @@
 :root {
     --poker-brown: hsl(352, 70%, 40%);
+    --poker-brown-light: hsl(352, 70%, 50%);
     --poker-brown-dark: hsl(10, 65%, 20%);
     --scrabble-tile: hsl(62, 81%, 88%);
     /*--scrabble-tile-dark: hsl(38, 81%, 82%);*/
     /*--scrabble-tile-dark: rgba(246, 219, 172, 0.8);*/
     --scrabble-tile-dark: rgba(51, 34, 5, 0.8);
     --poker-table-brown: hsl(38, 93%, 38%);
-    --player-is-on-row-light: hsl(113, 51.6%, 43.7%);
-    --player-is-on-row-dark: hsl(113, 51.6%, 27%);
+    --player-is-on-row-light: hsl(352, 70%, 70%);
+    --player-is-on-row-dark: hsl(352, 70%, 30%);
     --table-color: hsl(101, 44%, 50%);
 }
 
@@ -19,6 +20,7 @@ p {
 
 .page-header {
     text-align: center;
+    color: white;
 }
 
 .pot {
@@ -27,7 +29,6 @@ p {
 
 h1 {
     text-align: center;
-    font-color: black;
 }
 
 
@@ -252,7 +253,7 @@ h1 {
 .seat {
     width: 100px;
     height: 100px;
-    background-color: var(--poker-brown);
+    background: var(--poker-brown);
     border-radius: 50px;
     box-shadow: 2px 4px 4px #333;
     display: flex;

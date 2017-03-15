@@ -27,8 +27,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   function resetGameView(playerView){
     for(var i=0; i < playerView.length; i++){
-      console.log("funkt");
-      playerView[i].style.color = "white";
+      playerView[i].style.background = "hsl(352, 70%, 40%)";
     }
     for(var y=0; y< communityStackView.length;y++){
       communityStackView[y].style.visibility = "hidden";
@@ -90,8 +89,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i=0; i < playerView.length; i++){
       var playerStr  = "Player " + id;
       if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].style.color ="grey";
-    }}
+        playerView[i].style.background ="grey";
+      }}
   }
   
   function changeHandToCurrentPlayer(){

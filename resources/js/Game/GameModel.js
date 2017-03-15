@@ -40,9 +40,9 @@ LetterPoker.GameModel = function (dataProvider, language) {
    
     if (language == "de") {
         letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ", //add joker tiles
-        ONE_POINT_CHARS = "ENSIRTUAD",
-        TWO_POINT_CHARS = "HGLO",
-        THREE_POINT_CHARS = "MBWZ",
+        ONE_POINT_CHARS = "ADEINRSTU",
+        TWO_POINT_CHARS = "GHLO",
+        THREE_POINT_CHARS = "BMWZ",
         FOUR_POINT_CHARS = "CFKP",
         FIVE_POINT_CHARS = "",
         SIX_POINT_CHARS = "ÄJÜV",
@@ -287,7 +287,11 @@ LetterPoker.GameModel = function (dataProvider, language) {
         }
 
     }
-
+    
+    /**
+     * handles word input. If the chosen language is german, the query will be checked with the first letter capitalized
+     * before the word gets looked up in lowercase (as usual)
+     */
     function onWordInput(input) {
         if (bettingRound != 5) {
             return;
@@ -310,6 +314,9 @@ LetterPoker.GameModel = function (dataProvider, language) {
         var winners = calcWinners(getBettingPlayerIndexes()),
             winMessage = "Gewinner: Player ";
 
+        for (var i = 0; i < winners.length; i++) {
+            //if allIn -> handle all in and break
+        }
         if (winners.length < 1) {
             console.log("no winner?");
         } else {

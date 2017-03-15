@@ -6,16 +6,23 @@ LetterPoker.GameView = function (communityStackView, handView) {
   var that = {};
 
 
+  function setStoneLabel(stoneElement, letter, letterScore) {
+    stoneElement.innerHTML = `${letter}<sub>${letterScore}</sub>`;
+  }
+
+  function flipStone(stoneElement, letter, letterScore) {
+    setStoneLabel(stoneElement, letter, letterScore);
+    stoneElement.style.visibility = "visible";
+  }
+
   function onFlop(community, flopScore){
     for(var i=0; i<= 2; i++){
-      communityStackView[i].innerHTML = community[i] + "(" + flopScore[i] + ")";
-      communityStackView[i].style.visibility = "visible";
+      flipStone(communityStackView[i], community[i], flopScore[i])
     }
   }
 
   function onTurn(community, turnScore){
-    communityStackView[3].innerHTML = community[3] + "(" + turnScore + ")";
-    communityStackView[3].style.visibility = "visible";
+    flipStone(communityStackView[3], community[3], turnScore);
   }
 
   function resetGameView(playerView){
@@ -26,30 +33,28 @@ LetterPoker.GameView = function (communityStackView, handView) {
       communityStackView[y].style.visibility = "hidden";
     }
 
+
   }
 
   function onRiver(community, riverScore){
-    communityStackView[4].innerHTML = community[4] + "(" + riverScore + ")";
-    communityStackView[4].style.visibility = "visible";
+    flipStone(communityStackView[4], community[4], riverScore);
   }
   
   function onHand(playerHand, hand1Score, hand2Score){
-    handView[0].innerHTML = playerHand[0] + "(" + hand1Score + ")";
-    handView[1].innerHTML = playerHand[1] + "(" + hand2Score + ")";
+    setStoneLabel(handView[0], playerHand[0], hand1Score)
+    setStoneLabel(handView[1], playerHand[1], hand2Score)
     handView[0].style.background ="black";
     handView[1].style.background ="black";
   }
 
   function updatePot (potView, pot){
-    console.log(potView.innerHTML);
     potView.innerHTML = "Pot: " + pot;
-    
   }
   
   function initPlayers(playerView, numberPl, chipsPerPlayer){
     for(var i =0; i < numberPl; i++){
       playerView[i].style.visibility = "visible";
-      playerView[i].innerHTML = "Player " + i + " " + chipsPerPlayer;
+      playerView[i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
       console.log(playerView[i].innerHTML);
 
     }
@@ -59,7 +64,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
     var playerStr  = "Player " + currentPlayer;
     for(var i=0; i < playerView.length; i++){
       if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].innerHTML = "Player " + i + " " + updatedPlayerStack;
+        playerView[i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
       }
     }
   }
@@ -72,9 +77,11 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i=0; i < playerView.length; i++){
       var playerStr  = "Player " + playerId;
       if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].style.borderColor = "gold";
+        playerView[i].className = "seat seat-active";
       }
-      else{ playerView[i].style.borderColor = "black";}
+      else {
+        playerView[i].className = "seat";
+      }
     }
   }
 
@@ -82,7 +89,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i=0; i < playerView.length; i++){
       var playerStr  = "Player " + id;
       if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].style.background = "red";
+        playerView[i].style.color ="grey";
     }}
   }
   
@@ -91,8 +98,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
   }
 
   function hideShowHand(){
-    if(handView[0].style.background === "black"){ handView[0].style.background ="white";
-      handView[1].style.background ="white";}
+    if(handView[0].style.background === "black"){ handView[0].style.background ="hsl(62, 81%, 88%)";
+      handView[1].style.background ="hsl(62, 81%, 88%)";}
     else{ handView[0].style.background ="black";
       handView[1].style.background ="black";}
 

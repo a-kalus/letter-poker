@@ -21,6 +21,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
         chipstack = chipstack + difference;
         if (chipstack <= 0) {
             allIn = true;
+            console.log("ALLIN");
         }
     }
 
@@ -46,6 +47,10 @@ LetterPoker.GameModel.Player = function (number, chips) {
 
     function setlastPlayerToMove(lastToMove) {
         lastPlayerToMove = lastToMove;
+    }
+    
+    function GetAllIn() {
+        return allIn
     }
 
     function getChipStack() {
@@ -77,7 +82,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
     function getWord() {
         return word;
     }
-
+    that.getAllIn = GetAllIn
     that.setOut = setOut
     that.setlastPlayerToMove = setlastPlayerToMove
     that.getIflastPlayerToMove = getIflastPlayerToMove

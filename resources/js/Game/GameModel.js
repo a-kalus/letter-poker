@@ -37,17 +37,17 @@ LetterPoker.GameModel = function (dataProvider, language) {
         onPlayerLeft,
         onChipstackUpdated,
         onNewGameRound;
-   
+
     if (language == "de") {
         letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ", //add joker tiles
-        ONE_POINT_CHARS = "ADEINRSTU",
-        TWO_POINT_CHARS = "GHLO",
-        THREE_POINT_CHARS = "BMWZ",
-        FOUR_POINT_CHARS = "CFKP",
-        FIVE_POINT_CHARS = "",
-        SIX_POINT_CHARS = "ÄJÜV",
-        EIGHT_POINT_CHARS = "ÖX",
-        TEN_POINT_CHARS = "QY";
+            ONE_POINT_CHARS = "ADEINRSTU",
+            TWO_POINT_CHARS = "GHLO",
+            THREE_POINT_CHARS = "BMWZ",
+            FOUR_POINT_CHARS = "CFKP",
+            FIVE_POINT_CHARS = "",
+            SIX_POINT_CHARS = "ÄJÜV",
+            EIGHT_POINT_CHARS = "ÖX",
+            TEN_POINT_CHARS = "QY";
     }
 
     function startGame(numberOfPlayers) {
@@ -125,6 +125,10 @@ LetterPoker.GameModel = function (dataProvider, language) {
     function calcWinners(bettingPlayerIndexes) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
+        if (bettingPlayerIndexes.length = 1) {
+            winningPlayersIndexes.push(bettingPlayerIndexes[0]);
+            return winningPlayersIndexes
+        }
         for (var i = 0; i < bettingPlayerIndexes.length; i++) {
 
             var wordVal = getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
@@ -205,16 +209,19 @@ LetterPoker.GameModel = function (dataProvider, language) {
         onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         onPlayerLeft(currentPlayerIndex);
 
-
-        if (players[currentPlayerIndex].getIflastPlayerToMove()) {
-            console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
-            adjustFinalPlayer();
-            nextBettingRound();
+        if (getBettingPlayerIndexes().length == 0) {
+            initNextGameRound();
         } else {
-            nextPlayer(players.length);
-            console.log("Player " + currentPlayerIndex + " is on turn");
-        }
 
+            if (players[currentPlayerIndex].getIflastPlayerToMove()) {
+                console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
+                adjustFinalPlayer();
+                nextBettingRound();
+            } else {
+                nextPlayer(players.length);
+                console.log("Player " + currentPlayerIndex + " is on turn");
+            }
+        }
     }
 
     function onCheck() {
@@ -287,7 +294,7 @@ LetterPoker.GameModel = function (dataProvider, language) {
         }
 
     }
-    
+
     /**
      * handles word input. If the chosen language is german, the query will be checked with the first letter capitalized
      * before the word gets looked up in lowercase (as usual)
@@ -429,12 +436,44 @@ LetterPoker.GameModel = function (dataProvider, language) {
         return true;
     }
 
+    function checkIfBetsPossible() {
+
+        if (getBettingPlayerIndexes().length <= 1) {
+            console.log("only " + getBettingPlayerIndexes().length + " players");
+            return false;
+
+        }
+
+        var allInCount = 0;
+        for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
+            //console.log("player"+players[getBettingPlayerIndexes()[i]]+" allin is "+ players[i].getAllIn());
+            if (players[getBettingPlayerIndexes()[i]].getAllIn()) {
+                allInCount++;
+            }
+        }
+        if (allInCount == getBettingPlayerIndexes().length) {
+            console.log("all players are allin");
+            return false;
+
+        }
+
+
+
+        return true;
+
+    }
+
     function nextBettingRound() {
         bettingRound++;
         bigBlind = 0;
         currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
         adjustFinalPlayer();
         onChangedPlayer(currentPlayerIndex);
+
+        if (checkIfBetsPossible() == false) {
+            onAllWordsLoggedIn();
+        }
+
         switch (bettingRound) {
         case 1:
             preFlop();

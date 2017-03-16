@@ -202,8 +202,11 @@ LetterPoker.GameModel = function (dataProvider, language) {
         if (bettingRound > 4) {
             return;
         }
-        players[currentPlayerIndex].changeChipStack(-smallBlind);
-        pot = pot + smallBlind;
+        if (players[currentPlayerIndex].getAmountBetted()<smallBlind) {
+            players[currentPlayerIndex].changeChipStack(-smallBlind);
+            pot = pot + smallBlind;;
+        }
+
         players[currentPlayerIndex].setOut();
         sendMessage("Player " + currentPlayerIndex + " is out!");
         onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
@@ -228,8 +231,10 @@ LetterPoker.GameModel = function (dataProvider, language) {
         if (bettingRound > 4) {
             return;
         }
-        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
-        pot = pot + smallBlind + bigBlind;
+        
+        pot = pot + smallBlind + bigBlind-players[currentPlayerIndex].getAmountBetted();
+        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind) + players[currentPlayerIndex].getAmountBetted());
+        
         onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind) + " . Pot: " + pot);
         sendMessage("Player " + currentPlayerIndex + " checks " + parseInt(smallBlind + bigBlind));
@@ -252,10 +257,12 @@ LetterPoker.GameModel = function (dataProvider, language) {
             return;
         }
         adjustFinalPlayer();
-        //TODO: check if Input is from type int
+        
         bigBlind = bigBlind + parseInt(input);
-        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind));
-        pot = pot + smallBlind + bigBlind;
+        
+        pot = pot + smallBlind + bigBlind-players[currentPlayerIndex].getAmountBetted();
+        players[currentPlayerIndex].changeChipStack(-(smallBlind + bigBlind) + players[currentPlayerIndex].getAmountBetted());
+        
         console.log("Player " + currentPlayerIndex + " raises by " +
             parseInt(input) + " . Pot: " + pot);
         sendMessage("Player " + currentPlayerIndex + " raises by " + parseInt(input));
@@ -469,6 +476,10 @@ LetterPoker.GameModel = function (dataProvider, language) {
         currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
         adjustFinalPlayer();
         onChangedPlayer(currentPlayerIndex);
+
+        for (var i = 0; i < players.length; i++) {
+            players[i].onNextBettingRound();
+        }
 
         if (checkIfBetsPossible() == false) {
             onAllWordsLoggedIn();

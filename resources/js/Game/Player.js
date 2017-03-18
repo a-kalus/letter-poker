@@ -38,6 +38,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
 
     function onNextGameRound() {
         amountBetted = 0;
+        allIn = false;
         out = false;
         if (getIfBroke()) {
             console.log("ersbroke")

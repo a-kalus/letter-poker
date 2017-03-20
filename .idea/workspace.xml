@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="bdb0cd34-2b26-4e65-8a26-9a6494b6b2c5" name="Default" comment="">
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/index.html" afterPath="$PROJECT_DIR$/index.html" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/css/default.css" afterPath="$PROJECT_DIR$/resources/css/default.css" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/js/Game/GameView.js" afterPath="$PROJECT_DIR$/resources/js/Game/GameView.js" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/resources/js/Game/LetterPoker.js" afterPath="$PROJECT_DIR$/resources/js/Game/LetterPoker.js" />
-    </list>
+    <list default="true" id="bdb0cd34-2b26-4e65-8a26-9a6494b6b2c5" name="Default" comment="" />
     <list id="364fb89e-1e53-49d9-9c94-d5c35e77f488" name="New changelist" comment="" />
     <ignored path="letter-poker.iws" />
     <ignored path=".idea/workspace.xml" />
@@ -1053,7 +1047,7 @@
       <workItem from="1489592974949" duration="149000" />
       <workItem from="1489593202888" duration="56000" />
       <workItem from="1489593357358" duration="148000" />
-      <workItem from="1489593759227" duration="30787000" />
+      <workItem from="1489593759227" duration="30855000" />
     </task>
     <task id="LOCAL-00001" summary="programmstruktur 0.1">
       <created>1487600572044</created>
@@ -1223,11 +1217,18 @@
       <option name="project" value="LOCAL" />
       <updated>1489599384215</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="spieler am tisch verteilen&#10;design verbessert&#10;">
+      <created>1490008213486</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1490008213486</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="87523000" />
+    <option name="totallyTimeSpent" value="87591000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1440" height="900" extended-state="0" />
@@ -1319,7 +1320,8 @@
     <MESSAGE value="updatePot" />
     <MESSAGE value="css angepasst" />
     <MESSAGE value="design angepasst" />
-    <option name="LAST_COMMIT_MESSAGE" value="design angepasst" />
+    <MESSAGE value="spieler am tisch verteilen&#10;design verbessert&#10;" />
+    <option name="LAST_COMMIT_MESSAGE" value="spieler am tisch verteilen&#10;design verbessert&#10;" />
     <option name="PRESELECT_EXISTING_CHANGELIST" value="false" />
   </component>
   <component name="XDebuggerManager">

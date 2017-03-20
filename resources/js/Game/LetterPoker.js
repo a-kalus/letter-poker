@@ -45,17 +45,14 @@ LetterPoker = (function () {
     }
 
     function onRaiseClicked() {
-        var raiseAmount = document.getElementsByClassName("raiseInput")[0].value;
+        var raiseAmount = document.getElementById("raiseInput").value;
         document.getElementById("raiseInput").value = "";
         if (raiseAmount > 0) {
             model.onRaise(raiseAmount);
-          document.getElementById("noRaise").style.visibility = "hidden";
-          document.getElementById("collapseExample"). className = "collapse";
         } else {
-          document.getElementById("noRaise").style.visibility = "visible";
+          //document.getElementById("noRaise").style.visibility = "visible";
         }
         view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
-
     }
 
     function onFoldClicked() {
@@ -63,7 +60,7 @@ LetterPoker = (function () {
     }
 
     function sendMessage(message) {
-        view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], message);
+        view.updateActionAlert(document.getElementById("eventAlert"), message);
     }
 
     function onChangedPlayer(currentPlayer) {
@@ -99,10 +96,9 @@ LetterPoker = (function () {
     }
 
     function init(numberOfPlayers, chipsPerPlayer) {
+        
 
-
-
-        gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("checkRaise"), document.getElementById("checkButton"),
+        gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
           document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
 
         gameController.init();

@@ -5,7 +5,9 @@
     <title>Letter Poker</title>
 
     <link rel="stylesheet" href="resources/css/default.css">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">-->
+    <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap-theme.css">
 </head>
 <body style="background: hsl(210, 44%, 37%);">
 
@@ -14,7 +16,7 @@
     <div class="page-header">
         <h1>Letter Poker</h1>
     </div>
-    <div class="alert alert-success" role="alert">Event: </div>
+    <div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>
 
     <div class="poker">
         <div class="poker-table-container">
@@ -33,33 +35,29 @@
         </div>
         <div class="seat-container">
             <div class="seat-row">
-                <div class="seat"></div>
-                <div class="seat"></div>
-                <div class="seat"></div>
+                <div class="seat" id="seat0"></div>
+                <div class="seat" id="seat1"></div>
+                <div class="seat" id="seat2"></div>
             </div>
             <div class="seat-inner-row inner-row-top">
-                <div class="seat"></div>
-                <div class="seat"></div>
+                <div class="seat" id="seat9"></div>
+                <div class="seat" id="seat3"></div>
             </div>
             <div class="seat-inner-row inner-row-bottom">
-                <div class="seat"></div>
-                <div class="seat"></div>
+                <div class="seat" id="seat8"></div>
+                <div class="seat" id="seat4"></div>
             </div>
             <div class="seat-row">
-                <div class="seat"></div>
-                <div class="seat"></div>
-                <div class="seat"></div>
+                <div class="seat" id="seat7"></div>
+                <div class="seat" id="seat6"></div>
+                <div class="seat" id="seat5"></div>
             </div>
         </div>
     </div>
 
-<div class="collapse" id="collapseExample"> 
-        <input type="text" class="raiseInput" id="raiseInput" maxlength="4" /> 
-        <button type="button" class="btn btn-success btn-lg" id="checkRaise">Raise blind by this amount!</button> 
-        <span id="noRaise"> Raise field is null or empty. </span>
-</div>
 
 <div class="playerControl">
+    <input type="text" id="raiseInput" maxlength="4" /> 
     <div class="btn-group" role="group" aria-label="...">
         <button type="button" class="btn btn-success btn-lg" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
         Raise!</button>
@@ -70,10 +68,9 @@
         <span class="hand" id="handTile1"></span>
         <span class="hand" id="handTile2"></span>
     </div>
-    <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide Hand!</button>
+    <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide!</button>
     <input type="text" class="word-input" id= "wordInput" maxlength="7" />
     <button type="button" class="btn btn-primary btn-lg" id="logWordButton">Log word!</button>
-
 </div>
 </div>
 
@@ -92,7 +89,8 @@
     LetterPoker.init(5, 1000);
 </script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
+<script src="bootstrap/js/bootstrap.min.js"></script>
 
 
 </body>

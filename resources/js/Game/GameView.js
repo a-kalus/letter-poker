@@ -7,7 +7,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
 
   function setStoneLabel(stoneElement, letter, letterScore) {
-    stoneElement.innerHTML = `${letter}<sub>${letterScore}</sub>`;
+    stoneElement.innerHTML = letter + "<sub>" +letterScore +"</sub>";
   }
 
   function flipStone(stoneElement, letter, letterScore) {
@@ -27,7 +27,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   function resetGameView(playerView){
     for(var i=0; i < playerView.length; i++){
-      playerView[i].style.background = "hsl(352, 70%, 40%)";
+      playerView[i].style.background = "var(--poker-brown)";
     }
     for(var y=0; y< communityStackView.length;y++){
       communityStackView[y].style.visibility = "hidden";
@@ -39,7 +39,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function onRiver(community, riverScore){
     flipStone(communityStackView[4], community[4], riverScore);
   }
-  
+
   function onHand(playerHand, hand1Score, hand2Score){
     setStoneLabel(handView[0], playerHand[0], hand1Score)
     setStoneLabel(handView[1], playerHand[1], hand2Score)
@@ -50,56 +50,76 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updatePot (potView, pot){
     potView.innerHTML = "Pot: " + pot;
   }
-  
-  function initPlayers(playerView, numberPl, chipsPerPlayer){
-    for(var i =0; i < numberPl; i++){
-      playerView[i].style.visibility = "visible";
-      playerView[i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
-      console.log(playerView[i].innerHTML);
 
+  function spreadPlayersOnTable(numberPl, playerView){
+    if(numberPl<= 5){
+      playerView["seat1"].id = "seat9";
+      playerView["seat2"].id = "seat1";
+      playerView["seat4"].id = "seat2";
+      playerView["seat6"].id = "seat3";
+      playerView["seat8"].id = "seat4";
+      playerView["seat3"].id = "seat5";
+      playerView["seat5"].id = "seat6";
+      playerView["seat7"].id = "seat7";
+      playerView["seat9"].id = "seat8";
     }
+    else {
+    if(numberPl < 9){
+      playerView["seat4"].id = "seat3";
+      playerView["seat5"].id = "seat4";
+      playerView["seat6"].id = "seat5";
+      playerView["seat7"].id = "seat6";
+      playerView["seat8"].id = "seat7";
+      playerView["seat3"].id = "seat8";
+    }}
   }
-  
+
+  function initPlayers(playerView, numberPl, chipsPerPlayer){
+    spreadPlayersOnTable(numberPl,playerView);
+    for(var i =0; i < numberPl; i++){
+      playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
+    }
+
+  }
+
   function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){
-    var playerStr  = "Player " + currentPlayer;
     for(var i=0; i < playerView.length; i++){
-      if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
+      if(playerView["seat"+i].id === "seat"+currentPlayer){
+        playerView["seat"+i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
       }
     }
   }
 
   function updateActionAlert(actionView, message){
-    actionView.innerHTML = "Event: " + message;
+    actionView.innerHTML = " " + message;
   }
 
   function updateCurrentPlayer(playerId, playerView){
     for(var i=0; i < playerView.length; i++){
-      var playerStr  = "Player " + playerId;
-      if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].className = "seat seat-active";
+      //var playerStr  = "Player " + playerId;
+      if(playerView["seat"+i].id === "seat"+playerId){
+        playerView["seat"+i].className = "seat seat-active";
       }
       else {
-        playerView[i].className = "seat";
+        playerView["seat"+i].className = "seat";
       }
     }
   }
 
   function updatePlayerOut(id, playerView){
     for(var i=0; i < playerView.length; i++){
-      var playerStr  = "Player " + id;
-      if(!playerView[i].innerHTML.indexOf(playerStr)){
-        playerView[i].style.background ="grey";
+      if(playerView["seat"+i].id === "seat"+id){
+        playerView["seat"+i].style.background ="grey";
       }}
   }
-  
+
   function changeHandToCurrentPlayer(){
-    
+
   }
 
   function hideShowHand(){
-    if(handView[0].style.background === "black"){ handView[0].style.background ="hsl(62, 81%, 88%)";
-      handView[1].style.background ="hsl(62, 81%, 88%)";}
+    if(handView[0].style.background === "black"){ handView[0].style.background ="var(--scrabble-tile)";
+      handView[1].style.background ="var(--scrabble-tile)";}
     else{ handView[0].style.background ="black";
       handView[1].style.background ="black";}
 

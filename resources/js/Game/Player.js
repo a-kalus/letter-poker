@@ -10,7 +10,8 @@ LetterPoker.GameModel.Player = function (number, chips) {
         out = false,
         lastPlayerToMove = false,
         word = "",
-        allIn = false;
+        allIn = false,
+        amountBetted = 0;
 
     function setHand(c1, c2) {
         hand[0] = c1;
@@ -19,8 +20,11 @@ LetterPoker.GameModel.Player = function (number, chips) {
 
     function changeChipStack(difference) {
         chipstack = chipstack + difference;
+        if(difference <0 ){amountBetted -= difference;}
+        console.log("amount betted by "+id+": "+amountBetted)
         if (chipstack <= 0) {
             allIn = true;
+            console.log("ALLIN");
         }
     }
 
@@ -33,7 +37,8 @@ LetterPoker.GameModel.Player = function (number, chips) {
     }
 
     function onNextGameRound() {
-
+        amountBetted = 0;
+        allIn = false;
         out = false;
         if (getIfBroke()) {
             console.log("ersbroke")
@@ -43,9 +48,18 @@ LetterPoker.GameModel.Player = function (number, chips) {
             lastPlayerToMove = false,
             word = "";
     }
+    
+      function onNextBettingRound() {
+        amountBetted = 0;
+     
+    }
 
     function setlastPlayerToMove(lastToMove) {
         lastPlayerToMove = lastToMove;
+    }
+    
+    function GetAllIn() {
+        return allIn;
     }
 
     function getChipStack() {
@@ -73,11 +87,16 @@ LetterPoker.GameModel.Player = function (number, chips) {
         }
         return false;
     }
+    
+    function getAmountBetted(){
+        return amountBetted;
+    }
 
     function getWord() {
         return word;
     }
-
+    that.getAllIn = GetAllIn
+    that.getAmountBetted = getAmountBetted
     that.setOut = setOut
     that.setlastPlayerToMove = setlastPlayerToMove
     that.getIflastPlayerToMove = getIflastPlayerToMove
@@ -89,6 +108,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
     that.getHand = getHand
     that.getWord = getWord
     that.setWord = setWord
+    that.onNextBettingRound = onNextBettingRound
     that.onNextGameRound = onNextGameRound
     return that;
 };

@@ -5,7 +5,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
     "use strict";
     var that = {},
         chipstack = chips,
-        id = "Player_" + number,
+        //id = "Player_" + number,
         hand = new Array(2),
         out = false,
         lastPlayerToMove = false,
@@ -21,7 +21,7 @@ LetterPoker.GameModel.Player = function (number, chips) {
     function changeChipStack(difference) {
         chipstack = chipstack + difference;
         if(difference <0 ){amountBetted -= difference;}
-        console.log("amount betted by "+id+": "+amountBetted)
+        console.log("amount betted: "+amountBetted)
         if (chipstack <= 0) {
             allIn = true;
             console.log("ALLIN");

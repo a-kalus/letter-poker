@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Letter Poker</title>
+    <link rel="stylesheet" href="resources/css/default.css">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap-theme.css">
+    <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
+
+
+</head>
+<body style="background: hsl(210, 44%, 37%);">
+<div class="page-header">
+    <h1>Letter Poker</h1>
+</div>
+
+<div class="container-fluid">
+    <div class="well center-block" id="gameRules">
+        Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
+            Start a new game and have fun!
+    </div>
+    <div class="well center-block" id="startGameWell" >
+        <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
+                data-toggle="modal" data-target="#newGameFormular">Start new Game</button>
+    </div>
+
+
+    <div id="newGameFormular" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">NEW GAME</h4>
+                </div>
+                <div class="modal-body">
+                    ...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Create New Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+
+<script src="vendors/request/request.js"></script>
+<script src="resources/js/Game/LetterPoker.js"></script>
+<script src="resources/js/Data/DataProvider.js"></script>
+<script src="resources/js/Game/GameController.js"></script>
+<script src="resources/js/Game/GameModel.js"></script>
+<script src="resources/js/Game/GameView.js"></script>
+<script src="resources/js/Game/Player.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
+<script src="bootstrap/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -94,7 +94,7 @@ LetterPoker = (function () {
     }
 
     function onChangedPlayer(currentPlayer, hand) {
-        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seat"));
+        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seat"), pos, document.getElementById("raiseButton"),document.getElementById("checkButton"), document.getElementById("foldButton"));
         //view.onHand(hand[0], hand[1], hand[2]);
 
     }

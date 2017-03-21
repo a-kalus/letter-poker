@@ -16,8 +16,6 @@ p {
     text-align:center;
 }
 
-
-
 .page-header {
     text-align: center;
     color: white;
@@ -36,7 +34,8 @@ h1 {
     margin-left: 50px;
 }
 
-#game-screen{}
+#game-screen{
+}
 
 #leaveGame {
     margin-left: 150px;
@@ -50,6 +49,8 @@ h1 {
     justify-content: center;
     align-items: center;
     margin-top: 20px;
+    flex-direction: row;
+
 }
 
 #raiseInput {
@@ -70,6 +71,20 @@ h1 {
 .btn-group {
     margin-left: 10px;
     margin-right: 10px;
+    box-shadow: 3px 3px 2px #333;
+}
+
+#raiseButton{
+    /*margin-left: 10px;*/
+    box-shadow: 3px 3px 2px #333;
+}
+
+
+#checkButton{
+    box-shadow: 3px 3px 2px #333;
+}
+
+#foldButton{
     box-shadow: 3px 3px 2px #333;
 }
 
@@ -170,6 +185,26 @@ h1 {
 
 }
 
+#gameRules{
+    margin-top:50px;
+    text-align: center;
+    font-size: 30px;
+    max-width: 800px;
+}
+
+#startGameWell{
+    max-width: 800px;
+    /*box-shadow: 4px 6px 6px #333;*/
+}
+
+#newGameFormular{
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+
 
 .hand {
     float: left;
@@ -196,7 +231,9 @@ h1 {
 }
 
 .poker {
+    /*border: 5px solid brown;*/
     display: flex;
+    flex-direction: column;
     padding: 30px;
     justify-content: center;
     align-items: center;
@@ -248,7 +285,26 @@ h1 {
 
 .pot-row{}
 
+.seatouter{
+    position: relative;
+}
 
+.playername{
+    position: absolute;
+    top: -20px;
+    background: darkcyan;
+    border: 4px solid black;
+    color: white;
+    height: 35px;
+    width: 100px;
+    margin-bottom: -20px;
+    text-align: center;
+    border-radius: 5px;
+    padding-top: 0px;
+    visibility: hidden;
+    font-size: 20px;
+
+}
 
 .seat-inner-row {
     display: flex;
@@ -264,6 +320,7 @@ h1 {
 }
 
 .seat {
+    /*margin-top: -10px;*/
     width: 100px;
     height: 100px;
     background: var(--poker-brown);

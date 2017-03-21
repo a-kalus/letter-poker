@@ -77,7 +77,14 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function initPlayers(playerView, numberPl, chipsPerPlayer){
     spreadPlayersOnTable(numberPl,playerView);
     for(var i =0; i < numberPl; i++){
-      playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
+      // playerView["seat"+i].innerHTML = chipsPerPlayer;
+      // playerView["seat"+i].getElementsByClassName("playername")[0].innerHTML = "Player "+i;
+      // playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
+      // playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
+      spreadPlayersOnTable(numberPl,playerView);
+      for(var i =0; i < numberPl; i++){
+        playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
+      }
     }
 
   }
@@ -85,8 +92,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+currentPlayer){
+        // playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = updatedPlayerStack + " $";
         playerView["seat"+i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
-      }
+        }
     }
   }
 
@@ -94,13 +102,25 @@ LetterPoker.GameView = function (communityStackView, handView) {
     actionView.innerHTML = " " + message;
   }
 
-  function updateCurrentPlayer(playerId, playerView){
+  function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton){
+    console.log(pos);
+    console.log(playerId);
+    if(playerId === pos){
+      raiseButton.className = "btn btn-success btn-lg";
+      checkButton.className = "btn btn-primary btn-lg";
+      foldButton.className = "btn btn-danger btn-lg";
+     } else{
+      raiseButton.className = "btn btn-success btn-lg disabled";
+      checkButton.className += "btn btn-primary btn-lg disabled";
+      foldButton.className += "btn btn-danger btn-lg disabled";
+     }
     for(var i=0; i < playerView.length; i++){
-      //var playerStr  = "Player " + playerId;
       if(playerView["seat"+i].id === "seat"+playerId){
+        // playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat seat-active";
         playerView["seat"+i].className = "seat seat-active";
       }
       else {
+        // playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat";
         playerView["seat"+i].className = "seat";
       }
     }
@@ -109,6 +129,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updatePlayerOut(id, playerView){
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+id){
+        // playerView["seat"+i].getElementsByClassName("seat")[0].style.background ="grey";
         playerView["seat"+i].style.background ="grey";
       }}
   }
@@ -123,8 +144,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
       handView[1].style.background ="var(--scrabble-tile)";}
     else{ handView[0].style.background ="black";
       handView[1].style.background ="black";}
-
-console.log("show/hide hand"+handView[0].style.background )
   }
 
   that.resetGameView=resetGameView;

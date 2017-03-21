@@ -77,23 +77,18 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function initPlayers(playerView, numberPl, chipsPerPlayer){
     spreadPlayersOnTable(numberPl,playerView);
     for(var i =0; i < numberPl; i++){
-      // playerView["seat"+i].innerHTML = chipsPerPlayer;
-      // playerView["seat"+i].getElementsByClassName("playername")[0].innerHTML = "Player "+i;
-      // playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
-      // playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
-      spreadPlayersOnTable(numberPl,playerView);
-      for(var i =0; i < numberPl; i++){
-        playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
+      playerView["seat"+i].getElementsByClassName("playername")[0].innerHTML = "Player "+i;
+      playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
+      playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
+      //playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
       }
-    }
-
   }
 
   function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+currentPlayer){
-        // playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = updatedPlayerStack + " $";
-        playerView["seat"+i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
+        playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = updatedPlayerStack + " $";
+        //playerView["seat"+i].innerHTML = "Player " + i + "</br>"+" " + updatedPlayerStack;
         }
     }
   }
@@ -116,12 +111,12 @@ LetterPoker.GameView = function (communityStackView, handView) {
      }
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+playerId){
-        // playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat seat-active";
-        playerView["seat"+i].className = "seat seat-active";
+        playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat seat-active";
+        //playerView["seat"+i].className = "seat seat-active";
       }
       else {
-        // playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat";
-        playerView["seat"+i].className = "seat";
+        playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat";
+        //playerView["seat"+i].className = "seat";
       }
     }
   }
@@ -129,8 +124,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function updatePlayerOut(id, playerView){
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+id){
-        // playerView["seat"+i].getElementsByClassName("seat")[0].style.background ="grey";
-        playerView["seat"+i].style.background ="grey";
+        playerView["seat"+i].getElementsByClassName("seat")[0].style.background ="grey";
+        //playerView["seat"+i].style.background ="grey";
       }}
   }
 

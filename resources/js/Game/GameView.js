@@ -43,8 +43,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function onHand(playerHand, hand1Score, hand2Score){
     setStoneLabel(handView[0], playerHand[0], hand1Score)
     setStoneLabel(handView[1], playerHand[1], hand2Score)
-    handView[0].style.background ="black";
-    handView[1].style.background ="black";
+    //handView[0].style.background ="black";
+    //handView[1].style.background ="black";
   }
 
   function updatePot (potView, pot){

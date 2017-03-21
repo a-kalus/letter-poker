@@ -16,9 +16,11 @@ LetterPoker = (function () {
     sock.on('chipsUpdate', onChipstackUpdated);
     sock.on('newGameRound', setupNewGameRound);
     sock.on('msg', sendMessage);
+    sock.on('receiveHand',receiveHand)
 
 
     var that = {},
+        handData=[],
         pos,
         gameController,
         view;
@@ -30,9 +32,14 @@ LetterPoker = (function () {
         pos = id;
         console.log("connected, your position: " + pos)
     }
+    
+    function receiveHand(hand) {
+        view.onHand(hand[0], hand[1], hand[2])
+        console.log(pos+" got hand: " + hand[0])
+    }
 
     function preFlop(hand) {
-        view.onHand(hand);
+        //view.onHand(hand);
 
     }
 
@@ -88,7 +95,7 @@ LetterPoker = (function () {
 
     function onChangedPlayer(currentPlayer, hand) {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seat"));
-        view.onHand(hand[0], hand[1], hand[2]);
+        //view.onHand(hand[0], hand[1], hand[2]);
 
     }
 
@@ -97,6 +104,7 @@ LetterPoker = (function () {
     }
 
     function setupNewGameRound(hand) {
+         sock.emit('handRequest',pos);
         view.onHand(hand[0], hand[1], hand[2]);
         view.resetGameView(document.getElementsByClassName("seat"));
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
@@ -122,6 +130,7 @@ LetterPoker = (function () {
     function startNewGame(numPlayers, chips) {
         console.log("spieler ges" + numPlayers)
         view.initPlayers(document.getElementsByClassName("seat"), numPlayers, chips);
+        sock.emit('handRequest',pos);
     }
 
     function init() {

@@ -11,7 +11,6 @@ var DataProvider = require('./../Data/DataProvider.js');
 var model;
 var gamesStarted = 0;
 
-let waitingPlayer;
 let playerIndex = -1;
 
 app.get('/', function (req, res) {
@@ -21,15 +20,18 @@ app.get('/', function (req, res) {
 app.use(exp.static(path.resolve('../../../')));
 
 io.on('connection', function (socket) {
-    /*socket.on('chat message', function(msg){
-      io.emit('chat message', msg);
-    });*/
+  
 
     //startNewGame(5, 1000, 'de');
     playerIndex++;
     socket.emit('id', playerIndex);
     //socket.on('id', (playerIndex) => io.emit('msg',playerIndex));
-
+    socket.on('handRequest', function (pos) {
+       var hand = [model.players[pos].getHand(),
+        model.getScoreForChar(model.players[pos].getHand()[0]), model.getScoreForChar(model.players[pos].getHand()[1])];
+        socket.emit('receiveHand', hand);
+    });
+    
     socket.on('check', function () {
         model.onCheck();
         io.emit('updatePot', model.getPot());

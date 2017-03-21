@@ -118,12 +118,13 @@ LetterPoker.GameView = function (communityStackView, handView) {
   }
 
   function hideShowHand(){
+      console.log("show/hide hand"+handView[0].style.background )
     if(handView[0].style.background === "black"){ handView[0].style.background ="var(--scrabble-tile)";
       handView[1].style.background ="var(--scrabble-tile)";}
     else{ handView[0].style.background ="black";
       handView[1].style.background ="black";}
 
-
+console.log("show/hide hand"+handView[0].style.background )
   }
 
   that.resetGameView=resetGameView;

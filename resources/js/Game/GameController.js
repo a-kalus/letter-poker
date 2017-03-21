@@ -2,8 +2,10 @@
 /* global LetterPoker */
 
 LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, hideShowButton) {
-    "use strict";
+    "use strict";    
+   
     var that = {},
+
         onRaiseClicked,
         onCheckClicked,
         onFoldClicked,
@@ -22,6 +24,8 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         
         //leaveGame.addEventListener("click", onLeaveGame);
     }
+    
+   
 
     function onStartButtonClicked() {
         //onGameStarted();

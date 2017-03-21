@@ -1,0 +1,12 @@
+{
+  "name": "letter-poker",
+  "version": "0.0.1",
+  "description": "multiplayer game, that combines poker and scrabble",
+  "dependencies": {
+    "express": "^4.15.2",
+    "socket.io": "^1.7.3"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,8 +1,8 @@
 /* eslint-env browser */
 /* global request */
+var request = require('./../../../vendors/request/request.js')
 
-var LetterPoker = LetterPoker || {};
-LetterPoker.DataProvider = (function () {
+DataProvider = (function () {
     "use strict";
 
     const API_URL = "https://{{lang}}.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
@@ -77,4 +77,4 @@ LetterPoker.DataProvider = (function () {
     that.update = update;
     that.wordExists = wordExists;
     return that;
-}());
+}());module.exports=DataProvider;

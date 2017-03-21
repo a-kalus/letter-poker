@@ -1,7 +1,7 @@
 /* eslint-env browser */
-/* global LetterPoker */
+/* global server */
 
-LetterPoker.GameModel = function (dataProvider, language) {
+GameModel = function (dataProvider, language, chips) {
     "use strict";
     var that = {},
         letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ", //add joker tiles
@@ -13,8 +13,9 @@ LetterPoker.GameModel = function (dataProvider, language) {
         SIX_POINT_CHARS = "",
         EIGHT_POINT_CHARS = "JX",
         TEN_POINT_CHARS = "QZ",
-        CHIPS_PER_PLAYER = 1000,
-
+        CHIPS_PER_PLAYER = chips,
+        Player=require ('./Player.js'),
+        
         community = Array(5),
         players = [],
 
@@ -53,6 +54,7 @@ LetterPoker.GameModel = function (dataProvider, language) {
 
     function startGame(numberOfPlayers) {
         initPlayers(numberOfPlayers);
+        setCommunity();
         nextBettingRound();
         onChangedPlayer(currentPlayerIndex);
 
@@ -75,7 +77,7 @@ LetterPoker.GameModel = function (dataProvider, language) {
 
     function initPlayers(numberOfPlayers) {
         for (var i = 0; i < numberOfPlayers; i++) {
-            var p = new LetterPoker.GameModel.Player(i + 1, CHIPS_PER_PLAYER);
+            var p = new Player(i + 1, CHIPS_PER_PLAYER);
             p.setHand(drawLetter(), drawLetter());
             players.push(p);
 
@@ -90,7 +92,7 @@ LetterPoker.GameModel = function (dataProvider, language) {
     }
 
     function preFlop() {
-        setCommunity();
+        
         onPreFlopped();
         console.log("preFlop")
 
@@ -324,6 +326,7 @@ LetterPoker.GameModel = function (dataProvider, language) {
      * before the word gets looked up in lowercase (as usual)
      */
     function onWordInput(input) {
+ 
         if (bettingRound != 5) {
             return;
         }
@@ -648,3 +651,4 @@ LetterPoker.GameModel = function (dataProvider, language) {
     that.setMessageListener = setMessageListener;
     return that;
 };
+module.exports =GameModel;

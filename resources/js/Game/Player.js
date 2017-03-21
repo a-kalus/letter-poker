@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global GameModel */
 
-LetterPoker.GameModel.Player = function (number, chips) {
+var Player = function (number, chips) {
     "use strict";
     var that = {},
         chipstack = chips,
@@ -112,3 +112,4 @@ LetterPoker.GameModel.Player = function (number, chips) {
     that.onNextGameRound = onNextGameRound
     return that;
 };
+module.exports =Player;

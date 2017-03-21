@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Letter Poker</title>
@@ -9,89 +10,94 @@
     <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
     <link rel="stylesheet" href="bootstrap/css/bootstrap-theme.css">
 </head>
+
 <body style="background: hsl(210, 44%, 37%);">
 
 
-<div id="game-screen">
-    <div class="page-header">
-        <h1>Letter Poker</h1>
-    </div>
-    <div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>
+    <div id="game-screen">
+        <div class="page-header">
+            <h1>Letter Poker</h1>
+        </div>
+        <div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>
 
-    <div class="poker">
-        <div class="poker-table-container">
-            <div class="poker-table">
-                <div class="community-row">
+        <div class="poker">
+            <div class="poker-table-container">
+                <div class="poker-table">
+                    <div class="community-row">
                         <span class="community"></span>
                         <span class="community"></span>
                         <span class="community"></span>
                         <span class="community"></span>
                         <span class="community"></span>
+                    </div>
+                    <div class="pot-row">
+                        <h2 class="pot">Pot: </h2>
+                    </div>
                 </div>
-                <div class="pot-row">
-                    <h2 class="pot">Pot: </h2>
+            </div>
+            <div class="seat-container">
+                <div class="seat-row">
+                    <div class="seat" id="seat0"></div>
+                    <div class="seat" id="seat1"></div>
+                    <div class="seat" id="seat2"></div>
+                </div>
+                <div class="seat-inner-row inner-row-top">
+                    <div class="seat" id="seat9"></div>
+                    <div class="seat" id="seat3"></div>
+                </div>
+                <div class="seat-inner-row inner-row-bottom">
+                    <div class="seat" id="seat8"></div>
+                    <div class="seat" id="seat4"></div>
+                </div>
+                <div class="seat-row">
+                    <div class="seat" id="seat7"></div>
+                    <div class="seat" id="seat6"></div>
+                    <div class="seat" id="seat5"></div>
                 </div>
             </div>
         </div>
-        <div class="seat-container">
-            <div class="seat-row">
-                <div class="seat" id="seat0"></div>
-                <div class="seat" id="seat1"></div>
-                <div class="seat" id="seat2"></div>
+
+
+        <div class="playerControl">
+            <input type="text" id="raiseInput" maxlength="4" />
+
+            <div class="btn-group" role="group" aria-label="...">
+                <button type="button" class="btn btn-success btn-lg" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Raise!</button>
+                <button type="button" class="btn btn-primary btn-lg" id="checkButton">Check!</button>
+                <button type="button" class="btn btn-danger btn-lg" id="foldButton">Fold!</button>
             </div>
-            <div class="seat-inner-row inner-row-top">
-                <div class="seat" id="seat9"></div>
-                <div class="seat" id="seat3"></div>
+            <div class="hands">
+                <span class="hand" id="handTile1"></span>
+                <span class="hand" id="handTile2"></span>
             </div>
-            <div class="seat-inner-row inner-row-bottom">
-                <div class="seat" id="seat8"></div>
-                <div class="seat" id="seat4"></div>
-            </div>
-            <div class="seat-row">
-                <div class="seat" id="seat7"></div>
-                <div class="seat" id="seat6"></div>
-                <div class="seat" id="seat5"></div>
-            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide!</button>
+            <input type="text" class="word-input" id="wordInput" maxlength="7" />
+            <button type="button" class="btn btn-primary btn-lg" id="logWordButton">Log word!</button>
         </div>
     </div>
 
 
-<div class="playerControl">
-    <input type="text" id="raiseInput" maxlength="4" /> 
-    <div class="btn-group" role="group" aria-label="...">
-        <button type="button" class="btn btn-success btn-lg" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-        Raise!</button>
-        <button type="button" class="btn btn-primary btn-lg" id="checkButton">Check!</button>
-        <button type="button" class="btn btn-danger btn-lg" id="foldButton">Fold!</button>
-    </div>
-    <div class="hands">
-        <span class="hand" id="handTile1"></span>
-        <span class="hand" id="handTile2"></span>
-    </div>
-    <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide!</button>
-    <input type="text" class="word-input" id= "wordInput" maxlength="7" />
-    <button type="button" class="btn btn-primary btn-lg" id="logWordButton">Log word!</button>
-</div>
-</div>
 
+    <script src=""></script>
+    <script src=""></script>
+    <script src="vendors/request/request.js"></script>
+    <script src="https://cdn.socket.io/socket.io-1.2.0.js"></script>
 
-
-<script src=""></script>
-<script src=""></script>
-<script src="vendors/request/request.js"></script>
-<script src="resources/js/Game/LetterPoker.js"></script>
-<script src="resources/js/Data/DataProvider.js"></script>
-<script src="resources/js/Game/GameController.js"></script>
-<script src="resources/js/Game/GameModel.js"></script>
-<script src="resources/js/Game/GameView.js"></script>
-<script src="resources/js/Game/Player.js"></script>
-<script>
-    LetterPoker.init(5, 1000);
-</script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
-<script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="resources/js/Game/LetterPoker.js"></script>
+    <script src="resources/js/Data/DataProvider.js"></script>
+    <script src="resources/js/Game/GameController.js"></script>
+    <script src="resources/js/Game/GameModel.js"></script>
+    <script src="resources/js/Game/GameView.js"></script>
+    <script src="resources/js/Game/Player.js"></script>
+    <script>
+        LetterPoker.init();
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
+    <script src="bootstrap/js/bootstrap.min.js"></script>
 
 
 </body>
+
 </html>

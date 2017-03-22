@@ -102,9 +102,7 @@ function onChipstackUpdated(currentPlayer, updatedStack) {
 
 }
 
-function setupNewGameRound(hand) {
-    console.log("new Round: "+model.getCurrentPlayer().getHand()[0]+model.getCurrentPlayer().getHand()[1]+model.getScoreForChar(model.getCurrentPlayer().getHand()[0])+ model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-    
+function setupNewGameRound(hand) { 
     io.emit('updatePot', model.getPot());
     
     var hand = [model.getCurrentPlayer().getHand(),
@@ -115,6 +113,10 @@ function setupNewGameRound(hand) {
 
 function sendMessage(message) {
     io.emit('msg', message);
+}
+
+function disableRaise(){
+    io.emit('disRaise');
 }
 
 function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
@@ -131,7 +133,7 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
     model.setOnPlayerLeftListener(onPlayerLeft);
     model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
     model.setOnNewGameRoundListener(setupNewGameRound);
-
+    model.setOnAllinListener(disableRaise);
     //onGameStarted();
     model.startGame(numberOfPlayers, chipsPerPlayer);
     model.setMessageListener(sendMessage);

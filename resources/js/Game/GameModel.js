@@ -40,7 +40,8 @@ GameModel = function (dataProvider, language, chips) {
         onChangedPlayer,
         onPlayerLeft,
         onChipstackUpdated,
-        onNewGameRound;
+        onNewGameRound,
+        disableRaise;
 
     if (language == "de") {
         letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ", //add joker tiles
@@ -265,8 +266,8 @@ GameModel = function (dataProvider, language, chips) {
         //var toPay = blind + raisedBlind - plBetted;
 
         if (plChips < toPay) {
+            disableRaise();
             pot = pot + plChips;
-            //sidePot = sidePot + toPay;
             players[currentPlayerIndex].changeChipStack(-plChips);
         } else {
             pot = pot + toPay;
@@ -627,8 +628,6 @@ GameModel = function (dataProvider, language, chips) {
         return players[currentPlayerIndex];
     }
 
-
-
     function setCurrentPlayerListener(listener) {
         onChangedPlayer = listener;
     }
@@ -668,7 +667,10 @@ GameModel = function (dataProvider, language, chips) {
     function setOnNewGameRoundListener(listener) {
         onNewGameRound = listener;
     }
-
+    
+    function setOnAllinListener(listener){
+        disableRaise = listener;
+    }
 
     that.players = players;
     that.startGame = startGame;
@@ -680,7 +682,8 @@ GameModel = function (dataProvider, language, chips) {
     that.getCurrentPlayer = getCurrentPlayer;
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar;
-
+    
+    that.setOnAllinListener = setOnAllinListener;
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;
     that.setOnTurnListener = setOnTurnListener;

@@ -71,9 +71,15 @@ h1 {
 .btn-group {
     margin-left: 10px;
     margin-right: 10px;
+}
+
+#button-group{
     box-shadow: 3px 3px 2px #333;
 }
 
+#formGroupLanguage{
+    margin-top: 20px;
+}
 #raiseButton{
     /*margin-left: 10px;*/
     box-shadow: 3px 3px 2px #333;
@@ -204,6 +210,17 @@ h1 {
     margin-top: 100px;
 }
 
+#inputName{
+    margin-left: 10px;
+}
+
+#myModalLabel{
+
+}
+
+.form-group{
+    margin: auto;
+}
 
 
 .hand {

@@ -30,14 +30,31 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="myModalLabel">NEW GAME</h4>
+                    <h2 class="modal-title" id="myModalLabel">New Game</h2>
                 </div>
                 <div class="modal-body">
-                    ...
+                    <form class="form-inline">
+                    <div class="form-group" id="formGroupName">
+                        <label><h4>Name</h4></label>
+                        <input type="Name" class="form-control" id="inputName">
+                    </div>
+                        </form>
+                    <div class="form-group" id="formGroupLanguage">
+                        <label><h4>Language</h4></label>
+                        <div class="btn-group" data-toggle="buttons" id="languageButtons">
+                            <label class="btn btn-primary btn-lg active">
+                                <input type="radio" name="options" id="option1" autocomplete="off"> english
+                            </label>
+                            <label class="btn btn-primary btn-lg">
+                                <input type="radio" name="options" id="option2" autocomplete="off"> deutsch
+                            </label>
+                            </div>
+                        </div>
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Create New Game</button>
+                    <button type="button" class="btn btn-success">Create New Game</button>
                 </div>
             </div>
         </div>

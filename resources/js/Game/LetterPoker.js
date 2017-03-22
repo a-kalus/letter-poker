@@ -120,7 +120,7 @@ LetterPoker = (function () {
     }
 
     function onPlayerLeft(playerOutId) {
-        view.updatePlayerOut(playerOutId, document.getElementsByClassName("seat"));
+        view.updatePlayerOut(playerOutId, document.getElementsByClassName("seatouter"));
     }
 
     function onChipstackUpdated(currentPlayer, updatedStack) {

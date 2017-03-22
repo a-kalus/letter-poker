@@ -68,6 +68,10 @@ h1 {
 
 .well {margin: 20px;}
 
+.no-click{
+    pointer-events: none;
+}
+
 .btn-group {
     margin-left: 10px;
     margin-right: 10px;
@@ -79,6 +83,14 @@ h1 {
 
 #formGroupLanguage{
     margin-top: 20px;
+}
+
+#formGroupChips{
+    margin-top: 10px;
+}
+
+#chipsPerPlayerAmount{
+    margin-left: 6px;
 }
 #raiseButton{
     /*margin-left: 10px;*/

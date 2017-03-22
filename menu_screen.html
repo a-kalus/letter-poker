@@ -17,28 +17,31 @@
 <div class="container-fluid">
     <div class="well center-block" id="gameRules">
         Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
-            Start a new game and have fun!
+        Start a new game and have fun!
     </div>
-    <div class="well center-block" id="startGameWell" >
+    <div class="well center-block" id="startGameWell">
         <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
-                data-toggle="modal" data-target="#newGameFormular">Start new Game</button>
+                data-toggle="modal" data-target="#newGameFormular">Start new Game
+        </button>
     </div>
 
 
-    <div id="newGameFormular" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div id="newGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
+         aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
                     <h2 class="modal-title" id="myModalLabel">New Game</h2>
                 </div>
                 <div class="modal-body">
                     <form class="form-inline">
-                    <div class="form-group" id="formGroupName">
-                        <label><h4>Name</h4></label>
-                        <input type="Name" class="form-control" id="inputName">
-                    </div>
-                        </form>
+                        <div class="form-group" id="formGroupName">
+                            <label><h4>Name</h4></label>
+                            <input type="Name" class="form-control" id="inputName">
+                        </div>
+                    </form>
                     <div class="form-group" id="formGroupLanguage">
                         <label><h4>Language</h4></label>
                         <div class="btn-group" data-toggle="buttons" id="languageButtons">
@@ -48,8 +51,17 @@
                             <label class="btn btn-primary btn-lg">
                                 <input type="radio" name="options" id="option2" autocomplete="off"> deutsch
                             </label>
+                        </div>
+                    </div>
+                    <from class="form-inline">
+                        <div class="form-group" id="formGroupChips">
+                            <label><h4>Chips per Player</h4></label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount">
+                                <div class="input-group-addon">$</div>
                             </div>
                         </div>
+                    </from>
 
                 </div>
                 <div class="modal-footer">
@@ -61,9 +73,7 @@
     </div>
 
 
-
 </div>
-
 
 
 <script src="vendors/request/request.js"></script>

@@ -63,7 +63,7 @@ http.listen(port, function () {
 
 function preFlop() {
     io.emit('preFlop', model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-
+    
 
 }
 
@@ -106,6 +106,8 @@ function onChipstackUpdated(currentPlayer, updatedStack) {
 
 function setupNewGameRound(hand) {
     console.log("new Round: "+model.getCurrentPlayer().getHand()[0]+model.getCurrentPlayer().getHand()[1]+model.getScoreForChar(model.getCurrentPlayer().getHand()[0])+ model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
+    
+    io.emit('updatePot', model.getPot());
     
     var hand = [model.getCurrentPlayer().getHand(),
         model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];

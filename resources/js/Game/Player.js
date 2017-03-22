@@ -11,6 +11,7 @@ var Player = function (number, chips) {
         lastPlayerToMove = false,
         word = "",
         allIn = false,
+        potContribution = 0,
         amountBetted = 0;
 
     function setHand(c1, c2) {
@@ -20,8 +21,11 @@ var Player = function (number, chips) {
 
     function changeChipStack(difference) {
         chipstack = chipstack + difference;
-        if(difference <0 ){amountBetted -= difference;}
-        console.log("amount betted: "+amountBetted)
+        if (difference < 0) {
+            amountBetted -= difference;
+        }
+        potContribution -= difference;
+        console.log("amount betted: " + amountBetted)
         if (chipstack <= 0) {
             allIn = true;
             console.log("ALLIN");
@@ -38,26 +42,27 @@ var Player = function (number, chips) {
 
     function onNextGameRound() {
         amountBetted = 0;
+        potContribution = 0;
         allIn = false;
         out = false;
         if (getIfBroke()) {
-            console.log("ersbroke")
+            console.log("Player is broke")
             out = true;
         }
-        hand = new Array(2),
+        hand = ["",""],
             lastPlayerToMove = false,
             word = "";
     }
-    
-      function onNextBettingRound() {
+
+    function onNextBettingRound() {
         amountBetted = 0;
-     
+
     }
 
     function setlastPlayerToMove(lastToMove) {
         lastPlayerToMove = lastToMove;
     }
-    
+
     function GetAllIn() {
         return allIn;
     }
@@ -87,9 +92,13 @@ var Player = function (number, chips) {
         }
         return false;
     }
-    
-    function getAmountBetted(){
+
+    function getAmountBetted() {
         return amountBetted;
+    }
+
+    function getPotContribution() {
+        return potContribution;
     }
 
     function getWord() {
@@ -97,6 +106,7 @@ var Player = function (number, chips) {
     }
     that.getAllIn = GetAllIn
     that.getAmountBetted = getAmountBetted
+    that.getPotContribution = getPotContribution
     that.setOut = setOut
     that.setlastPlayerToMove = setlastPlayerToMove
     that.getIflastPlayerToMove = getIflastPlayerToMove
@@ -112,4 +122,4 @@ var Player = function (number, chips) {
     that.onNextGameRound = onNextGameRound
     return that;
 };
-module.exports =Player;
+module.exports = Player;

@@ -108,7 +108,7 @@ LetterPoker = (function () {
         view.onHand(hand[0], hand[1], hand[2]);
         view.resetGameView(document.getElementsByClassName("seat"));
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
-        view.updatePot(document.getElementsByClassName("pot")[0], 0);
+        //view.updatePot(document.getElementsByClassName("pot")[0], 0);
         
     }
 

@@ -89,7 +89,7 @@ GameModel = function (dataProvider, language, chips) {
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex, 0);
         console.log("DEALER: " + dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
-        console.log(dataProvider)
+        
 
     }
 
@@ -311,9 +311,10 @@ GameModel = function (dataProvider, language, chips) {
         }
     }
 
-    function lookUpWord() {
+    function lookUpWord(id) {
+        
         if (dataProvider.wordExists() == false) {
-            players[currentPlayerIndex].setWord(players[currentPlayerIndex].getWord() + "(>invalid word<)");
+            players[id].setWord(players[id].getWord() + "(>invalid word<)");
         }
         onWordEvaluated();
     }
@@ -330,10 +331,10 @@ GameModel = function (dataProvider, language, chips) {
     /**
      * Necessary because german nounsc start uppercase and the german wiktionary is case sensitive
      */
-    function lookUpWordCapitalized() {
+    function lookUpWordCapitalized(id) {
         if (dataProvider.wordExists() == false) {
-            var lowerCaseQuery = players[currentPlayerIndex].getWord().toLowerCase();
-            dataProvider.update(lookUpWord, lowerCaseQuery, language);
+            var lowerCaseQuery = players[id].getWord().toLowerCase();
+            dataProvider.update(lookUpWord, lowerCaseQuery, language, id);
         } else {
             onWordEvaluated();
         }
@@ -344,20 +345,20 @@ GameModel = function (dataProvider, language, chips) {
      * handles word input. If the chosen language is german, the query will be checked with the first letter capitalized
      * before the word gets looked up in lowercase (as usual)
      */
-    function onWordInput(input) {
-
+    function onWordInput(input, id) {
+        
         if (bettingRound != 5) {
             return;
         }
-        players[currentPlayerIndex].setWord(input);
+        players[id].setWord(input);
 
         if (language != "de") {
-            dataProvider.update(lookUpWord, input.toLowerCase(), language);
+            dataProvider.update(lookUpWord, input.toLowerCase(), language, id);
         } else {
             input = input.toLowerCase();
             input = input.charAt(0).toUpperCase() + input.slice(1);
             console.log("input " + input);
-            dataProvider.update(lookUpWordCapitalized, input, language);
+            dataProvider.update(lookUpWordCapitalized, input, language, id);
         }
 
 
@@ -368,21 +369,7 @@ GameModel = function (dataProvider, language, chips) {
             winMessage = "Pot goes to: Player ";
 
         dealWinners(winners, winMessage);
-        /*
-        for (var i = 0; i < winners.length; i++) {
-            //ALLINLOGIK if allIn -> handle all in and break
-        }
-        if (winners.length < 1) {
-            console.log("no winner?");
-        } else {
-            for (var i = 0; i < winners.length; i++) {
-                players[winners[i]].changeChipStack(Math.round(pot / winners.length));
-                winMessage = winMessage + winners[i] + ", "
-                onChipstackUpdated(winners[i], players[winners[i]].getChipStack());
-                console.log(winners[i] + "is a winner");
-            }
-        }
-        sendMessage(winMessage);*/
+    
         initNextGameRound();
 
     }
@@ -401,7 +388,7 @@ GameModel = function (dataProvider, language, chips) {
                     if (win > pot) {
                         console.log("win "+win+" > "+"pot"+pot)
                         win = pot;
-                    }else{/*sidePot+=pot-win*/}
+                    }
                 }
                 console.log(winners[i] + "is a winner, wins " + (Math.round(win / winners.length)) + " /contribution " + players[winners[i]].getPotContribution() + " * " + getBettingPlayerIndexes().length);
                 

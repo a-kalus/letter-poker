@@ -1,6 +1,6 @@
 /* eslint-env browser */
 /* global request */
-var request = require('./../../../vendors/request/request.js')
+var request = require('./../../../vendors/request/request.js');
 
 DataProvider = (function () {
     "use strict";
@@ -11,12 +11,12 @@ DataProvider = (function () {
         language,
         data;
 
-    function onSuccess(callback, dataForQuery) {
+    function onSuccess(callback,id,dataForQuery) {
         data[KEY] = JSON.parse(dataForQuery);
-        callback();
+        callback(id);
     }
 
-    function update(callback, query, lang) {
+    function update(callback, query, lang, id) {
         language = lang;
         var url = API_URL;
         url = url.replace("{{lang}}", lang.toLowerCase());
@@ -26,7 +26,7 @@ DataProvider = (function () {
         data = {};
         options = {
             url: url,
-            success: onSuccess.bind(query, callback),
+            success: onSuccess.bind(query,callback, id),
         };
         //TODO: on success failed
         request.get(options);

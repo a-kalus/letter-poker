@@ -131,6 +131,7 @@ GameModel = function (dataProvider, language, chips) {
     function calcWinners(bettingPlayerIndexes) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
+        //TODO: nächste Schleife überflüssig?
         if (bettingPlayerIndexes.length == 1) {
             winningPlayersIndexes.push(bettingPlayerIndexes[0]);
             return winningPlayersIndexes
@@ -265,10 +266,12 @@ GameModel = function (dataProvider, language, chips) {
         //var plBetted = players[currentPlayerIndex].getAmountBetted();
         //var toPay = blind + raisedBlind - plBetted;
 
-        if (plChips < toPay) {
+        if (plChips <= toPay) {
             disableRaise();
             pot = pot + plChips;
             players[currentPlayerIndex].changeChipStack(-plChips);
+            players[currentPlayerIndex].forceAllIn();
+            console.log("Player "+currentPlayerIndex+" forcedallin is "+players[currentPlayerIndex].getForcedAllIn())
         } else {
             pot = pot + toPay;
             players[currentPlayerIndex].changeChipStack(-toPay);
@@ -383,9 +386,9 @@ GameModel = function (dataProvider, language, chips) {
 
             for (var i = 0; i < winners.length; i++) {
                 var win = pot;
-                if (players[winners[i]].getAllIn()==true) {
+                if (players[winners[i]].getForcedAllIn()==true) {
                     console.log("player was all in")
-                    win = (players[winners[i]].getPotContribution() * getBettingPlayerIndexes().length);
+                    win = (players[winners[i]].getPotContribution() * getBettingPlayerIndexes().length+sidePot);
                     if (win > pot) {
                         console.log("win "+win+" > "+"pot"+pot)
                         win = pot;
@@ -409,7 +412,7 @@ GameModel = function (dataProvider, language, chips) {
     function initNextGameRound() {
         bettingRound = 1,
             pot = sidePot,
-            sidePot = 0,
+            //sidePot = 0,
             blind = standardBlind,
             raisedBlind = 0,
             raiseDisabled = false,
@@ -518,32 +521,13 @@ GameModel = function (dataProvider, language, chips) {
         }
         return true;
     }
-
-    function checkIfBetsPossible() {
-
-        if (getBettingPlayerIndexes().length <= 1) {
-            console.log("only " + getBettingPlayerIndexes().length + " players");
-            return false;
-
-        }
-        /*
-        var allInCount = 0;
-        for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
-            //console.log("player"+players[getBettingPlayerIndexes()[i]]+" allin is "+ players[i].getAllIn());
-            if (players[getBettingPlayerIndexes()[i]].getAllIn()) {
-                allInCount++;
-            }
-        }
-        if (allInCount == getBettingPlayerIndexes().length) {
-            console.log("all players are allin");
-            return false;
-
-        }
-
-*/
-
-        return true;
-
+    
+    function onUncalledHands(){
+        players[getBettingPlayerIndexes()[0]].changeChipStack(pot);
+        onChipstackUpdated(getBettingPlayerIndexes()[0], players[getBettingPlayerIndexes()[0]].getChipStack());
+        sendMessage("Due >>Uncalled Hands<< the pot goes to Player "+getBettingPlayerIndexes()[0]);
+        initNextGameRound();
+        
     }
 
     function nextBettingRound() {
@@ -560,7 +544,8 @@ GameModel = function (dataProvider, language, chips) {
         }
 
         if (getBettingPlayerIndexes().length == 1) {
-            onAllWordsLoggedIn();
+            onUncalledHands();
+            return;
         }
 
         switch (bettingRound) {

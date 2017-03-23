@@ -103,10 +103,10 @@ LetterPoker = (function () {
         view.hideShowHand();
     }
 
-    function setupNewGameRound(hand) {
+    function setupNewGameRound(hand, dealerIndex) {
          sock.emit('handRequest',pos);
         view.onHand(hand[0], hand[1], hand[2]);
-        view.resetGameView(document.getElementsByClassName("seat"));
+        view.resetGameView(document.getElementsByClassName("seatouter"), dealerIndex);
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
         //view.updatePot(document.getElementsByClassName("pot")[0], 0);
         
@@ -127,9 +127,9 @@ LetterPoker = (function () {
         view.updatePlayerStack(document.getElementsByClassName("seatouter"), updatedStack, currentPlayer);
     }
 
-    function startNewGame(numPlayers, chips) {
-        console.log("spieler ges" + numPlayers)
-        view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips);
+    function startNewGame(numPlayers, chips, dealerIndex) {
+        console.log("spieler ges" + numPlayers);
+        view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
         sock.emit('handRequest',pos);
     }
 

@@ -94,6 +94,10 @@ GameModel = function (dataProvider, language, chips) {
 
     }
 
+    function getDealerIndex(){
+        return dealerIndex;
+    }
+
     function preFlop() {
 
         onPreFlopped();
@@ -706,6 +710,7 @@ GameModel = function (dataProvider, language, chips) {
         disableRaise = listener;
     }
 
+    that.getDealerIndex=getDealerIndex;
     that.players = players;
     that.startGame = startGame;
     that.onFold = onFold;

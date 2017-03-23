@@ -10,11 +10,9 @@
 
 </head>
 <body style="background: hsl(210, 44%, 37%);">
-<div class="page-header">
-    <h1>Letter Poker</h1>
-</div>
 
-<div class="container-fluid">
+
+<div class="menu-screen">
     <div class="well center-block" id="gameRules">
         Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
         Start a new game and have fun!
@@ -55,7 +53,7 @@
                     </div>
                     <from class="form-inline">
                         <div class="form-group" id="formGroupChips">
-                            <label><h4>Chips per Player</h4></label>
+                            <label id="chipsPerPlayerText"><h4>Chips per Player</h4></label>
                             <div class="input-group">
                                 <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount">
                                 <div class="input-group-addon">$</div>
@@ -69,6 +67,16 @@
                     <button type="button" class="btn btn-success">Create New Game</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="gameLobby">
+        <div class="gameRow">
+            <div class="gameBox well" id="game1">
+                <h3>Game 1</h3>
+            </div>
+            <div class="gameBox well" id="game2"></div>
+            <div class="gameBox well" id="game3"></div>
         </div>
     </div>
 

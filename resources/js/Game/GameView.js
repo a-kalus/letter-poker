@@ -25,16 +25,22 @@ LetterPoker.GameView = function (communityStackView, handView) {
     flipStone(communityStackView[3], community[3], turnScore);
   }
 
-  function resetGameView(playerView){
-    for(var i=0; i < playerView.length; i++){
-      playerView[i].style.background = "var(--poker-brown)";
+  function resetGameView(playerView, dealer) {
+    for (var i = 0; i < playerView.length; i++) {
+      playerView["seat"+i].getElementsByClassName("seat")[0].style.background = "var(--poker-brown)";
     }
-    for(var y=0; y< communityStackView.length;y++){
+    for (var y = 0; y < communityStackView.length; y++) {
       communityStackView[y].style.visibility = "hidden";
     }
-
-
+    for(var x= 0; x < playerView.length; x++) {
+      if (x === dealer) {
+        playerView["seat" + x].getElementsByClassName("dealer")[0].style.visibility = "visible";
+      } else {
+        playerView["seat" + x].getElementsByClassName("dealer")[0].style.visibility = "hidden";
+      }
+    }
   }
+
 
   function onRiver(community, riverScore){
     flipStone(communityStackView[4], community[4], riverScore);
@@ -74,13 +80,16 @@ LetterPoker.GameView = function (communityStackView, handView) {
     }}
   }
 
-  function initPlayers(playerView, numberPl, chipsPerPlayer){
+  function initPlayers(playerView, numberPl, chipsPerPlayer, dealer){
     spreadPlayersOnTable(numberPl,playerView);
     for(var i =0; i < numberPl; i++){
       playerView["seat"+i].getElementsByClassName("playername")[0].innerHTML = "Player "+i;
       playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
       playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
       //playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
+      if(i === dealer){
+        playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="visible";
+      } else{ playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="hidden";}
       }
   }
 

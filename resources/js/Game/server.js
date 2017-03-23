@@ -107,7 +107,7 @@ function setupNewGameRound(hand) {
     
     var hand = [model.getCurrentPlayer().getHand(),
         model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];
-    io.emit('newGameRound', hand);
+    io.emit('newGameRound', hand, model.getDealerIndex());
     
 }
 
@@ -124,6 +124,7 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
     model = new GameModel(DataProvider, language, chipsPerPlayer);
 
 
+
     model.setOnPreFlopListener(preFlop);
     model.setOnFlopListener(flop);
     model.setOnTurnListener(turn);
@@ -137,7 +138,7 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
     //onGameStarted();
     model.startGame(numberOfPlayers, chipsPerPlayer);
     model.setMessageListener(sendMessage);
-    io.emit('start', numberOfPlayers, chipsPerPlayer)
+    io.emit('start', numberOfPlayers, chipsPerPlayer, model.getDealerIndex());
     console.log("started game of " + numberOfPlayers);
     gamesStarted++;
 

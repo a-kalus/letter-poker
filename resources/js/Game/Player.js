@@ -11,6 +11,7 @@ var Player = function (number, chips) {
         lastPlayerToMove = false,
         word = "",
         allIn = false,
+        forcedAllIn = false,
         potContribution = 0,
         amountBetted = 0;
 
@@ -44,6 +45,7 @@ var Player = function (number, chips) {
         amountBetted = 0;
         potContribution = 0;
         allIn = false;
+        forcedAllIn = false;
         out = false;
         if (getIfBroke()) {
             console.log("Player is broke")
@@ -62,10 +64,19 @@ var Player = function (number, chips) {
     function setlastPlayerToMove(lastToMove) {
         lastPlayerToMove = lastToMove;
     }
+    
+    function forceAllIn(){
+        allIn= true;
+        forcedAllIn=true;
+    }
 
-    function GetAllIn() {
+    function getAllIn() {
         return allIn;
     }
+    function getForcedAllIn() {
+        return forcedAllIn;
+    }
+    
 
     function getChipStack() {
         return chipstack;
@@ -104,7 +115,10 @@ var Player = function (number, chips) {
     function getWord() {
         return word;
     }
-    that.getAllIn = GetAllIn
+    
+    that.forceAllIn = forceAllIn
+    that.getAllIn = getAllIn
+    that.getForcedAllIn = getForcedAllIn
     that.getAmountBetted = getAmountBetted
     that.getPotContribution = getPotContribution
     that.setOut = setOut

@@ -29,12 +29,34 @@ h1 {
     text-align: center;
 }
 
-
 #leaveGame {
     margin-left: 50px;
 }
 
+#menu-screen {
+    position: absolute;
+    z-index: 2;
+    left:0;
+    right:0;
+    margin-left:auto;
+    margin-right:auto;
+    /*margin-left: 15%;*/
+    visibility: hidden;
+
+}
+
+
 #game-screen{
+    /*visibility: hidden;*/
+    position: absolute;
+    z-index: 1;
+    left:0;
+    right:0;
+    margin-left:auto;
+    margin-right:auto;
+    /*
+    /*margin-top:-700px;*/
+
 }
 
 #leaveGame {
@@ -85,13 +107,31 @@ h1 {
     margin-top: 20px;
 }
 
+#languageButtons{
+    margin-left: 25px;
+}
+
 #formGroupChips{
     margin-top: 10px;
 }
 
-#chipsPerPlayerAmount{
-    margin-left: 6px;
+#chipsPerPlayerText{
+    margin-right: 10px;
 }
+
+.gameBox{
+    height:350px;
+    width: 350px;
+    margin: 10px;
+}
+
+.gameRow{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
 #raiseButton{
     /*margin-left: 10px;*/
     box-shadow: 3px 3px 2px #333;
@@ -223,7 +263,7 @@ h1 {
 }
 
 #inputName{
-    margin-left: 10px;
+    margin-left: 40px;
 }
 
 #myModalLabel{

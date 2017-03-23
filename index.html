@@ -12,12 +12,79 @@
 </head>
 
 <body style="background: hsl(210, 44%, 37%);">
+<div class="page-header">
+    <h1>Letter Poker</h1>
+</div>
+
+<div id="menu-screen">
+    <div class="well center-block" id="gameRules">
+        Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
+        Start a new game and have fun!
+    </div>
+    <div class="well center-block" id="startGameWell">
+        <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
+                data-toggle="modal" data-target="#newGameFormular">Start new Game
+        </button>
+    </div>
+
+    <div class="gameLobby">
+        <div class="gameRow">
+            <div class="gameBox well" id="game1">
+                <h3>Game 1</h3>
+            </div>
+            <div class="gameBox well" id="game2"></div>
+            <div class="gameBox well" id="game3"></div>
+        </div>
+    </div>
+</div>
+<div id="newGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h2 class="modal-title" id="myModalLabel">New Game</h2>
+            </div>
+            <div class="modal-body">
+                <form class="form-inline">
+                    <div class="form-group" id="formGroupName">
+                        <label><h4>Name</h4></label>
+                        <input type="Name" class="form-control" id="inputName">
+                    </div>
+                </form>
+                <div class="form-group" id="formGroupLanguage">
+                    <label><h4>Language</h4></label>
+                    <div class="btn-group" data-toggle="buttons" id="languageButtons">
+                        <label class="btn btn-primary btn-lg active">
+                            <input type="radio" name="options" id="option1" autocomplete="off"> english
+                        </label>
+                        <label class="btn btn-primary btn-lg">
+                            <input type="radio" name="options" id="option2" autocomplete="off"> deutsch
+                        </label>
+                    </div>
+                </div>
+                <from class="form-inline">
+                    <div class="form-group" id="formGroupChips">
+                        <label id="chipsPerPlayerText"><h4>Chips per Player</h4></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount">
+                            <div class="input-group-addon">$</div>
+                        </div>
+                    </div>
+                </from>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success">Create New Game</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <div id="game-screen">
-    <div class="page-header">
-        <h1>Letter Poker</h1>
-    </div>
     <div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>
 
     <div class="poker">

@@ -98,8 +98,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
   }
 
   function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton){
-    console.log(pos);
-    console.log(playerId);
     if(playerId === pos){
       raiseButton.className = "btn btn-success btn-lg";
       checkButton.className = "btn btn-primary btn-lg";

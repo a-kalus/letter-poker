@@ -426,9 +426,9 @@ GameModel = function (dataProvider, language, chips) {
             }
         }
         if (notAllinPls.length != 0) {
-            pot=sidePot;
+            pot = sidePot;
             dealWinners(notAllinPls, "sidepot of " + sidePot + " goes to:");
-        
+
         } else {
             var runnerUps = [];
             for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
@@ -468,9 +468,19 @@ GameModel = function (dataProvider, language, chips) {
             raiseDisabled = false,
             allPlayersAllin = false;
 
+        var playersLeft = [];
         for (var i = 0; i < players.length; i++) {
             players[i].onNextGameRound();
             players[i].setHand(drawLetter(), drawLetter());
+
+            if (players[i].getChipStack() > 0) {
+                playersLeft.push(i);
+
+            }
+        }
+        if (playersLeft.length == 1) {
+            onGameOver(playersLeft[0]);
+            return;
         }
 
         currentPlayerIndex = dealerIndex;
@@ -484,9 +494,15 @@ GameModel = function (dataProvider, language, chips) {
 
     }
 
+    function onGameOver(index) {
+        sendMessage("CONGRATULATIONS Player "+index+"! You have won the game!")
+    }
+
     function getCommunity() {
         return community.slice();
     }
+
+
 
     /**
      * Returns the betting player on the dealer's left

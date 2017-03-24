@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global server */
 
-GameModel = function (dataProvider, language, chips) {
+GameModel = function (dataProvider, language, chips, modelId) {
     "use strict";
     var that = {},
         letterStack = "AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ", //add joker tiles
@@ -59,7 +59,7 @@ GameModel = function (dataProvider, language, chips) {
         initPlayers(numberOfPlayers);
         setCommunity();
         nextBettingRound();
-        onChangedPlayer(currentPlayerIndex);
+        onChangedPlayer(that,currentPlayerIndex);
 
     }
 
@@ -100,32 +100,32 @@ GameModel = function (dataProvider, language, chips) {
 
     function preFlop() {
 
-        onPreFlopped();
+        onPreFlopped(that);
         console.log("preFlop")
 
     }
 
     function flop() {
         blind = 0;
-        onFlopped();
+        onFlopped(that);
         console.log("Flop")
     }
 
     function turn() {
-        onTurned();
+        onTurned(that);
         console.log("Turn")
 
     }
 
     function river() {
-        onRivered();
+        onRivered(that);
         console.log("River")
 
     }
 
     function showdown() {
-        //onShowdown();
-        sendMessage("Showdown!");
+        //onShowdown(that);
+        sendMessage(modelId,"Showdown!");
     }
 
     /**
@@ -205,7 +205,7 @@ GameModel = function (dataProvider, language, chips) {
                 console.log("No player is in!")
             }
         }
-        onChangedPlayer(currentPlayerIndex);
+        onChangedPlayer(that,currentPlayerIndex);
     }
 
 
@@ -220,10 +220,10 @@ GameModel = function (dataProvider, language, chips) {
         }
 
         players[currentPlayerIndex].setOut();
-        sendMessage("Player " + currentPlayerIndex + " is out!");
+        sendMessage(modelId,"Player " + currentPlayerIndex + " is out!");
         console.log("Player " + currentPlayerIndex + " is out!")
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
-        onPlayerLeft(currentPlayerIndex);
+        onChipstackUpdated(modelId,currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+        onPlayerLeft(modelId,currentPlayerIndex);
 
         if (getBettingPlayerIndexes().length == 0) {
             initNextGameRound();
@@ -249,9 +249,9 @@ GameModel = function (dataProvider, language, chips) {
 
         dealChips(blind + raisedBlind, players[currentPlayerIndex].getAmountBetted());
 
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+        onChipstackUpdated(modelId,currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind) + " . Pot: " + pot);
-        sendMessage("Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind));
+        sendMessage(modelId,"Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind));
 
 
         if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
@@ -298,8 +298,8 @@ GameModel = function (dataProvider, language, chips) {
 
         console.log("Player " + currentPlayerIndex + " raises by " +
             parseInt(input) + " . Pot: " + pot);
-        sendMessage("Player " + currentPlayerIndex + " raises by " + parseInt(input));
-        onChipstackUpdated(currentPlayerIndex, players[currentPlayerIndex].getChipStack());
+        sendMessage(modelId,"Player " + currentPlayerIndex + " raises by " + parseInt(input));
+        onChipstackUpdated(modelId,currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         nextPlayer(players.length);
         skipAllInPlayers();
         console.log("Player " + currentPlayerIndex + " is on turn");
@@ -404,7 +404,7 @@ GameModel = function (dataProvider, language, chips) {
             players[winners[i]].changeChipStack(Math.round(win / winners.length));
             dealt += Math.round(win / winners.length);
             winMessage = winMessage + winners[i] + ", "
-            onChipstackUpdated(winners[i], players[winners[i]].getChipStack());
+            onChipstackUpdated(modelId,winners[i], players[winners[i]].getChipStack());
 
         }
 
@@ -413,7 +413,7 @@ GameModel = function (dataProvider, language, chips) {
             handleSidePot(winners);
             winMessage = winMessage + "The Rest of " + sidePot + " remains in the Pot."
         }
-        sendMessage(winMessage);
+        sendMessage(modelId,winMessage);
 
     }
 
@@ -490,12 +490,12 @@ GameModel = function (dataProvider, language, chips) {
         adjustFinalPlayer();
 
         setCommunity();
-        onNewGameRound();
+        onNewGameRound(that);
 
     }
 
     function onGameOver(index) {
-        sendMessage("CONGRATULATIONS Player "+index+"! You have won the game!")
+        sendMessage(modelId,"CONGRATULATIONS Player "+index+"! You have won the game!")
     }
 
     function getCommunity() {
@@ -606,7 +606,7 @@ GameModel = function (dataProvider, language, chips) {
         currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
         skipAllInPlayers();
         adjustFinalPlayer();
-        onChangedPlayer(currentPlayerIndex);
+        onChangedPlayer(that,currentPlayerIndex);
 
         for (var i = 0; i < players.length; i++) {
             players[i].onNextBettingRound();
@@ -681,6 +681,8 @@ GameModel = function (dataProvider, language, chips) {
     function getCurrentPlayer() {
         return players[currentPlayerIndex];
     }
+    
+    function getModelId(){return modelId;}
 
     function setCurrentPlayerListener(listener) {
         onChangedPlayer = listener;
@@ -737,6 +739,7 @@ GameModel = function (dataProvider, language, chips) {
     that.getCurrentPlayer = getCurrentPlayer;
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar;
+    that.getModelId = getModelId;
 
     that.setOnAllinListener = setOnAllinListener;
     that.setOnPreFlopListener = setOnPreFlopListener;

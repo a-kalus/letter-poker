@@ -8,7 +8,7 @@ var path = require('path');
 var Player = require('./Player.js');
 var GameModel = require('./GameModel.js');
 var DataProvider = require('./../Data/DataProvider.js');
-var model;
+var games=[];
 var gamesStarted = 0;
 
 let playerIndex = -1;
@@ -23,35 +23,40 @@ io.on('connection', function (socket) {
   
     playerIndex++;
     socket.emit('id', playerIndex);
+    socket.join("room"+gamesStarted)
 
-    socket.on('handRequest', function (pos) {
-       var hand = [model.players[pos].getHand(),
-        model.getScoreForChar(model.players[pos].getHand()[0]), model.getScoreForChar(model.players[pos].getHand()[1])];
+    socket.on('handRequest', function (pos,room) {
+        console.log(">room: "+room+" gameslength: "+games.length)
+       var hand = [games[room].players[pos].getHand(),
+        games[room].getScoreForChar(games[room].players[pos].getHand()[0]), games[room].getScoreForChar(games[room].players[pos].getHand()[1])];
         socket.emit('receiveHand', hand);
     });
     
-    socket.on('check', function () {
-        model.onCheck();
-        io.emit('updatePot', model.getPot());
+    socket.on('check', function (room) {
+        games[room].onCheck();
+        io.to(room).emit('updatePot', games[room].getPot());
     });
     
-    socket.on('raise',function (raiseAmount) {
-        model.onRaise(raiseAmount);
-        io.emit('updatePot', model.getPot());
+    socket.on('raise',function (raiseAmount,room) {
+        games[room].onRaise(raiseAmount);
+        io.to(room).emit('updatePot', games[room].getPot());
     });
     
-    socket.on('fold', function () {
-        model.onFold();
-        io.emit('updatePot', model.getPot());
+    socket.on('fold', function (room) {
+        games[room].onFold();
+        io.to(room).emit('updatePot', games[room].getPot());
     });
     
-    socket.on('wordInput', function (input, pos) {
-        model.onWordInput(input, pos);
+    socket.on('wordInput', function (input, pos,room) {
+        games[room].onWordInput(input, pos);
     });
 
-    if ((playerIndex > 1) && gamesStarted<=0) {
-        startNewGame(playerIndex+1, 1000, 'de');
+    if (playerIndex > 2) {
+        startNewGame(playerIndex+1, 1000, 'de',gamesStarted);
+        playerIndex=-1;
     }
+  
+
 
 });
 
@@ -59,69 +64,69 @@ http.listen(port, function () {
     console.log('listening on *:' + port);
 });
 
-function preFlop() {
-    io.emit('preFlop', model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
+function preFlop(model) {
+    io.to('room'+model.getModelId()).emit('preFlop', model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
     
 
 }
 
-function flop() {
+function flop(model) {
     var flopScore = [model.getScoreForChar(model.getCommunity()[0]), model.getScoreForChar(model.getCommunity()[1]), model.getScoreForChar(model.getCommunity()[2])];
 
-    io.emit('flop', model.getCommunity(), flopScore)
+    io.to('room'+model.getModelId()).emit('flop', model.getCommunity(), flopScore)
 
 }
 
-function turn() {
-    io.emit('turn', model.getCommunity(), model.getScoreForChar(model.getCommunity()[3]))
+function turn(model) {
+    io.to('room'+model.getModelId()).emit('turn', model.getCommunity(), model.getScoreForChar(model.getCommunity()[3]))
 }
 
-function river() {
+function river(model) {
 
-    io.emit('river', model.getCommunity(), model.getScoreForChar(model.getCommunity()[4]))
+    io.to('room'+model.getModelId()).emit('river', model.getCommunity(), model.getScoreForChar(model.getCommunity()[4]))
 }
 
-function showdown() {
+function showdown(model) {
 
 }
 
-function onChangedPlayer(currentPlayer) {
+function onChangedPlayer(model,currentPlayer) {
     var hand = [model.getCurrentPlayer().getHand(),
         model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];
-    io.emit('changedPl', currentPlayer, hand);
+    io.to('room'+model.getModelId()).emit('changedPl', currentPlayer, hand);
 
 }
 
-function onPlayerLeft(playerOutId) {
-    io.emit('playerLeft', playerOutId);
+function onPlayerLeft(modelID, playerOutId) {
+    io.to('room'+modelID).emit('playerLeft', playerOutId);
 
 }
 
-function onChipstackUpdated(currentPlayer, updatedStack) {
-    io.emit('chipsUpdate', currentPlayer, updatedStack);
+function onChipstackUpdated(modelID, currentPlayer, updatedStack) {
+    io.to('room'+modelID).emit('chipsUpdate', currentPlayer, updatedStack);
 
 }
 
-function setupNewGameRound(hand) { 
-    io.emit('updatePot', model.getPot());
+function setupNewGameRound(model) { 
+    io.to('room'+model.getModelId()).emit('updatePot', model.getPot());
     
     var hand = [model.getCurrentPlayer().getHand(),
         model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];
-    io.emit('newGameRound', hand, model.getDealerIndex());
+    io.to('room'+model.getModelId()).emit('newGameRound', hand, model.getDealerIndex());
     
 }
 
-function sendMessage(message) {
-    io.emit('msg', message);
+function sendMessage(roomId,message) {
+    io.to('room'+roomId).emit('msg', message);
 }
 
-function disableRaise(){
-    io.emit('disRaise');
+function disableRaise(roomId){
+    io.to('room'+roomId).emit('disRaise');
 }
 
-function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
+function startNewGame(numberOfPlayers, chipsPerPlayer, language, gameId) {
     //view.initPlayers(document.getElementsByClassName("seat"), numberOfPlayers, chipsPerPlayer);
-    model = new GameModel(DataProvider, language, chipsPerPlayer);
+    var model = new GameModel(DataProvider, language, chipsPerPlayer, gameId);
 
 
 
@@ -136,9 +141,14 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language) {
     model.setOnNewGameRoundListener(setupNewGameRound);
     model.setOnAllinListener(disableRaise);
     //onGameStarted();
-    model.startGame(numberOfPlayers, chipsPerPlayer);
+    
     model.setMessageListener(sendMessage);
-    io.emit('start', numberOfPlayers, chipsPerPlayer, model.getDealerIndex());
+    
+    model.startGame(numberOfPlayers, chipsPerPlayer);
+    
+    games.push(model);
+    
+    io.to('room'+gameId).emit('start', numberOfPlayers, chipsPerPlayer,model.getModelId(),model.getDealerIndex());
     console.log("started game of " + numberOfPlayers);
     gamesStarted++;
 

@@ -21,6 +21,7 @@ LetterPoker = (function () {
 
     var that = {},
         handData=[],
+        room,
         pos,
         gameController,
         view;
@@ -61,7 +62,7 @@ LetterPoker = (function () {
     }
 
     function onCheckClicked() {
-        sock.emit('check',pos);
+        sock.emit('check',room);
        /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
             console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
             return;
@@ -77,7 +78,7 @@ LetterPoker = (function () {
         var raiseAmount = document.getElementById("raiseInput").value;
         document.getElementById("raiseInput").value = "";
         if (raiseAmount > 0) {
-            sock.emit('raise',raiseAmount,pos);
+            sock.emit('raise',raiseAmount,room);
         } else {
             //document.getElementById("noRaise").style.visibility = "visible";
         }
@@ -85,7 +86,7 @@ LetterPoker = (function () {
     }
 
     function onFoldClicked() {
-        sock.emit('fold',pos);
+        sock.emit('fold',room);
         
     }
 
@@ -104,7 +105,7 @@ LetterPoker = (function () {
     }
 
     function setupNewGameRound(hand, dealerIndex) {
-         sock.emit('handRequest',pos);
+         sock.emit('handRequest',pos,room);
         view.onHand(hand[0], hand[1], hand[2]);
         view.resetGameView(document.getElementsByClassName("seatouter"), dealerIndex);
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
@@ -115,7 +116,7 @@ LetterPoker = (function () {
     function onLeaveGameClicked() {}
 
     function onWordLogged(input) {
-        sock.emit('wordInput',input,pos);
+        sock.emit('wordInput',input,pos,room);
         document.getElementById("wordInput").value = "";
     }
 
@@ -127,10 +128,11 @@ LetterPoker = (function () {
         view.updatePlayerStack(document.getElementsByClassName("seatouter"), updatedStack, currentPlayer);
     }
 
-    function startNewGame(numPlayers, chips, dealerIndex) {
-        console.log("spieler ges" + numPlayers);
+    function startNewGame(numPlayers, chips,roomId,dealerIndex) {
+        room=roomId;
+        console.log("roomid ="+room);
         view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
-        sock.emit('handRequest',pos);
+        sock.emit('handRequest',pos,room);
     }
 
     function init() {

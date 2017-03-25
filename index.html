@@ -13,6 +13,8 @@
 
 <body style="background: hsl(210, 44%, 37%);">
 <div class="page-header">
+    <button type="button" class="btn btn-danger btn-lg" id="quitGame">Leave Game</button>
+
     <h1>Letter Poker</h1>
 </div>
 
@@ -85,7 +87,8 @@
 
 
 <div id="game-screen">
-    <div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>
+
+    <!--<div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>-->
 
     <div class="poker">
         <div class="poker-table-container">
@@ -98,7 +101,7 @@
                     <span class="community"></span>
                 </div>
                 <div class="pot-row">
-                    <h2 class="pot">Pot: </h2>
+                    <h1 class="pot">Pot: </h1>
                 </div>
             </div>
         </div>
@@ -108,44 +111,68 @@
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
+                    <div class="playerHand playerHandTop LeftPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
-                <div class="seatouter" id="seat1">
+                <div class="seatouter middleseattop" id="seat1">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
-
+                    <div class="playerHand playerHandTop">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
                 <div class="seatouter" id="seat2">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
-
+                    <div class=" playerHand playerHandTop RightPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
             </div>
             <div class="seat-inner-row inner-row-top">
                 <div class="seatouter" id="seat9">
                     <div class="playername"></div>
                     <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-
+                    <div class="dealer dealerLeft ">Dealer</div>
+                    <div class="playerHand playerHandSide middleLeftPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
                 <div class="seatouter" id="seat3">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
-
+                    <div class="playerHand playerHandSide middleRightPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
             </div>
             <div class="seat-inner-row inner-row-bottom">
                 <div class="seatouter" id="seat8">
                     <div class="playername"></div>
                     <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
+                    <div class="dealer dealerLeft">Dealer</div>
+                    <div class="playerHand playerHandSide middleLeftPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
                 <div class="seatouter" id="seat4">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
+                    <div class="playerHand playerHandSide middleRightPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
             </div>
             <div class="seat-row">
@@ -153,23 +180,37 @@
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
+                    <div class="playerHand playerHandBottom LeftPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
-                <div class="seatouter" id="seat6">
+                <div class="seatouter middleseatbottom" id="seat6">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
+                    <div class="playerHand playerHandBottom">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
                 <div class="seatouter" id="seat5">
                     <div class="playername"></div>
                     <div class="seat"></div>
                     <div class="dealer">Dealer</div>
+                    <div class="playerHand playerHandBottomRight RightPlayer">
+                        <div class="playerTile"></div>
+                        <div class="playerTile"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
 
+
     <div class="playerControl">
+        <div id="raiseFormular" class="modal fade bs-example-modal" tabindex="-1" role="dialog"></div>
         <input type="text" id="raiseInput" maxlength="4" />
         <div class="btn-group" role="group" aria-label="..." id="button-group">
             <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
@@ -183,8 +224,14 @@
         </div>
         <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide!</button>
         <input type="text" class="word-input" id="wordInput" maxlength="7" />
-        <button type="button" class="btn btn-primary btn-lg" id="logWordButton">Log word!</button>
+        <button type="button" class="btn btn-primary btn-lg disabled no-click" id="logWordButton">Log word!</button>
+        <div id="protokoll">
+            <div id="protokollInput">
+                <strong>Protokoll</strong>
+            </div>
+        </div>
     </div>
+
 </div>
 
 

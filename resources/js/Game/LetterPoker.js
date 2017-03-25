@@ -11,6 +11,7 @@ LetterPoker = (function () {
     sock.on('flop', flop);
     sock.on('turn', turn);
     sock.on('river', river);
+    sock.on('showdown', showdown);
     sock.on('changedPl', onChangedPlayer);
     sock.on('playerLeft', onPlayerLeft);
     sock.on('chipsUpdate', onChipstackUpdated);
@@ -58,7 +59,7 @@ LetterPoker = (function () {
     }
 
     function showdown() {
-
+        view.enableWordInput(document.getElementById("logWordButton"));
     }
 
     function onCheckClicked() {
@@ -91,7 +92,7 @@ LetterPoker = (function () {
     }
 
     function sendMessage(message) {
-        view.updateActionAlert(document.getElementById("eventAlert"), message);
+        view.updateActionAlert(document.getElementById("protokollInput"), message);
     }
 
     function onChangedPlayer(currentPlayer, hand) {
@@ -118,6 +119,7 @@ LetterPoker = (function () {
     function onWordLogged(input) {
         sock.emit('wordInput',input,pos,room);
         document.getElementById("wordInput").value = "";
+        view.disableWordInput(document.getElementById("logWordButton"));
     }
 
     function onPlayerLeft(playerOutId) {

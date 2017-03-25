@@ -3,7 +3,9 @@
 
 LetterPoker.GameView = function (communityStackView, handView) {
   "use strict";
-  var that = {};
+  var that = {
+  },
+    numberOfPlayers=0;
 
 
   function setStoneLabel(stoneElement, letter, letterScore) {
@@ -21,6 +23,14 @@ LetterPoker.GameView = function (communityStackView, handView) {
     }
   }
 
+  function  enableWordInput(wordInputButton) {
+    wordInputButton.className = "btn btn-primary btn-lg";
+  }
+
+  function disableWordInput(wordInputButton){
+    wordInputButton.className = "btn btn-primary btn-lg disabled no-click";
+  }
+
   function onTurn(community, turnScore){
     flipStone(communityStackView[3], community[3], turnScore);
   }
@@ -28,6 +38,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
   function resetGameView(playerView, dealer) {
     for (var i = 0; i < playerView.length; i++) {
       playerView["seat"+i].getElementsByClassName("seat")[0].style.background = "var(--poker-brown)";
+    }
+    for(var z=0; z<numberOfPlayers; z++){
+      playerView["seat"+z].getElementsByClassName("playerHand")[0].style.visibility ="visible";
     }
     for (var y = 0; y < communityStackView.length; y++) {
       communityStackView[y].style.visibility = "hidden";
@@ -81,11 +94,13 @@ LetterPoker.GameView = function (communityStackView, handView) {
   }
 
   function initPlayers(playerView, numberPl, chipsPerPlayer, dealer){
+    numberOfPlayers=numberPl;
     spreadPlayersOnTable(numberPl,playerView);
     for(var i =0; i < numberPl; i++){
       playerView["seat"+i].getElementsByClassName("playername")[0].innerHTML = "Player "+i;
       playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
       playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
+      playerView["seat"+i].getElementsByClassName("playerHand")[0].style.visibility ="visible";
       //playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
       if(i === dealer){
         playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="visible";
@@ -103,7 +118,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   }
 
   function updateActionAlert(actionView, message){
-    actionView.innerHTML = " " + message;
+    actionView.innerHTML += "</br>"+ message;
   }
 
   function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton){
@@ -132,6 +147,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+id){
         playerView["seat"+i].getElementsByClassName("seat")[0].style.background ="grey";
+        playerView["seat"+i].getElementsByClassName("playerHand")[0].style.visibility ="hidden";
         //playerView["seat"+i].style.background ="grey";
       }}
   }
@@ -148,6 +164,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
       handView[1].style.background ="black";}
   }
 
+  that.disableWordInput=disableWordInput;
+  that.enableWordInput=enableWordInput;
   that.resetGameView=resetGameView;
   that.updatePlayerStack=updatePlayerStack;
   that.hideShowHand=hideShowHand;

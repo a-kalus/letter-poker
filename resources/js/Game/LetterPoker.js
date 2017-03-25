@@ -32,8 +32,9 @@ LetterPoker = (function () {
 
 
     function onPotUpdate(pot){view.updatePot(document.getElementsByClassName("pot")[0], pot);console.log("pot up to date")}
-    function onIdReceived(id) {
+    function onIdReceived(id,roomId) {
         pos = id;
+        room = roomId;
         console.log("connected, your position: " + pos)
     }
 
@@ -142,8 +143,8 @@ LetterPoker = (function () {
 
         }
 
-    function startNewGame(numPlayers, chips,roomId,dealerIndex) {
-        room=roomId;
+    function startNewGame(numPlayers, chips,dealerIndex) {
+        
         console.log("roomid ="+room);
         view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
         sock.emit('handRequest',pos,room);

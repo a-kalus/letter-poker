@@ -8,6 +8,7 @@ var path = require('path');
 var Player = require('./Player.js');
 var GameModel = require('./GameModel.js');
 var DataProvider = require('./../Data/DataProvider.js');
+var hosts = [];
 var games = [];
 var gamesStarted = 0;
 
@@ -20,25 +21,40 @@ app.get('/', function (req, res) {
 app.use(exp.static(path.resolve('../../../')));
 
 io.on('connection', function (socket) {
-/*
-    playerIndex++;
-    socket.emit('id', playerIndex);
-    socket.join("room" + gamesStarted)
-*/
-  
-    socket.on('hosted', function () {
-        socket.emit('id', 0);
+    /*
+        playerIndex++;
+        socket.emit('id', playerIndex);
         socket.join("room" + gamesStarted)
+    */
+
+    socket.on('hosted', function (lang, name, chips) {
+        var hostId = games.length;
+        var roomName = "room" + games.length;
+        //startNewGame(1000, lang, gamesStarted);
+        initModel(chips,lang)
+        socket.emit('id', 0,games.length);
+        socket.join(roomName);
+        hosts.push([roomName, , lang, name, chips]);
     });
-    
-    socket.on('joined', function (roomId, plsJoined) {
-        socket.emit('id', io.sockets.clients('room'+ roomId).length+1);
+
+    socket.on('joined', function (roomId) {
+        socket.emit('id', io.sockets.clients('room' + roomId).length,roomId);
         socket.join("room" + roomId);
         //io.to("room" + roomId).emit('newPlayer', games[room].getPot());
     });
-    
-    socket.on('started', function (roomId, plsJoined) {
-        startNewGame(playerIndex + 1, 1000, 'de', gamesStarted);
+
+    socket.on('requestHosts', function () {
+        socket.emit('receiveHosts', hosts);
+    });
+
+    //STARTBUTTON
+    socket.on('startClicked', function (roomId, plsJoined) {
+        //startNewGame(playerIndex + 1, 1000, 'de', gamesStarted);
+
+        games[roomId].startGame(numberOfPlayers, chipsPerPlayer);
+        io.to('room' + roomId).emit('start', numberOfPlayers, chipsPerPlayer, games[roomId].getDealerIndex());
+        console.log("started game of " + numberOfPlayers);
+
     });
 
     socket.on('handRequest', function (pos, room) {
@@ -67,7 +83,7 @@ io.on('connection', function (socket) {
         games[room].onWordInput(input, pos);
     });
 
-   /* if (playerIndex > 2) {
+    /* if (playerIndex > 2) {
         startNewGame(playerIndex + 1, 1000, 'de', gamesStarted);
         playerIndex = -1;
     }
@@ -144,7 +160,7 @@ function disableRaise(roomId) {
 
 function startNewGame(numberOfPlayers, chipsPerPlayer, language, gameId) {
     //view.initPlayers(document.getElementsByClassName("seat"), numberOfPlayers, chipsPerPlayer);
-    var model = new GameModel(DataProvider, language, chipsPerPlayer, gameId);
+    /*var model = new GameModel(DataProvider, language, chipsPerPlayer, gameId);
 
 
 
@@ -158,16 +174,36 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language, gameId) {
     model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
     model.setOnNewGameRoundListener(setupNewGameRound);
     model.setOnAllinListener(disableRaise);
-    //onGameStarted();
+   
 
-    model.setMessageListener(sendMessage);
+    model.setMessageListener(sendMessage);*/
 
     model.startGame(numberOfPlayers, chipsPerPlayer);
 
-    games.push(model);
+    //games.push(model);
 
     io.to('room' + gameId).emit('start', numberOfPlayers, chipsPerPlayer, model.getModelId(), model.getDealerIndex());
     console.log("started game of " + numberOfPlayers);
-    gamesStarted++;
+    //gamesStarted++;
 
+}
+
+function initModel(chipsPerPlayer, language) {
+
+    //TODO: new DataProvider!
+    var model = new GameModel(DataProvider, language, chipsPerPlayer, games.length);
+
+    model.setOnPreFlopListener(preFlop);
+    model.setOnFlopListener(flop);
+    model.setOnTurnListener(turn);
+    model.setOnRiverListener(river);
+    model.setOnShowdownListener(showdown);
+    model.setCurrentPlayerListener(onChangedPlayer);
+    model.setOnPlayerLeftListener(onPlayerLeft);
+    model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
+    model.setOnNewGameRoundListener(setupNewGameRound);
+    model.setOnAllinListener(disableRaise);
+    model.setMessageListener(sendMessage);
+    games.push(model);
+    
 }

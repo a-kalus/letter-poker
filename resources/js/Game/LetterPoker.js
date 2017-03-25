@@ -17,7 +17,8 @@ LetterPoker = (function () {
     sock.on('chipsUpdate', onChipstackUpdated);
     sock.on('newGameRound', setupNewGameRound);
     sock.on('msg', sendMessage);
-    sock.on('receiveHand',receiveHand)
+    sock.on('receiveHand',receiveHand);
+    sock.on('showdown', showdown);
 
 
     var that = {},

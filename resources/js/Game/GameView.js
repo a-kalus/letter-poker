@@ -106,6 +106,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
         playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="visible";
       } else{ playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="hidden";}
       }
+    for(var x=numberPl; x<playerView.length; x++){
+      playerView["seat"+x].getElementsByClassName("seat")[0].style.visibility="hidden";
+    }
   }
 
   function updatePlayerStack(playerView, updatedPlayerStack, currentPlayer){

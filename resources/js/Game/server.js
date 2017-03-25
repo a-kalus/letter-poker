@@ -87,7 +87,8 @@ function river(model) {
 }
 
 function showdown(model) {
-  io.emit('showdown');
+  console.log("showdown...");
+  io.to('room'+model.getModelId()).emit('showdown');
 
 }
 

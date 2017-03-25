@@ -124,7 +124,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
   }
 
   function showdown() {
-    //onShowdown(that);
+    onShowdown(that);
     sendMessage(modelId,"Showdown!");
   }
 

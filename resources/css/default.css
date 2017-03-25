@@ -147,7 +147,7 @@ h1 {
     margin-left:auto;
     margin-right:auto;
     /*margin-left: 15%;*/
-    visibility: hidden;
+    /*visibility: hidden;*/
 
 }
 
@@ -176,7 +176,7 @@ h1 {
 
 
 #game-screen{
-    /*visibility: hidden;*/
+    visibility: hidden;
     position: absolute;
     z-index: 1;
     left:0;

@@ -25,7 +25,7 @@
     </div>
     <div class="well center-block" id="startGameWell">
         <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
-                data-toggle="modal" data-target="#newGameFormular">Start new Game
+                data-toggle="modal" data-target="#newGameFormular">Create new Game
         </button>
     </div>
 
@@ -52,21 +52,21 @@
                 <form class="form-inline">
                     <div class="form-group" id="formGroupName">
                         <label><h4>Name</h4></label>
-                        <input type="Name" class="form-control" id="inputName">
+                        <input type="Name" class="form-control" id="hostName">
                     </div>
                 </form>
                 <div class="form-group" id="formGroupLanguage">
                     <label><h4>Language</h4></label>
                     <div class="btn-group" data-toggle="buttons" id="languageButtons">
                         <label class="btn btn-primary btn-lg active">
-                            <input type="radio" name="options" id="option1" autocomplete="off"> english
+                            <input type="radio" class="language" name="options" id="en" autocomplete="off"> english
                         </label>
                         <label class="btn btn-primary btn-lg">
-                            <input type="radio" name="options" id="option2" autocomplete="off"> deutsch
+                            <input type="radio" name="options" class="language" id="de" autocomplete="off"> deutsch
                         </label>
                     </div>
                 </div>
-                <from class="form-inline">
+                <form class="form-inline">
                     <div class="form-group" id="formGroupChips">
                         <label id="chipsPerPlayerText"><h4>Chips per Player</h4></label>
                         <div class="input-group">
@@ -74,12 +74,12 @@
                             <div class="input-group-addon">$</div>
                         </div>
                     </div>
-                </from>
+                </form>
 
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-success">Create New Game</button>
+                <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal">Create New Game</button>
             </div>
         </div>
     </div>
@@ -247,6 +247,8 @@
 <script src="resources/js/Game/GameModel.js"></script>
 <script src="resources/js/Game/GameView.js"></script>
 <script src="resources/js/Game/Player.js"></script>
+<script src="resources/js/Game/GameMenu.js"></script>
+
 <script>
     LetterPoker.init();
 </script>

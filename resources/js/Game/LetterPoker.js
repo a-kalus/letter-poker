@@ -26,7 +26,8 @@ LetterPoker = (function () {
       room,
       pos,
       gameController,
-      view;
+      view,
+      gameMenu;
 
 
 
@@ -130,6 +131,16 @@ LetterPoker = (function () {
     function onChipstackUpdated(currentPlayer, updatedStack) {
         view.updatePlayerStack(document.getElementsByClassName("seatouter"), updatedStack, currentPlayer);
     }
+    
+    function createNewGame(){
+        var language;
+        if(document.getElementsByClassName("btn btn-primary active")[0].getElementsByClassName("language")[0].id === "en"){
+            language = "en";
+        } else{ language ="de";}
+        console.log(language);
+        sock.emit('hosted', language, document.getElementById("hostName").value, document.getElementById("chipsPerPlayerAmount").value);
+
+        }
 
     function startNewGame(numPlayers, chips,roomId,dealerIndex) {
         room=roomId;
@@ -141,6 +152,7 @@ LetterPoker = (function () {
     function init() {
 
 
+
         gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
           document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
 
@@ -149,6 +161,12 @@ LetterPoker = (function () {
 
 
         view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+
+
+        gameMenu = new LetterPoker.GameMenu(document.getElementById("createNewGameButton"));
+        gameMenu.init();
+
+        gameMenu.setCreateNewGameListener(createNewGame);
 
 
         gameController.setOnCheckListener(onCheckClicked);

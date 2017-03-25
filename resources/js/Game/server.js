@@ -26,19 +26,22 @@ io.on('connection', function (socket) {
         socket.emit('id', playerIndex);
         socket.join("room" + gamesStarted)
     */
+    //teeeeststart
+
 
     socket.on('hosted', function (lang, name, chips) {
         var hostId = games.length;
-        var roomName = "room" + games.length;
+        var roomName = "room" + hostId;
         //startNewGame(1000, lang, gamesStarted);
-        initModel(chips,lang)
-        socket.emit('id', 0,games.length);
+        initModel(chips, lang);
+        socket.emit('id', 0, hostId);
         socket.join(roomName);
         hosts.push([roomName, , lang, name, chips]);
     });
 
     socket.on('joined', function (roomId) {
-        socket.emit('id', io.sockets.clients('room' + roomId).length,roomId);
+        var room = io.sockets.adapter.rooms['room'+roomId];
+        socket.emit('id', room.length, roomId);
         socket.join("room" + roomId);
         //io.to("room" + roomId).emit('newPlayer', games[room].getPot());
     });
@@ -48,9 +51,10 @@ io.on('connection', function (socket) {
     });
 
     //STARTBUTTON
-    socket.on('startClicked', function (roomId, plsJoined) {
+    socket.on('startClicked', function (roomId) {
         //startNewGame(playerIndex + 1, 1000, 'de', gamesStarted);
-
+        var room = io.sockets.adapter.rooms['room'+roomId];
+        var numberOfPlayers=room.length
         games[roomId].startGame(numberOfPlayers, chipsPerPlayer);
         io.to('room' + roomId).emit('start', numberOfPlayers, chipsPerPlayer, games[roomId].getDealerIndex());
         console.log("started game of " + numberOfPlayers);
@@ -205,5 +209,5 @@ function initModel(chipsPerPlayer, language) {
     model.setOnAllinListener(disableRaise);
     model.setMessageListener(sendMessage);
     games.push(model);
-    
+
 }

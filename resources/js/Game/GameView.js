@@ -142,8 +142,18 @@ LetterPoker.GameView = function (communityStackView, handView) {
       else {
         playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat";
         //playerView["seat"+i].className = "seat";
-      }
-    }
+      }}}
+
+  function changeScreen(menuScreen, gameScreen, quitGameButton){
+    if(menuScreen.style.visibility=== "hidden"){
+      menuScreen.style.visibility= "visible"
+    } else{ menuScreen.style.visibility= "hidden";}
+    if(gameScreen.style.visibility==="visible"){
+      gameScreen.style.visibility="hidden";
+    } else{gameScreen.style.visibility="visible";}
+    if(quitGameButton.style.visibility==="visible"){
+      quitGameButton.style.visibility="hidden";
+    } else{ quitGameButton.style.visibility="visible"}
   }
 
   function updatePlayerOut(id, playerView){
@@ -167,6 +177,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
       handView[1].style.background ="black";}
   }
 
+  that.changeScreen=changeScreen;
   that.disableWordInput=disableWordInput;
   that.enableWordInput=enableWordInput;
   that.resetGameView=resetGameView;

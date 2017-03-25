@@ -21,23 +21,22 @@
 <div id="menu-screen">
     <div class="well center-block" id="gameRules">
         Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
-        Start a new game and have fun!
+        Join a game or start a new one and have fun!
     </div>
     <div class="well center-block" id="startGameWell">
         <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
                 data-toggle="modal" data-target="#newGameFormular">Create new Game
         </button>
+        <button type="button" id="openGameLobby" class="btn btn-success btn-lg btn-block"
+                data-toggle="modal" data-target="#joinGameFormular">Join Game
+        </button>
+    </div>
+    <div class="well center-block waitRoom">
+        <div class="waitRoomElement">
+        </div>
+        <button type="button" id="startGame" class="btn btn-success btn-lg ">StartGame</button>
     </div>
 
-    <div class="gameLobby">
-        <div class="gameRow">
-            <div class="gameBox well" id="game1">
-                <h3>Game 1</h3>
-            </div>
-            <div class="gameBox well" id="game2"></div>
-            <div class="gameBox well" id="game3"></div>
-        </div>
-    </div>
 </div>
 <div id="newGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
      aria-labelledby="myModalLabel">
@@ -70,7 +69,7 @@
                     <div class="form-group" id="formGroupChips">
                         <label id="chipsPerPlayerText"><h4>Chips per Player</h4></label>
                         <div class="input-group">
-                            <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount">
+                            <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount" onkeyup="this.value=this.value.replace(/[^\d]/,'')">
                             <div class="input-group-addon">$</div>
                         </div>
                     </div>
@@ -79,7 +78,39 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal">Create New Game</button>
+                <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal" data-toggle="modal" data-target="#startedGameFormular">
+                    Create New Game
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="joinGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h2 class="modal-title">Game-Lobby</h2>
+            </div>
+            <div class="modal-body">
+                <div class="gameLobbyElement">
+                    <div><strong>Room</strong></div>
+                    <div><strong>Hostname</strong></div>
+                    <div><strong>Language</strong></div>
+                    <div><strong>Chips</strong></div>
+                    <div><strong>Players</strong></div>
+                </div>
+                <!--<button type="button" id="" class="btn  btn-lg btn-block">-->
+                <!--<div class="gameLobbyElement">-->
+                    <!--<div class="room">Room01</div>-->
+                    <!--<div class="horstname">Horst</div>-->
+                    <!--<div class="language">english</div>-->
+                    <!--<div class="chips">1000</div>-->
+                    <!--<div class="players">4</div>-->
+                <!--</div>-->
+                <!--</button>-->
             </div>
         </div>
     </div>
@@ -208,13 +239,15 @@
     </div>
 
 
-
     <div class="playerControl">
         <div id="raiseFormular" class="modal fade bs-example-modal" tabindex="-1" role="dialog"></div>
-        <input type="text" id="raiseInput" maxlength="4" />
+        <input type="text" id="raiseInput" maxlength="4"/>
         <div class="btn-group" role="group" aria-label="..." id="button-group">
-            <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-                Raise!</button>
+            <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton"
+                    data-toggle="collapse" href="#collapseExample" aria-expanded="false"
+                    aria-controls="collapseExample">
+                Raise!
+            </button>
             <button type="button" class="btn btn-primary btn-lg disabled no-click" id="checkButton">Check!</button>
             <button type="button" class="btn btn-danger btn-lg disabled no-click" id="foldButton">Fold!</button>
         </div>
@@ -223,17 +256,33 @@
             <span class="hand" id="handTile2"></span>
         </div>
         <button type="button" class="btn btn-primary btn-lg" id="hideShowHand">Show/Hide!</button>
-        <input type="text" class="word-input" id="wordInput" maxlength="7" />
+        <input type="text" class="word-input" id="wordInput" maxlength="7"/>
         <button type="button" class="btn btn-primary btn-lg disabled no-click" id="logWordButton">Log word!</button>
         <div id="protokoll">
             <div id="protokollInput">
                 <strong>Protokoll</strong>
+                </br>lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>
+                lala </br>lala </br>
+                lala </br>
+
             </div>
         </div>
     </div>
 
 </div>
-
 
 
 <script src=""></script>

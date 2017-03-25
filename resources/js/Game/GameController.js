@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, hideShowButton) {
+LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, hideShowButton, quitGameButton) {
     "use strict";    
    
     var that = {},
@@ -11,7 +11,8 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onFoldClicked,
         onWordLogged,
         onLeaveGameClicked,
-        onHideShowHand;
+        onHideShowHand,
+        quitGameClicked;
 
 
 
@@ -21,14 +22,11 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         checkEl.addEventListener("click", onCheck);
         foldEl.addEventListener("click", onFold);
         logWordEl.addEventListener("click", onWord);
-        
-        //leaveGame.addEventListener("click", onLeaveGame);
+        quitGameButton.addEventListener("click", onQuitGame);
     }
-    
-   
 
-    function onStartButtonClicked() {
-        //onGameStarted();
+    function onQuitGame(){
+        quitGameClicked();
     }
 
     function onRaise() {
@@ -57,6 +55,10 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onLeaveGameClicked();
     }
 
+    function onQuitGameListener(listener){
+        quitGameClicked=listener;
+    }
+
     function setHideShowListener(listener){
         onHideShowHand = listener;
     }
@@ -77,15 +79,13 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onWordLogged = listener;
     }
 
-    function setOnLeaveGameListener(listener) {
-        onLeaveGameClicked = listener;
-    }
-
     function setGameStartedListener(listener) {
         //onGameStarted = listener;
 
     }
 
+    that.onQuitGame=onQuitGame;
+    that.onQuitGameListener=onQuitGameListener;
     that.hideShowHand=hideShowHand;
     that.setGameStartedListener = setGameStartedListener;
     that.setHideShowListener=setHideShowListener;
@@ -96,7 +96,6 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
     that.onLeaveGame = onLeaveGame;
     that.setOnRaiseListener = setOnRaiseListener;
     that.setOnCheckListener = setOnCheckListener;
-    that.setOnLeaveGameListener = setOnLeaveGameListener;
     that.setOnFoldListener = setOnFoldListener;
     that.setOnWordListener = setOnWordListener;
     that.init = init;

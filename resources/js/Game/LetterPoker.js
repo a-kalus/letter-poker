@@ -1,3 +1,4 @@
+
 /* eslint-env browser */
 
 var LetterPoker = LetterPoker || {};
@@ -11,7 +12,6 @@ LetterPoker = (function () {
     sock.on('flop', flop);
     sock.on('turn', turn);
     sock.on('river', river);
-    sock.on('showdown', showdown);
     sock.on('changedPl', onChangedPlayer);
     sock.on('playerLeft', onPlayerLeft);
     sock.on('chipsUpdate', onChipstackUpdated);
@@ -21,11 +21,11 @@ LetterPoker = (function () {
 
 
     var that = {},
-        handData=[],
-        room,
-        pos,
-        gameController,
-        view;
+      handData=[],
+      room,
+      pos,
+      gameController,
+      view;
 
 
 
@@ -34,7 +34,7 @@ LetterPoker = (function () {
         pos = id;
         console.log("connected, your position: " + pos)
     }
-    
+
     function receiveHand(hand) {
         view.onHand(hand[0], hand[1], hand[2])
         console.log(pos+" got hand: " + hand[0])
@@ -64,15 +64,15 @@ LetterPoker = (function () {
 
     function onCheckClicked() {
         sock.emit('check',room);
-       /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
-            console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
-            return;
-        }*/
+        /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
+         console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
+         return;
+         }*/
         console.log("that was the player on turn: " +pos);
-        
+
         /*local: */
         //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
-        
+
     }
 
     function onRaiseClicked() {
@@ -88,7 +88,7 @@ LetterPoker = (function () {
 
     function onFoldClicked() {
         sock.emit('fold',room);
-        
+
     }
 
     function sendMessage(message) {
@@ -106,12 +106,12 @@ LetterPoker = (function () {
     }
 
     function setupNewGameRound(hand, dealerIndex) {
-         sock.emit('handRequest',pos,room);
+        sock.emit('handRequest',pos,room);
         view.onHand(hand[0], hand[1], hand[2]);
         view.resetGameView(document.getElementsByClassName("seatouter"), dealerIndex);
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
         //view.updatePot(document.getElementsByClassName("pot")[0], 0);
-        
+
     }
 
     function onLeaveGameClicked() {}
@@ -141,7 +141,7 @@ LetterPoker = (function () {
 
 
         gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
-            document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
+          document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"));
 
         gameController.init();
         //gameController.setGameStartedListener(onGameStarted);

@@ -172,7 +172,9 @@ GameModel = function (dataProvider, language, chips, modelId) {
         for (var i = 0; i < bettingPlayerIndexes.length; i++) {
 
             var wordVal = getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
-
+            players[bettingPlayerIndexes[i]].setScore(wordVal);
+            
+            
             if (winningPlayersIndexes.length == 0) {
                 winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 highestWordValue = wordVal;
@@ -415,14 +417,16 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function onAllWordsLoggedIn() {
-        for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
-            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord());
-        }
+        
         var winners = calcWinners(getBettingPlayerIndexes()),
             winMessage = STR_POT_TO;
 
         dealWinners(winners, winMessage);
 
+        for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
+            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord()+"  ("+players[getBettingPlayerIndexes()[i]].getScore()+" p.)");
+        }
+        
         initNextGameRound();
 
     }

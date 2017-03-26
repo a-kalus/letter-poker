@@ -6,20 +6,21 @@ var Player = function (name, chips) {
     var that = {},
         chipstack = chips,
         plName = name,
-        //id = "Player_" + number,
+       
         hand = new Array(2),
         out = false,
         lastPlayerToMove = false,
         word = "",
+        score = 0,
         allIn = false,
-        //forcedAllIn = false,
+       
         potContribution = 0,
         amountBetted = 0;
 
     function setHand(c1, c2) {
         hand[0] = c1;
         hand[1] = c2;
-        console.log(plName)
+       
     }
 
     function changeChipStack(difference) {
@@ -32,12 +33,15 @@ var Player = function (name, chips) {
         console.log("amount betted: " + amountBetted)
         if (chipstack <= 0) {
             allIn = true;
-            console.log("ALLIN");
+            
         }
     }
 
     function setWord(input) {
         word = input;
+    }
+    function setScore(input) {
+        score = input;
     }
 
     function setOut() {
@@ -47,6 +51,7 @@ var Player = function (name, chips) {
     function onNextGameRound() {
         amountBetted = 0;
         potContribution = 0;
+        score =0;
         allIn = false;
         //forcedAllIn = false;
         out = false;
@@ -118,6 +123,9 @@ var Player = function (name, chips) {
     function getWord() {
         return word;
     }
+    function getScore() {
+        return score;
+    }
     
     function getName(){
         return plName;
@@ -135,6 +143,8 @@ var Player = function (name, chips) {
     that.getChipStack = getChipStack
     that.getIfOut = getIfOut
     that.getIfBroke = getIfBroke
+    that.setScore = setScore
+    that.getScore = getScore
     that.setHand = setHand
     that.getHand = getHand
     that.getWord = getWord

@@ -65,16 +65,6 @@
                         </label>
                     </div>
                 </div>
-                <form class="form-inline">
-                    <div class="form-group" id="formGroupChips">
-                        <label id="chipsPerPlayerText"><h4>Chips per Player</h4></label>
-                        <div class="input-group">
-                            <input type="text" class="form-control" id="chipsPerPlayerAmount" placeholder="Amount" onkeyup="this.value=this.value.replace(/[^\d]/,'')">
-                            <div class="input-group-addon">$</div>
-                        </div>
-                    </div>
-                </form>
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
@@ -97,25 +87,27 @@
             <div class="modal-body">
                 <div class="gameLobbyElement">
                     <div><strong>Room</strong></div>
-                    <div><strong>Hostname</strong></div>
-                    <div><strong>Language</strong></div>
-                    <div><strong>Chips</strong></div>
                     <div><strong>Players</strong></div>
+                    <div><strong>Language</strong></div>
+                    <div><strong>Hostname</strong></div>
                 </div>
-                <!--<button type="button" id="" class="btn  btn-lg btn-block">-->
-                <!--<div class="gameLobbyElement">-->
-                    <!--<div class="room">Room01</div>-->
-                    <!--<div class="horstname">Horst</div>-->
-                    <!--<div class="language">english</div>-->
-                    <!--<div class="chips">1000</div>-->
-                    <!--<div class="players">4</div>-->
-                <!--</div>-->
-                <!--</button>-->
+                <div class="lobbyEntry">
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+<div id="anzeigeTemplate" style="display:none;">
+    <button type="button" id="{{id}}" class="btn  btn-lg btn-block lobbyButton">
+    <div class="gameLobbyElement">
+      <div class="room">{{room}}</div>
+        <div class="players">{{players}}</div>
+        <div class="language">{{language}}</div>
+        <div class="horstname">{{hostname}}</div>
+        </div>
+        </button>
+</div>
 
 <div id="game-screen">
 
@@ -261,23 +253,6 @@
         <div id="protokoll">
             <div id="protokollInput">
                 <strong>Protokoll</strong>
-                </br>lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>
-                lala </br>lala </br>
-                lala </br>
-
             </div>
         </div>
     </div>

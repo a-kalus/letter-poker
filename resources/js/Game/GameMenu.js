@@ -7,7 +7,8 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
   var that = {},
     createNewGame,
     onJoinGameClicked,
-    onStartGameClicked;
+    onStartGameClicked,
+    onGameSelected;
 
   function init(){
     createGameButton.addEventListener('click', onCreateNewGame);
@@ -27,26 +28,69 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     onStartGameClicked();
   }
 
-  function showGameLobby(hosts){
-    console.log(hosts);
+  function showGameLobby(hosts, template, lobbyEntryView){
+    while(lobbyEntryView.hasChildNodes()){
+      lobbyEntryView.removeChild(lobbyEntryView.firstChild);
+    }
+    for(var i =0; i<hosts.length; i++){
+      var room = hosts[i][0];
+      var players = hosts[i][1];
+      var language = hosts[i][2];
+      var hostname = hosts[i][3];
+      var entry = createLobbyEntry(room, players, language, hostname, template);
+      lobbyEntryView.appendChild(entry);
+    }
+    initButtonListeners(lobbyEntryView);
   }
 
-  function newGameView(newGameRoundButton, openGameLobbyButton, waitRoomView, waitRoomHost, waitRoomLanguage, waitRoomChips, hostname, language, chips){
+  function initButtonListeners(lobbyEntryView){
+    for(var i =0; i< lobbyEntryView.getElementsByClassName("lobbyButton").length; i++){
+      var entryButtonId=lobbyEntryView.getElementsByClassName("lobbyButton")[i].id;
+      // console.log(lobbyEntryView.getElementsByClassName("lobbyButton")[i]);
+      lobbyEntryView.getElementsByClassName("lobbyButton")[i].addEventListener('click', function(){
+        onGameClicked(entryButtonId);
+      }, false);
+    }
+  }
+
+  function onGameClicked(entryButtonId){
+    onGameSelected(entryButtonId);
+  }
+
+  function createLobbyEntry(room, players, language, hostname, lobbyTemplate){
+    var entry = lobbyTemplate.innerHTML;
+    entry = entry.replace("{{room}}", room);
+    entry = entry.replace("{{players}}", players);
+    entry = entry.replace("{{language}}", language);
+    entry = entry.replace("{{hostname}}", hostname);
+    entry = entry.replace("{{id}}", room);
+    var lobbyEntry = document.createElement('p');
+    lobbyEntry.innerHTML=entry;
+    return lobbyEntry;
+
+  }
+  
+  
+
+  function newGameView(newGameRoundButton, openGameLobbyButton, waitRoomView, waitRoomHost, waitRoomLanguage, hostname, language){
     newGameRoundButton.className += " no-click disabled";
     openGameLobbyButton.className += " no-click disabled";
     waitRoomView.style.visibility="visible";
     waitRoomHost.innerHTML += "<div> <strong>Host: </strong>"+hostname + "</div>";
     waitRoomLanguage.innerHTML += "<div> <strong>Language: </strong>" + language + "</div>";
-    waitRoomChips.innerHTML += "<div> <strong>Chips per Player: </strong>"+chips + "</div>";
+
   }
 
-  function enableMenuButton(newGameRoundButton, openGameLobbyButton, waitRoomHost, waitRoomLanguage, waitRoomChips){
+  function enableMenuButton(newGameRoundButton, openGameLobbyButton, waitRoomHost, waitRoomLanguage){
     newGameRoundButton.className = "btn btn-success btn-lg btn-block";
     openGameLobbyButton.className = "btn btn-success btn-lg btn-block";
     waitRoomHost.innerHTML = "";
-    waitRoomChips.innerHTML="";
     waitRoomLanguage.innerHTML="";
 
+  }
+
+  function setOnGameClickedListener(listener){
+    onGameSelected=listener;
   }
 
   function setOnJoinGameListener(listener){
@@ -65,7 +109,8 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     waitRoomView.style.visibility ="hidden";
   }
 
-
+  that.onGameClicked=onGameClicked;
+  that.setOnGameClickedListener=setOnGameClickedListener;
   that.showGameLobby=showGameLobby;
   that.onJoinGame=onJoinGame;
   that.setOnJoinGameListener=setOnJoinGameListener;

@@ -101,6 +101,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
       playerView["seat"+i].getElementsByClassName("playername")[0].style.visibility ="visible";
       playerView["seat"+i].getElementsByClassName("seat")[0].innerHTML = chipsPerPlayer + " $";
       playerView["seat"+i].getElementsByClassName("playerHand")[0].style.visibility ="visible";
+      // console.log(playerView["seat"+i].getElementsByClassName("seat")[0]);
       //playerView["seat"+i].innerHTML = "Player " + i + "</br>" + " " + chipsPerPlayer;
       if(i === dealer){
         playerView["seat"+i].getElementsByClassName("dealer")[0].style.visibility="visible";
@@ -124,6 +125,14 @@ LetterPoker.GameView = function (communityStackView, handView) {
     actionView.innerHTML += "</br>"+ message;
   }
 
+  function hidePlayerNames(playerView){
+    for(var i=0; i<numberOfPlayers; i++) {
+      playerView["seat" + i].getElementsByClassName("playername")[0].style.visibility = "hidden";
+      playerView["seat" + i].getElementsByClassName("dealer")[0].style.visibility = "hidden";
+      playerView["seat" + i].getElementsByClassName("playerHand")[0].style.visibility = "hidden";
+    }
+  }
+
   function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton){
     if(playerId === pos){
       raiseButton.className = "btn btn-success btn-lg";
@@ -137,11 +146,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
     for(var i=0; i < playerView.length; i++){
       if(playerView["seat"+i].id === "seat"+playerId){
         playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat seat-active";
-        //playerView["seat"+i].className = "seat seat-active";
       }
       else {
         playerView["seat"+i].getElementsByClassName("seat")[0].className = "seat";
-        //playerView["seat"+i].className = "seat";
       }}}
 
   function changeScreen(menuScreen, gameScreen, quitGameButton){
@@ -161,7 +168,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
       if(playerView["seat"+i].id === "seat"+id){
         playerView["seat"+i].getElementsByClassName("seat")[0].style.background ="grey";
         playerView["seat"+i].getElementsByClassName("playerHand")[0].style.visibility ="hidden";
-        //playerView["seat"+i].style.background ="grey";
       }}
   }
 
@@ -177,6 +183,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
       handView[1].style.background ="black";}
   }
 
+  that.hidePlayerNames=hidePlayerNames;
   that.changeScreen=changeScreen;
   that.disableWordInput=disableWordInput;
   that.enableWordInput=enableWordInput;

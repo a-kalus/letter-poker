@@ -37,7 +37,7 @@ LetterPoker = (function () {
     function onIdReceived(id,roomId) {
         pos = id;
         room = roomId;
-        console.log("connected, your position: " + pos+". You are in room "+room)
+        console.log("connected, your position: " + pos)
     }
 
     function receiveHand(hand) {
@@ -68,7 +68,7 @@ LetterPoker = (function () {
     }
 
     function showLobby(hosts){
-        gameMenu.showGameLobby(hosts);
+        gameMenu.showGameLobby(hosts, document.getElementById("anzeigeTemplate"), document.getElementsByClassName("lobbyEntry")[0]);
     }
 
     function onCheckClicked() {
@@ -143,41 +143,41 @@ LetterPoker = (function () {
         var language;
         var hostname = document.getElementById("hostName").value;
         document.getElementById("hostName").value = "";
-        var chips = document.getElementById("chipsPerPlayerAmount").value;
-        document.getElementById("chipsPerPlayerAmount").value = "";
         if(document.getElementsByClassName("btn btn-primary active")[0].getElementsByClassName("language")[0].id === "en"){
             language = "en";
         } else{ language ="de";}
-        sock.emit('hosted', language, hostname, chips);
+        sock.emit('hosted', language, hostname);
         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0],
-          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
-          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
+          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
          }
 
     function onStartGameClicked(){
         sock.emit('startClicked', room);
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         gameMenu.hideWaitRoom(document.getElementsByClassName("waitRoom")[0]);
-        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
-          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
     function startNewGame(numPlayers, chips,dealerIndex) {
         console.log("roomid ="+room);
         view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
-        
-        
         sock.emit('handRequest',pos,room);
     }
 
     function quitGameClicked(){
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+        view.hidePlayerNames(document.getElementsByClassName("seatouter"));
     }
 
     function onJoinGameClicked(){
-        //sock.emit('requestHosts');
-        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        sock.emit('joined',0);
+        // sock.emit('joined',0);
+        // view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+        sock.emit('requestHosts');
+    }
+
+    function onGameSelected(roomId){
+        console.log(roomId);
+        sock.emit('joined', roomId);
     }
 
     function init() {
@@ -200,6 +200,7 @@ LetterPoker = (function () {
         gameMenu.setOnStartGameListener(onStartGameClicked);
         gameMenu.setCreateNewGameListener(createNewGame);
         gameMenu.setOnJoinGameListener(onJoinGameClicked);
+        gameMenu.setOnGameClickedListener(onGameSelected);
 
 
         gameController.onQuitGameListener(quitGameClicked);

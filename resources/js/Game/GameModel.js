@@ -325,27 +325,31 @@ GameModel = function (dataProvider, language, chips, modelId) {
         if (dataProvider.wordExists() == false) {
             players[id].setWord(players[id].getWord() + "(>invalid word<)");
         }
-        onWordEvaluated();
+        onWordEvaluated(id);
     }
 
-    function onWordEvaluated() {
-        console.log("player" + currentPlayerIndex + "s word " + players[currentPlayerIndex].getWord())
-        if (players[currentPlayerIndex].getIflastPlayerToMove()) {
-            onAllWordsLoggedIn();
-        } else {
-            nextPlayer(players.length);
+    function onWordEvaluated(id) {
+        console.log("player" + id + "s word " + players[id].getWord())
+        var wait = false;
+        for (var i=0; i < getBettingPlayerIndexes().length; i++) {
+             console.log("player" + getBettingPlayerIndexes()[i] + "s word " + players[getBettingPlayerIndexes()[i]].getWord())
+            if (players[getBettingPlayerIndexes()[i]].getWord() === "") {
+                wait = true;
+            }
         }
+        if(wait==false){onAllWordsLoggedIn();}
+        
     }
 
     /**
-     * Necessary because german nounsc start uppercase and the german wiktionary is case sensitive
+     * Necessary because german nouns start uppercase and the german wiktionary is case sensitive
      */
     function lookUpWordCapitalized(id) {
         if (dataProvider.wordExists() == false) {
             var lowerCaseQuery = players[id].getWord().toLowerCase();
             dataProvider.update(lookUpWord, lowerCaseQuery, language, id);
         } else {
-            onWordEvaluated();
+            onWordEvaluated(id);
         }
 
     }

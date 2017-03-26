@@ -55,8 +55,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
             TEN_POINT_CHARS = "QY";
     }
 
-    function startGame(numberOfPlayers) {
-        initPlayers(numberOfPlayers);
+    function startGame(nameList) {
+        initPlayers(nameList);
         setCommunity();
         nextBettingRound();
         onChangedPlayer(that, currentPlayerIndex);
@@ -78,9 +78,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     }
 
-    function initPlayers(numberOfPlayers) {
+    function initPlayers(nameList) {
+        var numberOfPlayers = nameList.length
         for (var i = 0; i < numberOfPlayers; i++) {
-            var p = new Player(i + 1, CHIPS_PER_PLAYER);
+            var p = new Player(nameList[i], CHIPS_PER_PLAYER);
             p.setHand(drawLetter(), drawLetter());
             players.push(p);
 
@@ -220,7 +221,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         }
 
         players[currentPlayerIndex].setOut();
-        sendMessage(modelId, "Player " + currentPlayerIndex + " is out!");
+        sendMessage(modelId, players[currentPlayerIndex].getName() + " is out!");
         console.log("Player " + currentPlayerIndex + " is out!")
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         onPlayerLeft(modelId, currentPlayerIndex);
@@ -251,7 +252,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         console.log("Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind) + " . Pot: " + pot);
-        sendMessage(modelId, "Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind));
+        sendMessage(modelId, players[currentPlayerIndex].getName() + " checks " + parseInt(blind + raisedBlind));
 
 
         if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
@@ -298,7 +299,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         console.log("Player " + currentPlayerIndex + " raises by " +
             parseInt(input) + " . Pot: " + pot);
-        sendMessage(modelId, "Player " + currentPlayerIndex + " raises by " + parseInt(input));
+        sendMessage(modelId, players[currentPlayerIndex].getName() + " raises by " + parseInt(input));
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         nextPlayer(players.length);
         skipAllInPlayers();
@@ -379,7 +380,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function onAllWordsLoggedIn() {
         var winners = calcWinners(getBettingPlayerIndexes()),
-            winMessage = "Pot goes to: Player ";
+            winMessage = "Pot goes to: ";
 
         dealWinners(winners, winMessage);
 
@@ -403,11 +404,11 @@ GameModel = function (dataProvider, language, chips, modelId) {
                     win = pot;
                 }
             }
-            console.log(winners[i] + "is a winner, wins " + (Math.round(win / winners.length)) + " minus Contribution of " + players[winners[i]].getPotContribution());
+            console.log(players[winners[i]].getName() + "is a winner, wins " + (Math.round(win / winners.length)) + " minus Contribution of " + players[winners[i]].getPotContribution());
 
             players[winners[i]].changeChipStack(Math.round(win / winners.length));
             dealt += Math.round(win / winners.length);
-            winMessage = winMessage + winners[i] + ", "
+            winMessage = winMessage + players[winners[i]].getName() + ", "
             onChipstackUpdated(modelId, winners[i], players[winners[i]].getChipStack());
 
         }
@@ -499,7 +500,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function onGameOver(index) {
-        sendMessage(modelId, "CONGRATULATIONS Player " + index + "! You have won the game!")
+        sendMessage(modelId, "CONGRATULATIONS" + players[index].getName() + "! You have won the game!")
     }
 
     function getCommunity() {

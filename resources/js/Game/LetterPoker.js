@@ -158,9 +158,9 @@ LetterPoker = (function () {
         gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
-    function startNewGame(numPlayers, chips,dealerIndex) {
+    function startNewGame(players, chips,dealerIndex) {
         console.log("roomid ="+room);
-        view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
+        view.initPlayers(document.getElementsByClassName("seatouter"), players, chips, dealerIndex);
         sock.emit('handRequest',pos,room);
     }
 

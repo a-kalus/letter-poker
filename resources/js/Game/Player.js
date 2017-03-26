@@ -19,6 +19,7 @@ var Player = function (name, chips) {
     function setHand(c1, c2) {
         hand[0] = c1;
         hand[1] = c2;
+        console.log(plName)
     }
 
     function changeChipStack(difference) {

@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, hideShowButton, quitGameButton) {
+LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl,/* hideShowButton,*/ quitGameButton) {
     "use strict";    
    
     var that = {},
@@ -17,7 +17,7 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
 
 
     function init() {
-        hideShowButton.addEventListener("click", hideShowHand);
+        // hideShowButton.addEventListener("click", hideShowHand);
         raiseEl.addEventListener("click", onRaise);
         checkEl.addEventListener("click", onCheck);
         foldEl.addEventListener("click", onFold);
@@ -37,9 +37,9 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onCheckClicked();
     }
 
-    function hideShowHand(){
-        onHideShowHand();
-    }
+    // function hideShowHand(){
+    //     onHideShowHand();
+    // }
 
     function onFold() {
         onFoldClicked();
@@ -59,9 +59,9 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         quitGameClicked=listener;
     }
 
-    function setHideShowListener(listener){
-        onHideShowHand = listener;
-    }
+    // function setHideShowListener(listener){
+    //     onHideShowHand = listener;
+    // }
 
     function setOnRaiseListener(listener) {
         onRaiseClicked = listener;
@@ -86,9 +86,9 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
 
     that.onQuitGame=onQuitGame;
     that.onQuitGameListener=onQuitGameListener;
-    that.hideShowHand=hideShowHand;
+    // that.hideShowHand=hideShowHand;
     that.setGameStartedListener = setGameStartedListener;
-    that.setHideShowListener=setHideShowListener;
+    // that.setHideShowListener=setHideShowListener;
     that.onRaise = onRaise;
     that.onCheck = onCheck;
     that.onFold = onFold;

@@ -131,6 +131,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
       playerView["seat" + i].getElementsByClassName("dealer")[0].style.visibility = "hidden";
       playerView["seat" + i].getElementsByClassName("playerHand")[0].style.visibility = "hidden";
     }
+    for (var y = 0; y < communityStackView.length; y++) {
+      communityStackView[y].style.visibility = "hidden";
+    }
   }
 
   function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton){
@@ -175,13 +178,13 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
   }
 
-  function hideShowHand(){
-      console.log("show/hide hand"+handView[0].style.background )
-    if(handView[0].style.background === "black"){ handView[0].style.background ="var(--scrabble-tile)";
-      handView[1].style.background ="var(--scrabble-tile)";}
-    else{ handView[0].style.background ="black";
-      handView[1].style.background ="black";}
-  }
+  // function hideShowHand(){
+  //     console.log("show/hide hand"+handView[0].style.background )
+  //   if(handView[0].style.background === "black"){ handView[0].style.background ="var(--scrabble-tile)";
+  //     handView[1].style.background ="var(--scrabble-tile)";}
+  //   else{ handView[0].style.background ="black";
+  //     handView[1].style.background ="black";}
+  // }
 
   that.hidePlayerNames=hidePlayerNames;
   that.changeScreen=changeScreen;
@@ -189,7 +192,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
   that.enableWordInput=enableWordInput;
   that.resetGameView=resetGameView;
   that.updatePlayerStack=updatePlayerStack;
-  that.hideShowHand=hideShowHand;
+  // that.hideShowHand=hideShowHand;
   that.changeHandToCurrentPlayer=changeHandToCurrentPlayer;
   that.updatePlayerOut=updatePlayerOut;
   that.updateCurrentPlayer=updateCurrentPlayer;

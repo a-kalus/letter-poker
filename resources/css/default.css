@@ -122,14 +122,15 @@ h1 {
 #protokoll{
     font-size:20px;
     display: flex;
-    height:250px;
+    height:350px;
     width: 300px;
     right: 5px;
+    margin-left:100px;
     border: solid 4px black;
     border-radius: 10px;
     bottom: 0px;
     background: darkseagreen;
-    margin-top: -200px;
+    margin-top: -250px;
     margin-right: -200px;
     box-shadow: 3px 3px 2px #333;
     overflow: scroll;

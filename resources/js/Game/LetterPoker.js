@@ -110,9 +110,9 @@ LetterPoker = (function () {
 
     }
 
-    function onHideShowHand() {
-        view.hideShowHand();
-    }
+    // function onHideShowHand() {
+    //     view.hideShowHand();
+    // }
 
     function setupNewGameRound(hand, dealerIndex) {
         sock.emit('handRequest',pos,room);
@@ -186,7 +186,7 @@ LetterPoker = (function () {
 
 
         gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
-          document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("hideShowHand"),
+          document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), /*document.getElementById("hideShowHand"),*/
             document.getElementById("quitGame"));
 
         gameController.init();
@@ -210,7 +210,7 @@ LetterPoker = (function () {
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnWordListener(onWordLogged);
         // gameController.setOnLeaveGameListener(onLeaveGameClicked);
-        gameController.setHideShowListener(onHideShowHand);
+        // gameController.setHideShowListener(onHideShowHand);
         //if local: startNewGame(5, 1000, 'de');
 
     }

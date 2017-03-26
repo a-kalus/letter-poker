@@ -177,6 +177,7 @@ LetterPoker = (function () {
 
     function onGameSelected(roomId){
         console.log(roomId);
+        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         sock.emit('joined', roomId);
     }
 

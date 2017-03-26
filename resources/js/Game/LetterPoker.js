@@ -37,7 +37,7 @@ LetterPoker = (function () {
     function onIdReceived(id,roomId) {
         pos = id;
         room = roomId;
-        console.log("connected, your position: " + pos)
+        console.log("connected, your position: " + pos+". You are in room "+room)
     }
 
     function receiveHand(hand) {
@@ -151,7 +151,7 @@ LetterPoker = (function () {
         sock.emit('hosted', language, hostname, chips);
         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0],
           document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
-          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language, chips);
+          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
          }
 
     function onStartGameClicked(){
@@ -165,6 +165,8 @@ LetterPoker = (function () {
     function startNewGame(numPlayers, chips,dealerIndex) {
         console.log("roomid ="+room);
         view.initPlayers(document.getElementsByClassName("seatouter"), numPlayers, chips, dealerIndex);
+        
+        
         sock.emit('handRequest',pos,room);
     }
 
@@ -173,7 +175,9 @@ LetterPoker = (function () {
     }
 
     function onJoinGameClicked(){
-        sock.emit('requestHosts');
+        //sock.emit('requestHosts');
+        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+        sock.emit('joined',0);
     }
 
     function init() {

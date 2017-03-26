@@ -147,7 +147,7 @@ LetterPoker = (function () {
             language = "en";
         } else{ language ="de";}
         sock.emit('hosted', language, hostname);
-        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0],
+        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0],
           document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
          }
 
@@ -155,7 +155,7 @@ LetterPoker = (function () {
         sock.emit('startClicked', room);
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         gameMenu.hideWaitRoom(document.getElementsByClassName("waitRoom")[0]);
-        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openGameLobby"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
     function startNewGame(numPlayers, chips,dealerIndex) {
@@ -175,10 +175,11 @@ LetterPoker = (function () {
         sock.emit('requestHosts');
     }
 
-    function onGameSelected(roomId){
-        console.log(roomId);
+    function onGameSelected(room){
+        var name = document.getElementById("joinGameName").value;
+        // console.log(roomId);
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        sock.emit('joined', roomId);
+        sock.emit('joined', room, name);
     }
 
     function init() {

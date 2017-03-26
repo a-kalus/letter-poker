@@ -27,8 +27,8 @@
         <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
                 data-toggle="modal" data-target="#newGameFormular">Create new Game
         </button>
-        <button type="button" id="openGameLobby" class="btn btn-success btn-lg btn-block"
-                data-toggle="modal" data-target="#joinGameFormular">Join Game
+        <button type="button" id="openNameFormular" class="btn btn-success btn-lg btn-block"
+                data-toggle="modal" data-target="#openGameLobby">Join Game
         </button>
     </div>
     <div class="well center-block waitRoom">
@@ -71,6 +71,30 @@
                 <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal" data-toggle="modal" data-target="#startedGameFormular">
                     Create New Game
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="openGameLobby" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+                <h3 class="modal-title">Please enter your name to join a Letter Poker room.</h3>
+            </div>
+            <div class="modal-body">
+                <form class="form-inline">
+                    <div class="form-group">
+                        <label><h4>Name</h4></label>
+                        <input type="Name" class="form-control" id="joinGameName">
+                        <button type="button" id="joinThisGameButton"  data-dismiss="modal" class="btn btn-success" data-toggle="modal" data-target="#joinGameFormular">
+                            Join Room
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

@@ -53,8 +53,8 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     }
   }
 
-  function onGameClicked(entryButtonId){
-    onGameSelected(entryButtonId);
+  function onGameClicked(entryButton){
+    onGameSelected(entryButton);
   }
 
   function createLobbyEntry(room, players, language, hostname, lobbyTemplate){

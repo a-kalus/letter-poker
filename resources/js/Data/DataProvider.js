@@ -1,8 +1,8 @@
 /* eslint-env browser */
 /* global request */
+var request = require('./../../../vendors/request/request.js');
 
-var LetterPoker = LetterPoker || {};
-LetterPoker.DataProvider = (function () {
+DataProvider = function () {
     "use strict";
 
     const API_URL = "https://{{lang}}.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
@@ -11,12 +11,12 @@ LetterPoker.DataProvider = (function () {
         language,
         data;
 
-    function onSuccess(callback, dataForQuery) {
+    function onSuccess(callback, id, dataForQuery) {
         data[KEY] = JSON.parse(dataForQuery);
-        callback();
+        callback(id);
     }
 
-    function update(callback, query, lang) {
+    function update(callback, query, lang, id) {
         language = lang;
         var url = API_URL;
         url = url.replace("{{lang}}", lang.toLowerCase());
@@ -26,7 +26,7 @@ LetterPoker.DataProvider = (function () {
         data = {};
         options = {
             url: url,
-            success: onSuccess.bind(query, callback),
+            success: onSuccess.bind(query, callback, id),
         };
         //TODO: on success failed
         request.get(options);
@@ -77,4 +77,5 @@ LetterPoker.DataProvider = (function () {
     that.update = update;
     that.wordExists = wordExists;
     return that;
-}());
+};
+module.exports = DataProvider;

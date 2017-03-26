@@ -1,37 +1,194 @@
 :root {
-    --poker-brown: hsl(10, 65%, 40%);
+    --poker-brown: hsl(352, 70%, 40%);
+    --poker-brown-light: hsl(352, 70%, 50%);
     --poker-brown-dark: hsl(10, 65%, 20%);
     --scrabble-tile: hsl(62, 81%, 88%);
     /*--scrabble-tile-dark: hsl(38, 81%, 82%);*/
     /*--scrabble-tile-dark: rgba(246, 219, 172, 0.8);*/
     --scrabble-tile-dark: rgba(51, 34, 5, 0.8);
-    --poker-table-brown: hsl(28, 94%, 60%);
+    --poker-table-brown: hsl(38, 93%, 38%);
+    --player-is-on-row-light: hsl(352, 70%, 70%);
+    --player-is-on-row-dark: hsl(352, 70%, 30%);
+    --table-color: hsl(101, 44%, 50%);
 }
 
 p {
     text-align:center;
 }
 
-
-
 .page-header {
     text-align: center;
+    color: white;
 }
 
-.pot {
+.playerHand{
+    visibility: hidden;
+}
+
+.playerHandTop{
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    margin-bottom: -40px;
+    margin-top: 10px;
+}
+
+.playerHandBottomRight{
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    margin-bottom: 130px;
+    margin-top: -160px;
+}
+
+.playerHandBottom {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    margin-bottom: -100px;
+    margin-top: -160px;
+}
+
+.playerHandSide{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    /*margin-right: 200px;*/
+    margin-top: -80px;
+    margin-bottom: 30px;
+
+}
+
+.middleLeftPlayer{
+    margin-left: 120px;
+}
+
+.middleRightPlayer{
+    margin-left: -50px;
+}
+
+.LeftPlayer{
+    margin-right: -40px;
+}
+
+.RightPlayer{
+    margin-left: -40px;
+}
+
+.playerTile{
+    /*position: absolute;*/
+    margin: 3px;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    background: var(--scrabble-tile);
+    line-height: 60px;
+    /*padding-top: 5px;*/
+    /*padding-left: 3px;*/
+    text-align: center;
+    font-size: 40px;
+    text-transform: uppercase;
+    color: black;
+    font-family: Arial;
+    box-shadow: 3px 3px 2px #333;
+}
+
+.r {
     color: cornsilk;
+    margin-bottom: 30px;
 }
 
 h1 {
     text-align: center;
 }
 
+#quitGame{
+    visibility: hidden;
+    position: absolute;
+    margin-left: 20px;
+    height: 60px;
+    width: 200px;
+    font-size: 28px;
+    left:0px;
+    margin-top: -20px;
+    /*margin-bottom: -150px;*/
+    /*margin-top: -100px;*/
+}
 
 #leaveGame {
     margin-left: 50px;
 }
 
+#protokoll{
+    font-size:20px;
+    display: flex;
+    height:300px;
+    width: 300px;
+    right: 5px;
+    margin-left:60px;
+    border: solid 4px black;
+    border-radius: 10px;
+    bottom: 0px;
+    background: darkseagreen;
+    margin-top: -200px;
+    margin-right: -200px;
+    box-shadow: 3px 3px 2px #333;
+    overflow: scroll;
+
+}
+
+#protokollInput{
+    margin: 15px;
+}
+
+
+#menu-screen {
+    position: absolute;
+    z-index: 2;
+    left:0;
+    right:0;
+    margin-left:auto;
+    margin-right:auto;
+    /*margin-left: 15%;*/
+    /*visibility: hidden;*/
+
+}
+
+.dealer{
+    visibility: hidden;
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 35px;
+    background: lemonchiffon;
+    border: 3px solid black;
+    margin-top:-65px;
+    margin-left:85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+}
+
+.dealerLeft{
+    margin-left:50px;
+    margin-top:-25px;
+
+
+}
+
+
 #game-screen{
+    visibility: hidden;
+    position: absolute;
+    z-index: 1;
+    left:0;
+    right:0;
+    margin-left:auto;
+    margin-right:auto;
+    /*
+    /*margin-top:-700px;*/
+
 }
 
 #leaveGame {
@@ -45,42 +202,105 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
+    /*margin-top: 20px;*/
+    flex-direction: row;
+    margin-top:80px;
+
 }
 
-.raiseInput {
+#raiseInput {
     width: 100px;
-    height: 40px;
+    height: 48px;
     border-style: solid;
     border-width: 4px;
     border-color: #16183F;
     background-color: #FFF;
     text-align: center;
     font-size: 32px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 2px #333;
 }
 
 .well {margin: 20px;}
 
-.btn-group {
-    margin-left: 50px;
-    margin-right: 10px;
-
-
+.no-click{
+    pointer-events: none;
 }
 
-.btn-primary .btn-danger .btn-success{
+.btn-group {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#gameJoinedFormular{
+    margin-top:100px;
+    text-align: center;
+}
+
+#openGameLobby{
+    margin-top: 100px;
+}
+
+#button-group{
+    box-shadow: 3px 3px 2px #333;
+}
+
+#formGroupLanguage{
+    margin-top: 20px;
+}
+
+#languageButtons{
+    margin-left: 5px;
+}
+
+#formGroupChips{
+    margin-top: 10px;
+}
+
+#chipsPerPlayerText{
+    margin-right: 10px;
+}
+
+.gameBox{
+    height:350px;
+    width: 350px;
+    margin: 10px;
+}
+
+.gameRow{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+}
+
+#raiseButton{
+    /*margin-left: 10px;*/
+    box-shadow: 3px 3px 2px #333;
+}
+
+
+#checkButton{
+    box-shadow: 3px 3px 2px #333;
+}
+
+#foldButton{
+    box-shadow: 3px 3px 2px #333;
 }
 
 .word-input {
     margin-right: 7px;
     margin-left: 10px;
     width: 200px;
-    height: 40px;
+    height: 48px;
     border-style: solid;
     border-width: 4px;
     border-color: #16183F;
     background-color: #FFF;
     text-align: center;
     font-size: 32px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 2px #333;
 }
 
 .points {
@@ -118,6 +338,7 @@ h1 {
 #hideShowHand {
     margin-left: 10px;
     margin-right: 10px;
+    box-shadow: 3px 3px 2px #333;
 }
 
 
@@ -129,19 +350,27 @@ h1 {
     margin-right: 0px;
 }
 
+#eventAlert {
+    position: absolute;
+    width: 30%;
+    //border-radius: 60px;
+    //margin-left: 20px;
+    text-align: center;
+}
 
 .alert {
     font-size:30px;
+
 }
 .community {
     visibility:hidden;
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     border-radius: 5px;
     background-color: var(--scrabble-tile);
     /*line-height: 60px;*/
     text-align: center;
-    font-size: 45px;
+    font-size: 35px;
     text-transform: uppercase;
     padding-top: 5px;
     margin: 10px;
@@ -153,6 +382,98 @@ h1 {
 
 #logWordButton {
     margin-right:10px;
+    box-shadow: 3px 3px 2px #333;
+
+}
+
+#gameRules{
+    margin-top:50px;
+    text-align: center;
+    font-size: 30px;
+    max-width: 800px;
+}
+
+#startGameWell{
+    max-width: 800px;
+    /*box-shadow: 4px 6px 6px #333;*/
+}
+
+#startGame{
+    margin-top:50px;
+    margin-left:600px;
+    margin-right: auto;
+}
+
+
+.waitRoom{
+    max-width: 800px;
+    visibility: hidden;
+}
+
+#newGameFormular{
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+#startedGameFormular{
+    max-width: 800px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+.gameLobbyElement{
+    font-size: 18px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+.waitRoomElement{
+    font-size: 18px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    font-size:20px;
+}
+
+.gameLobbyObject{
+    font-size: 18px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+
+.modal-body{
+    margin-bottom: 30px;
+}
+
+#joinGameFormular{
+    font-size: 15px;
+    max-width: 800px;
+    margin: auto;
+    margin-top: 100px;
+}
+
+#newGameRound{
+    margin-bottom: 20px;
+}
+
+#inputName{
+    margin-left: 40px;
+}
+
+#myModalLabel{
+
+}
+
+.form-group{
+    margin: auto;
 }
 
 
@@ -181,7 +502,9 @@ h1 {
 }
 
 .poker {
+    /*border: 5px solid brown;*/
     display: flex;
+    flex-direction: column;
     padding: 30px;
     justify-content: center;
     align-items: center;
@@ -190,18 +513,19 @@ h1 {
 .poker-table-container {
     position: absolute;
     z-index: -1;
-    width: 1000px;
-    height: 600px;
+    width: 1150px;
+    height: 720px;
     padding: 130px;
     display: flex;
 }
 
 .poker-table {
     flex: 1;
-    border-radius: 200px;
-    background-color: darkgreen;
-    border: 20px solid var(--poker-brown);
+    border-radius: 300px;
+    background: var(--table-color);
+    border: 10px solid black;
     box-shadow: 4px 6px 6px #333;
+    box-shadow: inset 0px 0px 50px #333;
     display:flex;
     justify-content: space-around;
     flex-direction: column;
@@ -228,10 +552,38 @@ h1 {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    margin-top: 30px;
 
 }
 
-.pot-row{}
+.pot-row{
+    margin-top: -50px;
+}
+
+.pot{
+    color: black;
+}
+
+.seatouter{
+    position: relative;
+}
+
+.playername{
+    position: absolute;
+    top: -20px;
+    background: darkcyan;
+    border: 4px solid black;
+    color: white;
+    height: 35px;
+    width: 100px;
+    margin-bottom: -20px;
+    text-align: center;
+    border-radius: 5px;
+    padding-top: 0px;
+    visibility: hidden;
+    font-size: 20px;
+
+}
 
 .seat-inner-row {
     display: flex;
@@ -240,17 +592,18 @@ h1 {
 }
 
 .inner-row-top {
-    padding-bottom: 30px;
+    padding-bottom: 10px;
 }
 .inner-row-bottom {
     padding-top: 30px;
 }
 
 .seat {
+    /*margin-top: -10px;*/
     width: 100px;
     height: 100px;
-    background-color: var(--poker-brown);
-    border-radius: 50px;
+    background: var(--poker-brown);
+    border-radius: 60px;
     box-shadow: 2px 4px 4px #333;
     display: flex;
     justify-content: center;
@@ -262,6 +615,16 @@ h1 {
     border: 4px solid black;
 }
 
+.middleseattop{
+    bottom: 15px;
+}
+
+.middleseatbottom{
+    top: 15px;
+}
+
+
+
 .seat-active {
     animation: pulse 3s ease-in-out infinite alternate;
 }
@@ -269,12 +632,12 @@ h1 {
 
 @keyframes pulse {
     0% {
-        background: var(--poker-brown-dark);
+        background: var(--player-is-on-row-dark);
     }
     50% {
-        background: var(--poker-brown);
+        background: var(--player-is-on-row-light);
     }
     100% {
-        background: var(--poker-brown-dark);
+        background: var(--player-is-on-row-dark);
     }
 }

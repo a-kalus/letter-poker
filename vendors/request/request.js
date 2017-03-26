@@ -1,6 +1,9 @@
 /* eslint-env browser */
 /* global request */
 
+var XMLHttpRequest = require("xmlhttprequest").XMLHttpRequest;
+
+
 var request = request || (function() {
   "use strict";
 
@@ -69,4 +72,4 @@ var request = request || (function() {
 
   that.get = requestDocument.bind(this, "GET");
   return that;
-}());
+}());module.exports=request;

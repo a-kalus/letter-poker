@@ -1,10 +1,11 @@
 /* eslint-env browser */
 /* global GameModel */
 
-var Player = function (number, chips) {
+var Player = function (name, chips) {
     "use strict";
     var that = {},
         chipstack = chips,
+        plName = name,
         //id = "Player_" + number,
         hand = new Array(2),
         out = false,
@@ -117,7 +118,11 @@ var Player = function (number, chips) {
         return word;
     }
     
-    //that.forceAllIn = forceAllIn
+    function getName(){
+        return plName;
+    }
+    
+    that.getName = getName
     that.getAllIn = getAllIn
     //that.getForcedAllIn = getForcedAllIn
     that.getAmountBetted = getAmountBetted

@@ -194,8 +194,8 @@ function startNewGame(numberOfPlayers, chipsPerPlayer, language, gameId) {
 
 function initModel(chipsPerPlayer, language) {
 
-    //TODO: new DataProvider!
-    var model = new GameModel(DataProvider, language, chipsPerPlayer, games.length);
+    var dP = new DataProvider();
+    var model = new GameModel(dP, language, chipsPerPlayer, games.length);
 
     model.setOnPreFlopListener(preFlop);
     model.setOnFlopListener(flop);

@@ -2,7 +2,7 @@
 /* global request */
 var request = require('./../../../vendors/request/request.js');
 
-DataProvider = (function () {
+DataProvider = function () {
     "use strict";
 
     const API_URL = "https://{{lang}}.wiktionary.org/w/api.php?action=query&origin=*&format=json&prop=extracts&exchars=20&explaintext&titles={{title}}",
@@ -11,7 +11,7 @@ DataProvider = (function () {
         language,
         data;
 
-    function onSuccess(callback,id,dataForQuery) {
+    function onSuccess(callback, id, dataForQuery) {
         data[KEY] = JSON.parse(dataForQuery);
         callback(id);
     }
@@ -26,7 +26,7 @@ DataProvider = (function () {
         data = {};
         options = {
             url: url,
-            success: onSuccess.bind(query,callback, id),
+            success: onSuccess.bind(query, callback, id),
         };
         //TODO: on success failed
         request.get(options);
@@ -77,4 +77,5 @@ DataProvider = (function () {
     that.update = update;
     that.wordExists = wordExists;
     return that;
-}());module.exports=DataProvider;
+};
+module.exports = DataProvider;

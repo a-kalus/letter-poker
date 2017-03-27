@@ -28,10 +28,10 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     function onStartGame() {
         onStartGameClicked();
     }
-    
-    function onPlJoined(sumPlayers){
-        
-        joinedHintEl.innerHTML = "<div> <strong>Players: </strong>You and "+ parseInt(sumPlayers-1)+" other players are in this room." + "</div>";
+
+    function onPlJoined(sumPlayers) {
+
+        joinedHintEl.innerHTML = "<div> <strong>Players: </strong>You and " + parseInt(sumPlayers - 1) + " other players are in this room." + "</div>";
     }
 
     function showGameLobby(hosts, template, lobbyEntryView) {
@@ -50,18 +50,17 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     }
 
     function initButtonListeners(lobbyEntryView) {
-        console.log("init buttons")
+        
         for (var i = 0; i < lobbyEntryView.getElementsByClassName("lobbyButton").length; i++) {
-            var entryButtonId = lobbyEntryView.getElementsByClassName("lobbyButton")[i].id;
-            console.log("buttonId "+lobbyEntryView.getElementsByClassName("lobbyButton")[i].id)
             lobbyEntryView.getElementsByClassName("lobbyButton")[i].addEventListener('click', function () {
+                var entryButtonId = this.id;
                 onGameClicked(entryButtonId);
-            });
+            }, false);
         }
     }
 
     function onGameClicked(entryButton) {
-        console.log("clicked on "+entryButton)
+        console.log("clicked on " + entryButton)
         onGameSelected(entryButton);
     }
 

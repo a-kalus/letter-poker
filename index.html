@@ -12,296 +12,289 @@
 </head>
 
 <body style="background: hsl(210, 44%, 37%);">
-<div class="page-header">
-    <button type="button" class="btn btn-danger btn-lg" id="quitGame">Leave Game</button>
+    <div class="page-header">
+        <button type="button" class="btn btn-danger btn-lg" id="quitGame">Leave Game</button>
 
-    <h1>Letter Poker</h1>
-</div>
-
-<div id="menu-screen">
-    <div class="well center-block" id="gameRules">
-        Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
-        Join a game or start a new one and have fun!
-    </div>
-    <div class="well center-block" id="startGameWell">
-        <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block"
-                data-toggle="modal" data-target="#newGameFormular">Create new Game
-        </button>
-        <button type="button" id="openNameFormular" class="btn btn-success btn-lg btn-block"
-                data-toggle="modal" data-target="#openGameLobby">Join Game
-        </button>
-    </div>
-    <div class="well center-block waitRoom">
-        <div class="waitRoomElement">
-        </div>
-        <button type="button" id="startGame" class="btn btn-success btn-lg ">StartGame</button>
+        <h1>Letter Poker</h1>
     </div>
 
-</div>
-<div id="newGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
-     aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                        aria-hidden="true">&times;</span></button>
-                <h2 class="modal-title" id="myModalLabel">New Game</h2>
-            </div>
-            <div class="modal-body">
-                <form class="form-inline">
-                    <div class="form-group" id="formGroupName">
-                        <label><h4>Name</h4></label>
-                        <input type="Name" class="form-control" id="hostName">
-                    </div>
-                </form>
-                <div class="form-group" id="formGroupLanguage">
-                    <label><h4>Language</h4></label>
-                    <div class="btn-group" data-toggle="buttons" id="languageButtons">
-                        <label class="btn btn-primary btn-lg active">
-                            <input type="radio" class="language" name="options" id="en" autocomplete="off"> english
-                        </label>
-                        <label class="btn btn-primary btn-lg">
-                            <input type="radio" name="options" class="language" id="de" autocomplete="off"> deutsch
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal" data-toggle="modal" data-target="#startedGameFormular">
-                    Create New Game
-                </button>
-            </div>
+    <div id="menu-screen">
+        <div class="well center-block" id="gameRules">
+            Welcome to <strong>Letter Poker</strong>. </br>The ultimate combination of Scrabble and Poker.</br>
+            Join a game or start a new one and have fun!
         </div>
-    </div>
-</div>
-
-<div id="openGameLobby" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
-     aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                        aria-hidden="true">&times;</span></button>
-                <h3 class="modal-title">Please enter your name to join a Letter Poker room.</h3>
-            </div>
-            <div class="modal-body">
-                <form class="form-inline">
-                    <div class="form-group">
-                        <label><h4>Name</h4></label>
-                        <input type="Name" class="form-control" id="joinGameName">
-                        <button type="button" id="joinThisGameButton"  data-dismiss="modal" class="btn btn-success" data-toggle="modal" data-target="#joinGameFormular">
-                            Join Room
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="joinGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog"
-     aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
-                        aria-hidden="true">&times;</span></button>
-                <h2 class="modal-title">Game-Lobby</h2>
-            </div>
-            <div class="modal-body">
-                <div class="gameLobbyElement">
-                    <div><strong>Room</strong></div>
-                    <div><strong>Players</strong></div>
-                    <div><strong>Language</strong></div>
-                    <div><strong>Hostname</strong></div>
-                </div>
-                <div class="lobbyEntry">
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div id="anzeigeTemplate" style="display:none;">
-    <button type="button" id="{{id}}" class="btn  btn-lg btn-block lobbyButton">
-    <div class="gameLobbyElement">
-      <div class="room">{{room}}</div>
-        <div class="players">{{players}}</div>
-        <div class="language">{{language}}</div>
-        <div class="horstname">{{hostname}}</div>
-        </div>
-        </button>
-</div>
-
-<div id="game-screen">
-
-    <!--<div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>-->
-
-    <div class="poker">
-        <div class="poker-table-container">
-            <div class="poker-table">
-                <div class="community-row">
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                    <span class="community"></span>
-                </div>
-                <div class="pot-row">
-                    <h1 class="pot">Pot: </h1>
-                </div>
-            </div>
-        </div>
-        <div class="seat-container">
-            <div class="seat-row">
-                <div class="seatouter" id="seat0">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandTop LeftPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter middleseattop" id="seat1">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandTop">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter" id="seat2">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class=" playerHand playerHandTop RightPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="seat-inner-row inner-row-top">
-                <div class="seatouter" id="seat9">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer dealerLeft ">Dealer</div>
-                    <div class="playerHand playerHandSide middleLeftPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter" id="seat3">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandSide middleRightPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="seat-inner-row inner-row-bottom">
-                <div class="seatouter" id="seat8">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer dealerLeft">Dealer</div>
-                    <div class="playerHand playerHandSide middleLeftPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter" id="seat4">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandSide middleRightPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="seat-row">
-                <div class="seatouter" id="seat7">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandBottom LeftPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter middleseatbottom" id="seat6">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandBottom">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-                <div class="seatouter" id="seat5">
-                    <div class="playername"></div>
-                    <div class="seat"></div>
-                    <div class="dealer">Dealer</div>
-                    <div class="playerHand playerHandBottomRight RightPlayer">
-                        <div class="playerTile"></div>
-                        <div class="playerTile"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <div class="playerControl">
-        <div id="raiseFormular" class="modal fade bs-example-modal" tabindex="-1" role="dialog"></div>
-        <input type="text" id="raiseInput" maxlength="4"/>
-        <div class="btn-group" role="group" aria-label="..." id="button-group">
-            <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton"
-                    data-toggle="collapse" href="#collapseExample" aria-expanded="false"
-                    aria-controls="collapseExample">
-                Raise!
+        <div class="well center-block" id="startGameWell">
+            <button type="button" id="newGameRound" class="btn btn-success btn-lg btn-block" data-toggle="modal" data-target="#newGameFormular">Create new Game
             </button>
-            <button type="button" class="btn btn-primary btn-lg disabled no-click" id="checkButton">Check!</button>
-            <button type="button" class="btn btn-danger btn-lg disabled no-click" id="foldButton">Fold!</button>
+            <button type="button" id="openNameFormular" class="btn btn-success btn-lg btn-block" data-toggle="modal" data-target="#openGameLobby">Join Game
+            </button>
         </div>
-        <div class="hands">
-            <span class="hand" id="handTile1"></span>
-            <span class="hand" id="handTile2"></span>
+        <div class="well center-block waitRoom">
+            <div class="waitRoomElement">
+            </div>
+            <button type="button" id="startGame" class="btn btn-success btn-lg ">StartGame</button>
         </div>
-        <input type="text" class="word-input" id="wordInput" maxlength="7"style="text-transform:uppercase"/>
-        <button type="button" class="btn btn-primary btn-lg disabled no-click" id="logWordButton">Log word!</button>
-        <div id="protokoll">
-            <div id="protokollInput">
-                <strong>Protokoll</strong>
+
+    </div>
+    <div id="newGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title" id="myModalLabel">New Game</h2>
+                </div>
+                <div class="modal-body">
+                    <form class="form-inline">
+                        <div class="form-group" id="formGroupName">
+                            <label>
+                                <h4>Name</h4></label>
+                            <input type="Name" class="form-control" id="hostName">
+                        </div>
+                    </form>
+                    <div class="form-group" id="formGroupLanguage">
+                        <label>
+                            <h4>Language</h4></label>
+                        <div class="btn-group" data-toggle="buttons" id="languageButtons">
+                            <label class="btn btn-primary btn-lg active">
+                                <input type="radio" class="language" name="options" id="en" autocomplete="off"> english
+                            </label>
+                            <label class="btn btn-primary btn-lg">
+                                <input type="radio" name="options" class="language" id="de" autocomplete="off"> deutsch
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" id="createNewGameButton" class="btn btn-success" data-dismiss="modal" data-toggle="modal" data-target="#startedGameFormular">
+                        Create New Game
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-</div>
+    <div id="openGameLobby" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h3 class="modal-title">Please enter your name to join a Letter Poker room.</h3>
+                </div>
+                <div class="modal-body">
+                    <form class="form-inline">
+                        <div class="form-group">
+                            <label>
+                                <h4>Name</h4></label>
+                            <input type="Name" class="form-control" id="joinGameName">
+                            <button type="button" id="joinThisGameButton" data-dismiss="modal" class="btn btn-success" data-toggle="modal" data-target="#joinGameFormular">
+                                Join Room
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="joinGameFormular" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title">Game-Lobby</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="gameLobbyElement">
+                        <div><strong>Room</strong></div>
+                        <div><strong>Players</strong></div>
+                        <div><strong>Language</strong></div>
+                        <div><strong>Hostname</strong></div>
+                    </div>
+                    <div class="lobbyEntry">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="anzeigeTemplate" style="display:none;">
+        <button type="button" id="{{id}}" class="btn  btn-lg btn-block lobbyButton">
+            <div class="gameLobbyElement">
+                <div class="room">{{room}}</div>
+                <div class="players">{{players}}</div>
+                <div class="language">{{language}}</div>
+                <div class="horstname">{{hostname}}</div>
+            </div>
+        </button>
+    </div>
+
+    <div id="game-screen">
+
+        <!--<div class="alert alert-info" id="eventAlert" role="alert"> New Game!</div>-->
+
+        <div class="poker">
+            <div class="poker-table-container">
+                <div class="poker-table">
+                    <div class="community-row">
+                        <span class="community"></span>
+                        <span class="community"></span>
+                        <span class="community"></span>
+                        <span class="community"></span>
+                        <span class="community"></span>
+                    </div>
+                    <div class="pot-row">
+                        <h1 class="pot">Pot: </h1>
+                    </div>
+                </div>
+            </div>
+            <div class="seat-container">
+                <div class="seat-row">
+                    <div class="seatouter" id="seat0">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandTop LeftPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter middleseattop" id="seat1">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandTop">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter" id="seat2">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class=" playerHand playerHandTop RightPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="seat-inner-row inner-row-top">
+                    <div class="seatouter" id="seat9">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer dealerLeft ">Dealer</div>
+                        <div class="playerHand playerHandSide middleLeftPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter" id="seat3">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandSide middleRightPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="seat-inner-row inner-row-bottom">
+                    <div class="seatouter" id="seat8">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer dealerLeft">Dealer</div>
+                        <div class="playerHand playerHandSide middleLeftPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter" id="seat4">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandSide middleRightPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="seat-row">
+                    <div class="seatouter" id="seat7">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandBottom LeftPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter middleseatbottom" id="seat6">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandBottom">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                    <div class="seatouter" id="seat5">
+                        <div class="playername"></div>
+                        <div class="seat"></div>
+                        <div class="dealer">Dealer</div>
+                        <div class="playerHand playerHandBottomRight RightPlayer">
+                            <div class="playerTile"></div>
+                            <div class="playerTile"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
 
-<script src=""></script>
-<script src=""></script>
-<script src="vendors/request/request.js"></script>
-<script src="https://cdn.socket.io/socket.io-1.2.0.js"></script>
+        <div class="playerControl">
+            <div id="raiseFormular" class="modal fade bs-example-modal" tabindex="-1" role="dialog"></div>
+            <input type="text" id="raiseInput" maxlength="4" />
+            <div class="btn-group" role="group" aria-label="..." id="button-group">
+                <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Raise!
+                </button>
+                <button type="button" class="btn btn-primary btn-lg disabled no-click" id="checkButton">Check!</button>
+                <button type="button" class="btn btn-danger btn-lg disabled no-click" id="foldButton">Fold!</button>
+            </div>
+            <div class="hands">
+                <span class="hand" id="handTile1"></span>
+                <span class="hand" id="handTile2"></span>
+            </div>
+            <input type="text" class="word-input" id="wordInput" maxlength="7" style="text-transform:uppercase" />
+            <button type="button" class="btn btn-primary btn-lg disabled no-click" id="logWordButton">Log word!</button>
+            <div id="protokoll">
+                <strong id ="logHeader">Log</strong>
+                <div id="protokollInput">
+                </div>
+            </div>
+        </div>
 
-<script src="resources/js/Game/LetterPoker.js"></script>
-<script src="resources/js/Data/DataProvider.js"></script>
-<script src="resources/js/Game/GameController.js"></script>
-<script src="resources/js/Game/GameModel.js"></script>
-<script src="resources/js/Game/GameView.js"></script>
-<script src="resources/js/Game/Player.js"></script>
-<script src="resources/js/Game/GameMenu.js"></script>
+    </div>
 
-<script>
-    LetterPoker.init();
-</script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
-<script src="bootstrap/js/bootstrap.min.js"></script>
+
+    <script src=""></script>
+    <script src=""></script>
+    <script src="vendors/request/request.js"></script>
+    <script src="https://cdn.socket.io/socket.io-1.2.0.js"></script>
+
+    <script src="resources/js/Game/LetterPoker.js"></script>
+    <script src="resources/js/Data/DataProvider.js"></script>
+    <script src="resources/js/Game/GameController.js"></script>
+    <script src="resources/js/Game/GameModel.js"></script>
+    <script src="resources/js/Game/GameView.js"></script>
+    <script src="resources/js/Game/Player.js"></script>
+    <script src="resources/js/Game/GameMenu.js"></script>
+
+    <script>
+        LetterPoker.init();
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>-->
+    <script src="bootstrap/js/bootstrap.min.js"></script>
 
 
 </body>

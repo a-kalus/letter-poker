@@ -134,7 +134,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
     }
 
     function updateActionAlert(actionView, message) {
-        actionView.innerHTML += "</br>" + message;
+        actionView.innerHTML = "</br>" + message+ actionView.innerHTML;
     }
 
     function hidePlayerNames(playerView) {

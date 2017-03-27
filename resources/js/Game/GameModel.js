@@ -18,7 +18,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         STR_CALL = " calls the bet of ",
         STR_RAISE = " raises by ",
         STR_FOLD = " folds.",
-        STR_LOGGED = " has logged his word.",
+        STR_LOGGED = " has logged a word.",
         STR_POT_TO = "Pot goes to: ",
         STR_SIDEPOT_OF = "Sidepot of ",
         STR_SIDEPOT_TO = " goes to: ",
@@ -73,7 +73,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
             STR_CALL = " geht mit. Einsatz ",
             STR_RAISE = " erhöht um ",
             STR_FOLD = " ist raus.",
-            STR_LOGGED = " hat sein Wort eingeloggt.",
+            STR_LOGGED = " hat ein Wort eingeloggt.",
             STR_POT_TO = "Der Pot geht an: ",
             STR_SIDEPOT_OF = "Der Sidepot von ",
             STR_SIDEPOT_TO = " geht an: ",
@@ -115,7 +115,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         }
         //setRandom?
-        currentPlayerIndex = 0;
+        currentPlayerIndex = Math.floor((Math.random() * numberOfPlayers));
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex, 0);
         console.log("DEALER: " + dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
@@ -128,7 +128,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function preFlop() {
-
+        //preflop überflüssig?
+        
         onPreFlopped(that);
         sendMessage(modelId, "Preflop.");
 

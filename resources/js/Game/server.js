@@ -72,7 +72,7 @@ io.on('connection', function (socket) {
         for (var i = 0; i < hosts.length; i++) {
             if (hosts[i][0] == 'room' + roomId) {
                 games[roomId].startGame(hosts[i][4]);
-                io.to('room' + roomId).emit('start', hosts[i][4], 1000, games[roomId].getDealerIndex());
+                io.to('room' + roomId).emit('start', hosts[i][4], 1000, games[roomId].getDealerIndex(),games[roomId].players.indexOf(games[roomId].getCurrentPlayer()));
                 hosts.splice(i, 1);
                 break;
             }
@@ -144,9 +144,9 @@ function showdown(model) {
 }
 
 function onChangedPlayer(model, currentPlayer) {
-    var hand = [model.getCurrentPlayer().getHand(),
-    model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];
-    io.to('room' + model.getModelId()).emit('changedPl', currentPlayer, hand);
+    /*var hand = [model.getCurrentPlayer().getHand(),
+    model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];*/
+    io.to('room' + model.getModelId()).emit('changedPl', currentPlayer);
 
 }
 

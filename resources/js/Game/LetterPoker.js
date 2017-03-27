@@ -116,7 +116,7 @@ LetterPoker = (function () {
         view.updateActionAlert(document.getElementById("protokollInput"), h + ":" + m + " " + " - " + message);
     }
 
-    function onChangedPlayer(currentPlayer, hand) {
+    function onChangedPlayer(currentPlayer) {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seatouter"), pos, document.getElementById("raiseButton"), document.getElementById("checkButton"), document.getElementById("foldButton"));
         //view.onHand(hand[0], hand[1], hand[2]);
 
@@ -172,9 +172,10 @@ LetterPoker = (function () {
         gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
-    function startNewGame(players, chips, dealerIndex) {
+    function startNewGame(players, chips, dealerIndex, currentIndex) {
         console.log("roomid =" + room);
         view.initPlayers(document.getElementsByClassName("seatouter"), players, chips, dealerIndex);
+        onChangedPlayer(currentIndex);
         sock.emit('handRequest', pos, room);
     }
 

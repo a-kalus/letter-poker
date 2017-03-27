@@ -76,17 +76,14 @@ p {
 }
 
 .playerTile{
-    /*position: absolute;*/
     margin: 3px;
     width: 30px;
     height: 30px;
     border-radius: 5px;
     background: var(--scrabble-tile);
-    line-height: 60px;
-    /*padding-top: 5px;*/
-    /*padding-left: 3px;*/
     text-align: center;
-    font-size: 40px;
+    padding-left: 3px;
+    font-size: 21px;
     text-transform: uppercase;
     color: black;
     font-family: Arial;

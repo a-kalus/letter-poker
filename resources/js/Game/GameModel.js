@@ -56,6 +56,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onPlayerLeft,
         onChipstackUpdated,
         onNewGameRound,
+        showTiles,
         disableRaise;
 
     if (language == "de") {
@@ -68,7 +69,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
             SIX_POINT_CHARS = "ÄJÜV",
             EIGHT_POINT_CHARS = "ÖX",
             TEN_POINT_CHARS = "QY",
-            
+
             STR_CHECK = " checkt (-",
             STR_CALL = " geht mit. Einsatz ",
             STR_RAISE = " erhöht um ",
@@ -77,10 +78,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
             STR_POT_TO = "Der Pot geht an: ",
             STR_SIDEPOT_OF = "Der Sidepot von ",
             STR_SIDEPOT_TO = " geht an: ",
-            STR_UNCALLED_HANDS = "Uncalled Hands! "+STR_POT_TO,
+            STR_UNCALLED_HANDS = "Uncalled Hands! " + STR_POT_TO,
             STR_CONGRATS = "Herzlichen Glückwunsch ",
             STR_GAME_OVER = "! Du hast das Spiel gewonnen!",
-            STR_LOG_HINT ="(Bitte geben Sie ihr Wort ein.)";
+            STR_LOG_HINT = "(Bitte geben Sie ihr Wort ein.)";
     }
 
     function startGame(nameList) {
@@ -129,7 +130,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function preFlop() {
         //preflop überflüssig?
-        
+
         onPreFlopped(that);
         sendMessage(modelId, "Preflop.");
 
@@ -155,7 +156,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function showdown() {
         onShowdown(that);
-        sendMessage(modelId, "Showdown! "+STR_LOG_HINT);
+        sendMessage(modelId, "Showdown! " + STR_LOG_HINT);
     }
 
     /**
@@ -174,8 +175,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
             var wordVal = getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
             players[bettingPlayerIndexes[i]].setScore(wordVal);
-            
-            
+
+
             if (winningPlayersIndexes.length == 0) {
                 winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 highestWordValue = wordVal;
@@ -403,7 +404,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         }
 
         sendMessage(modelId, players[id].getName() + STR_LOGGED)
-        players[id].setWord(input);
+        players[id].setWord(input.toUpperCase());
 
         if (language != "de") {
             dataProvider.update(lookUpWord, input.toLowerCase(), language, id);
@@ -418,16 +419,22 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function onAllWordsLoggedIn() {
-        
+
         var winners = calcWinners(getBettingPlayerIndexes()),
             winMessage = STR_POT_TO;
 
         dealWinners(winners, winMessage);
 
+        //send win message and show tiles
+        var hands = [];
         for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
-            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord()+"  ("+players[getBettingPlayerIndexes()[i]].getScore()+" p.)");
+            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord() + "  (" + players[getBettingPlayerIndexes()[i]].getScore() + " p.)");
+            
+            var hand = [getBettingPlayerIndexes()[i], players[getBettingPlayerIndexes()[i]].getHand(), getScoreForChar(players[getBettingPlayerIndexes()[i]].getHand()[0]), getScoreForChar(players[getBettingPlayerIndexes()[i]].getHand()[1])]
+            hands.push(hand);
         }
-        
+
+        showTiles(modelId, hands);
         initNextGameRound();
 
     }
@@ -779,6 +786,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
         disableRaise = listener;
     }
 
+    function setShowTilesListener(listener) {
+        showTiles = listener;
+    }
+
     that.getDealerIndex = getDealerIndex;
     that.players = players;
     that.startGame = startGame;
@@ -792,6 +803,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     that.getScoreForChar = getScoreForChar;
     that.getModelId = getModelId;
 
+    that.setShowTilesListener = setShowTilesListener;
     that.setOnAllinListener = setOnAllinListener;
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;

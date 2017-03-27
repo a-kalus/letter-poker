@@ -35,24 +35,24 @@ io.on('connection', function (socket) {
         hosts.push([roomName, 1, lang, name, plNames]);
     });
 
-    socket.on('joined', function (roomName,name) {
-        
+    socket.on('joined', function (roomName, name) {
+
         var room = io.sockets.adapter.rooms[roomName],
             roomId = roomName.replace("room", "");
 
         socket.emit('id', room.length, roomId);
-        
+
 
         for (var i = 0; i < hosts.length; i++) {
             if (hosts[i][0] == roomName) {
-                hosts[i][1]=room.length+1;
+                hosts[i][1] = room.length + 1;
                 hosts[i][4][room.length] = name
                 break;
             }
         }
-        
+
         socket.join(roomName);
-        io.to(roomName).emit('plJoined',room.length);
+        io.to(roomName).emit('plJoined', room.length);
     });
 
     socket.on('requestHosts', function () {
@@ -72,7 +72,7 @@ io.on('connection', function (socket) {
         for (var i = 0; i < hosts.length; i++) {
             if (hosts[i][0] == 'room' + roomId) {
                 games[roomId].startGame(hosts[i][4]);
-                io.to('room' + roomId).emit('start', hosts[i][4], 1000, games[roomId].getDealerIndex(),games[roomId].players.indexOf(games[roomId].getCurrentPlayer()));
+                io.to('room' + roomId).emit('start', hosts[i][4], 1000, games[roomId].getDealerIndex(), games[roomId].players.indexOf(games[roomId].getCurrentPlayer()));
                 hosts.splice(i, 1);
                 break;
             }
@@ -140,7 +140,10 @@ function river(model) {
 function showdown(model) {
     console.log("showdown...");
     io.to('room' + model.getModelId()).emit('showdown');
+}
 
+function showTiles(modelId, hands) {
+    io.to('room' + modelId).emit('showTiles', hands);
 }
 
 function onChangedPlayer(model, currentPlayer) {
@@ -161,11 +164,15 @@ function onChipstackUpdated(modelID, currentPlayer, updatedStack) {
 }
 
 function setupNewGameRound(model) {
-    io.to('room' + model.getModelId()).emit('updatePot', model.getPot());
+    setTimeout(function () {
+        io.to('room' + model.getModelId()).emit('updatePot', model.getPot());
 
-    var hand = [model.getCurrentPlayer().getHand(),
+        var hand = [model.getCurrentPlayer().getHand(),
     model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];
-    io.to('room' + model.getModelId()).emit('newGameRound', hand, model.getDealerIndex());
+        
+        io.to('room' + model.getModelId()).emit('newGameRound', hand, model.getDealerIndex());
+
+    }, 4000);
 
 }
 
@@ -212,6 +219,7 @@ function initModel(chipsPerPlayer, language) {
     var dP = new DataProvider();
     var model = new GameModel(dP, language, chipsPerPlayer, games.length);
 
+    model.setShowTilesListener(showTiles);
     model.setOnPreFlopListener(preFlop);
     model.setOnFlopListener(flop);
     model.setOnTurnListener(turn);

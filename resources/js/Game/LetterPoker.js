@@ -20,6 +20,7 @@ LetterPoker = (function () {
     sock.on('receiveHand', receiveHand);
     sock.on('showdown', showdown);
     sock.on('receiveHosts', showLobby);
+    sock.on('showTiles', showHands)
 
 
     var that = {},
@@ -50,6 +51,11 @@ LetterPoker = (function () {
     function receiveHand(hand) {
         view.onHand(hand[0], hand[1], hand[2])
         console.log(pos + " got hand: " + hand[0])
+    }
+    
+    function showHands(hands){
+        view.displayHands(hands, document.getElementsByClassName("seatouter"))
+        
     }
 
     function preFlop(hand) {
@@ -202,8 +208,6 @@ LetterPoker = (function () {
     }
 
     function init() {
-
-
 
         gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
             document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), /*document.getElementById("hideShowHand"),*/

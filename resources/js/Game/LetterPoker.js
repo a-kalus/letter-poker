@@ -6,6 +6,7 @@ LetterPoker = (function () {
     var sock = io();
     sock.on('id', onIdReceived);
     sock.on('updatePot', onPotUpdate);
+    sock.on('plJoined',onPlJoined);
     sock.on('start', startNewGame);
     sock.on('preFlop', preFlop);
     sock.on('flop', flop);
@@ -40,6 +41,10 @@ LetterPoker = (function () {
         pos = id;
         room = roomId;
         console.log("connected, your position: " + pos)
+    }
+    
+    function onPlJoined(sumPlayers){
+        gameMenu.onPlJoined(sumPlayers);
     }
 
     function receiveHand(hand) {
@@ -161,7 +166,7 @@ LetterPoker = (function () {
             language = "de";
         }
         sock.emit('hosted', language, hostname);
-        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0],
+        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
             document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
     }
 
@@ -192,7 +197,6 @@ LetterPoker = (function () {
 
     function onGameSelected(room) {
         var name = document.getElementById("joinGameName").value;
-        // console.log(roomId);
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         sock.emit('joined', room, name);
     }

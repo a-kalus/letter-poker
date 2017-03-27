@@ -52,7 +52,7 @@ io.on('connection', function (socket) {
         }
         
         socket.join(roomName);
-        //io.to("room" + roomId).emit('newPlayer', games[room].getPot());
+        io.to(roomName).emit('plJoined',room.length);
     });
 
     socket.on('requestHosts', function () {

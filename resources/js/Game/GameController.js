@@ -1,9 +1,9 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl,/* hideShowButton,*/ quitGameButton) {
-    "use strict";    
-   
+LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, logWordEl, wordInputEl, decreaseInpEl, raiseInputEl, increaseInpEl, quitGameButton) {
+    "use strict";
+
     var that = {},
 
         onRaiseClicked,
@@ -11,7 +11,6 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onFoldClicked,
         onWordLogged,
         onLeaveGameClicked,
-        onHideShowHand,
         quitGameClicked;
 
 
@@ -23,11 +22,31 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         foldEl.addEventListener("click", onFold);
         logWordEl.addEventListener("click", onWord);
         quitGameButton.addEventListener("click", onQuitGame);
+        decreaseInpEl.addEventListener("click", onInputDown);
+        increaseInpEl.addEventListener("click", onInputUp);
     }
 
-    function onQuitGame(){
+    function onQuitGame() {
         quitGameClicked();
     }
+
+    function onInputUp() {
+        var val =  parseInt(raiseInputEl.value);
+        if (Number.isInteger(val)) {
+            raiseInputEl.value = val + 10;
+        }
+    }
+
+    function onInputDown() {
+        var val =  parseInt(raiseInputEl.value);
+        if (Number.isInteger(val)) {
+            if ((val - 10) >= 5) {
+                raiseInputEl.value = val - 10;
+            }
+        }
+    }
+
+
 
     function onRaise() {
         onRaiseClicked();
@@ -44,10 +63,10 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
     function onFold() {
         onFoldClicked();
     }
-    
-    function onWord(){
+
+    function onWord() {
         onWordLogged(wordInputEl.value);
-        
+
     }
 
 
@@ -55,8 +74,8 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         onLeaveGameClicked();
     }
 
-    function onQuitGameListener(listener){
-        quitGameClicked=listener;
+    function onQuitGameListener(listener) {
+        quitGameClicked = listener;
     }
 
     // function setHideShowListener(listener){
@@ -74,7 +93,7 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
     function setOnFoldListener(listener) {
         onFoldClicked = listener;
     }
-    
+
     function setOnWordListener(listener) {
         onWordLogged = listener;
     }
@@ -84,8 +103,8 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
 
     }
 
-    that.onQuitGame=onQuitGame;
-    that.onQuitGameListener=onQuitGameListener;
+    that.onQuitGame = onQuitGame;
+    that.onQuitGameListener = onQuitGameListener;
     // that.hideShowHand=hideShowHand;
     that.setGameStartedListener = setGameStartedListener;
     // that.setHideShowListener=setHideShowListener;

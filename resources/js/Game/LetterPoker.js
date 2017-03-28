@@ -6,7 +6,7 @@ LetterPoker = (function () {
     var sock = io();
     sock.on('id', onIdReceived);
     sock.on('updatePot', onPotUpdate);
-    sock.on('plJoined',onPlJoined);
+    sock.on('plJoined', onPlJoined);
     sock.on('start', startNewGame);
     sock.on('preFlop', preFlop);
     sock.on('flop', flop);
@@ -43,8 +43,8 @@ LetterPoker = (function () {
         room = roomId;
         console.log("connected, your position: " + pos)
     }
-    
-    function onPlJoined(sumPlayers){
+
+    function onPlJoined(sumPlayers) {
         gameMenu.onPlJoined(sumPlayers);
     }
 
@@ -52,10 +52,10 @@ LetterPoker = (function () {
         view.onHand(hand[0], hand[1], hand[2])
         console.log(pos + " got hand: " + hand[0])
     }
-    
-    function showHands(hands){
+
+    function showHands(hands) {
         view.displayHands(hands, document.getElementsByClassName("seatouter"))
-        
+
     }
 
     function preFlop(hand) {
@@ -90,7 +90,6 @@ LetterPoker = (function () {
          console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
          return;
          }*/
-        console.log("that was the player on turn: " + pos);
 
         /*local: */
         //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
@@ -99,7 +98,7 @@ LetterPoker = (function () {
 
     function onRaiseClicked() {
         var raiseAmount = document.getElementById("raiseInput").value;
-        document.getElementById("raiseInput").value = "";
+        document.getElementById("raiseInput").value = 10;
         if (raiseAmount > 0) {
             sock.emit('raise', raiseAmount, room);
         } else {
@@ -124,7 +123,7 @@ LetterPoker = (function () {
             m = "0" + m;
         }
         //var s = date.getSeconds();
-        view.updateActionAlert(document.getElementById("protokollInput"), h + ":" + m + " " + " - " + message);
+        view.updateActionAlert(document.getElementById("logInput"), h + ":" + m + " " + " - " + message);
     }
 
     function onChangedPlayer(currentPlayer) {
@@ -133,10 +132,7 @@ LetterPoker = (function () {
 
     }
 
-    // function onHideShowHand() {
-    //     view.hideShowHand();
-    // }
-
+  
     function setupNewGameRound(hand, dealerIndex) {
         sock.emit('handRequest', pos, room);
         view.onHand(hand[0], hand[1], hand[2]);
@@ -210,7 +206,7 @@ LetterPoker = (function () {
     function init() {
 
         gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
-            document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), /*document.getElementById("hideShowHand"),*/
+            document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("decrease"), document.getElementById("raiseInput"), document.getElementById("increase"),
             document.getElementById("quitGame"));
 
         gameController.init();

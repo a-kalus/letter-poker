@@ -252,7 +252,11 @@
 
         <div class="playerControl">
             <div id="raiseFormular" class="modal fade bs-example-modal" tabindex="-1" role="dialog"></div>
-            <input type="text" id="raiseInput" maxlength="4" />
+            
+            <button type="button" id="decrease" class="btn btn-info btn-lg"><span class="glyphicon glyphicon-triangle-left"></span> </button>
+            <input type="text" id="raiseInput" value ="10" maxlength="4" />
+            <button type="button" id="increase" class="btn btn-info btn-lg"><span class="glyphicon glyphicon-triangle-right"></span> </button>
+
             <div class="btn-group" role="group" aria-label="..." id="button-group">
                 <button type="button" class="btn btn-success btn-lg disabled no-click" id="raiseButton" data-toggle="collapse" href="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                     Raise!
@@ -266,9 +270,9 @@
             </div>
             <input type="text" class="word-input" id="wordInput" maxlength="7" style="text-transform:uppercase" />
             <button type="button" class="btn btn-primary btn-lg disabled no-click" id="logWordButton">Log word!</button>
-            <div id="protokoll">
-                <strong id ="logHeader">Log</strong>
-                <div id="protokollInput">
+            <div id="log">
+                <strong id="logHeader">Log</strong>
+                <div id="logInput">
                 </div>
             </div>
         </div>

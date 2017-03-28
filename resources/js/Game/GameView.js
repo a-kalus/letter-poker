@@ -154,9 +154,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
             checkButton.className = "btn btn-primary btn-lg";
             foldButton.className = "btn btn-danger btn-lg";
         } else {
-            //raiseButton.className = "btn btn-success btn-lg disabled no-click";
+            raiseButton.className = "btn btn-success btn-lg disabled no-click";
             //checkButton.className += "btn btn-primary btn-lg disabled no-click";
-            //foldButton.className += "btn btn-danger btn-lg disabled no-click";
+            foldButton.className += "btn btn-danger btn-lg disabled no-click";
         }
         for (var i = 0; i < playerView.length; i++) {
             if (playerView["seat" + i].id === "seat" + playerId) {

@@ -47,8 +47,8 @@
                     <form class="form-inline">
                         <div class="form-group" id="formGroupName">
                             <label>
-                                <h4>Name</h4></label>
-                            <input type="Name" class="form-control" id="hostName">
+                                <h4>Your Name</h4></label>
+                            <input type="Name" class="form-control" maxlength="10" id="hostName">
                         </div>
                     </form>
                     <div class="form-group" id="formGroupLanguage">
@@ -86,9 +86,9 @@
                         <div class="form-group">
                             <label>
                                 <h4>Name</h4></label>
-                            <input type="Name" class="form-control" id="joinGameName">
+                            <input type="Name" class="form-control" maxlength="10" id="joinGameName">
                             <button type="button" id="joinThisGameButton" data-dismiss="modal" class="btn btn-success" data-toggle="modal" data-target="#joinGameFormular">
-                                Join Room
+                                Join a game
                             </button>
                         </div>
                     </form>
@@ -110,7 +110,7 @@
                         <div><strong>Language</strong></div>
                         <div><strong>Hostname</strong></div>
                     </div>
-                    <div class="lobbyEntry">
+                    <div class="lobbyEntry"data-dismiss="modal">
                     </div>
                 </div>
             </div>

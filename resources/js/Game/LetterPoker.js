@@ -185,8 +185,6 @@ LetterPoker = (function () {
     }
 
     function onJoinGameClicked() {
-        // sock.emit('joined',0);
-        // view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         sock.emit('requestHosts');
     }
 
@@ -194,6 +192,7 @@ LetterPoker = (function () {
         var name = document.getElementById("joinGameName").value;
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         sock.emit('joined', room, name);
+        alert("Please wait for the host to start the game. This can take a couple of minutes.");
     }
 
     function init() {

@@ -327,15 +327,21 @@ GameModel = function (dataProvider, language, chips, modelId) {
             return;
         }
         adjustFinalPlayer();
+        
+        var oldRaise = raisedBlind;
 
         raisedBlind = raisedBlind + parseInt(input);
+        
+        if (players[currentPlayerIndex].getChipStack()<(blind+raisedBlind-players[currentPlayerIndex].getAmountBetted())){
+            raisedBlind=players[currentPlayerIndex].getChipStack()-blind+players[currentPlayerIndex].getAmountBetted();
+        }
         //TODO: dealchips statt unteren 2 zeilen
         pot = pot + blind + raisedBlind - players[currentPlayerIndex].getAmountBetted();
         players[currentPlayerIndex].changeChipStack(-(blind + raisedBlind) + players[currentPlayerIndex].getAmountBetted());
 
         console.log("Player " + currentPlayerIndex + " raises by " +
             parseInt(input) + " . Pot: " + pot);
-        sendMessage(modelId, players[currentPlayerIndex].getName() + STR_RAISE + parseInt(input) + "$.");
+        sendMessage(modelId, players[currentPlayerIndex].getName() + STR_RAISE + parseInt(raisedBlind-oldRaise) + "$.");
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         nextPlayer(players.length);
         skipAllInPlayers();

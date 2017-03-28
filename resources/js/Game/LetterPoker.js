@@ -96,15 +96,8 @@ LetterPoker = (function () {
 
     }
 
-    function onRaiseClicked() {
-        var raiseAmount = document.getElementById("raiseInput").value;
-        document.getElementById("raiseInput").value = 10;
-        if (raiseAmount > 0) {
-            sock.emit('raise', raiseAmount, room);
-        } else {
-            //document.getElementById("noRaise").style.visibility = "visible";
-        }
-        //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
+    function onRaiseClicked(raiseAmount) {
+        sock.emit('raise', raiseAmount, room);
     }
 
     function onFoldClicked() {
@@ -132,7 +125,7 @@ LetterPoker = (function () {
 
     }
 
-  
+
     function setupNewGameRound(hand, dealerIndex) {
         sock.emit('handRequest', pos, room);
         view.onHand(hand[0], hand[1], hand[2]);

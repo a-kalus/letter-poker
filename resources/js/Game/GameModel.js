@@ -44,8 +44,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         blind = standardBlind,
         raisedBlind = 0,
         allPlayersAllin = false,
-        raiseDisabled = false,
-
+       
         onPreFlopped,
         onFlopped,
         onTurned,
@@ -56,8 +55,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onPlayerLeft,
         onChipstackUpdated,
         onNewGameRound,
-        showTiles,
-        disableRaise;
+        showTiles;
 
     if (language == "de") {
         letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ",
@@ -113,15 +111,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
             var p = new Player(nameList[i], CHIPS_PER_PLAYER);
             p.setHand(drawLetter(), drawLetter());
             players.push(p);
-
         }
-        //setRandom?
         currentPlayerIndex = Math.floor((Math.random() * numberOfPlayers));
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex, 0);
-        console.log("DEALER: " + dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
-
-
     }
 
     function getDealerIndex() {
@@ -220,7 +213,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
      */
 
     function nextPlayer(playersIn) {
-        console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack());
         if (currentPlayerIndex < players.length - 1) {
 
             currentPlayerIndex++;
@@ -232,7 +224,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
         if (players[currentPlayerIndex].getIfOut() == true) {
 
             if (playersIn != 0) {
-                console.log("Player " + currentPlayerIndex + " must be skipped!")
                 nextPlayer(playersIn - 1);
             } else {
                 console.log("No player is in!")
@@ -247,14 +238,11 @@ GameModel = function (dataProvider, language, chips, modelId) {
             return;
         }
         if (bettingRound <= 1) {
-            //players[currentPlayerIndex].changeChipStack(-blind);
-            //pot = pot + blind;;
             dealChips(blind, 0);
         }
 
         players[currentPlayerIndex].setOut();
         sendMessage(modelId, players[currentPlayerIndex].getName() + STR_FOLD);
-        console.log("Player " + currentPlayerIndex + " is out!")
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         onPlayerLeft(modelId, currentPlayerIndex);
 
@@ -263,7 +251,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
         } else {
 
             if (players[currentPlayerIndex].getIflastPlayerToMove()) {
-                console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
                 adjustFinalPlayer();
                 nextBettingRound();
             } else {
@@ -279,12 +266,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
             return;
         }
 
-
         dealChips(blind + raisedBlind, players[currentPlayerIndex].getAmountBetted());
 
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
-        console.log("Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind) + " . Pot: " + pot);
-
+       
         if (raisedBlind > 0) {
             sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CALL + parseInt(blind + raisedBlind));
         } else {
@@ -293,12 +278,12 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
 
         if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
-            console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
+          
             nextBettingRound();
         } else {
             nextPlayer(players.length);
             skipAllInPlayers();
-            console.log("Player " + currentPlayerIndex + " is on turn");
+            
         }
 
     }
@@ -312,8 +297,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
             pot = pot + plChips;
             players[currentPlayerIndex].changeChipStack(-plChips);
             sendMessage(modelId, "All In.")
-                //players[currentPlayerIndex].forceAllIn();
-                //console.log("Player " + currentPlayerIndex + " forcedallin is " + players[currentPlayerIndex].getForcedAllIn())
         } else {
             pot = pot + toPay;
             players[currentPlayerIndex].changeChipStack(-toPay);
@@ -334,19 +317,17 @@ GameModel = function (dataProvider, language, chips, modelId) {
         
         if (players[currentPlayerIndex].getChipStack()<(blind+raisedBlind-players[currentPlayerIndex].getAmountBetted())){
             raisedBlind=players[currentPlayerIndex].getChipStack()-blind+players[currentPlayerIndex].getAmountBetted();
+            
         }
         //TODO: dealchips statt unteren 2 zeilen
         pot = pot + blind + raisedBlind - players[currentPlayerIndex].getAmountBetted();
         players[currentPlayerIndex].changeChipStack(-(blind + raisedBlind) + players[currentPlayerIndex].getAmountBetted());
 
-        console.log("Player " + currentPlayerIndex + " raises by " +
-            parseInt(input) + " . Pot: " + pot);
         sendMessage(modelId, players[currentPlayerIndex].getName() + STR_RAISE + parseInt(raisedBlind-oldRaise) + "$.");
+        
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         nextPlayer(players.length);
         skipAllInPlayers();
-        console.log("Player " + currentPlayerIndex + " is on turn");
-
     }
 
 
@@ -527,7 +508,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
             //sidePot = 0,
             blind = standardBlind,
             raisedBlind = 0,
-            raiseDisabled = false,
             allPlayersAllin = false;
 
         var playersLeft = [];
@@ -664,7 +644,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function nextBettingRound() {
         bettingRound++;
         raisedBlind = 0;
-        raiseDisabled = false;
         currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
         skipAllInPlayers();
         adjustFinalPlayer();
@@ -788,10 +767,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onNewGameRound = listener;
     }
 
-    function setOnAllinListener(listener) {
-        disableRaise = listener;
-    }
-
     function setShowTilesListener(listener) {
         showTiles = listener;
     }
@@ -810,7 +785,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
     that.getModelId = getModelId;
 
     that.setShowTilesListener = setShowTilesListener;
-    that.setOnAllinListener = setOnAllinListener;
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;
     that.setOnTurnListener = setOnTurnListener;

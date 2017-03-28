@@ -24,7 +24,6 @@ io.on('connection', function (socket) {
     socket.on('hosted', function (lang, name) {
         var hostId = games.length;
         var roomName = "room" + hostId;
-        //startNewGame(1000, lang, gamesStarted);
         initModel(1000, lang);
         socket.emit('id', 0, hostId, name);
         socket.join(roomName);
@@ -81,7 +80,6 @@ io.on('connection', function (socket) {
     });
 
     socket.on('handRequest', function (pos, room) {
-        console.log(">room: " + room + " gameslength: " + games.length)
         var hand = [games[room].players[pos].getHand(),
       games[room].getScoreForChar(games[room].players[pos].getHand()[0]), games[room].getScoreForChar(games[room].players[pos].getHand()[1])];
         socket.emit('receiveHand', hand);
@@ -105,9 +103,6 @@ io.on('connection', function (socket) {
     socket.on('wordInput', function (input, pos, room) {
         games[room].onWordInput(input, pos);
     });
-
-
-
 
 });
 
@@ -180,39 +175,6 @@ function sendMessage(roomId, message) {
     io.to('room' + roomId).emit('msg', message);
 }
 
-function disableRaise(roomId) {
-    io.to('room' + roomId).emit('disRaise');
-}
-
-function startNewGame(numberOfPlayers, chipsPerPlayer, language, gameId) {
-    //view.initPlayers(document.getElementsByClassName("seat"), numberOfPlayers, chipsPerPlayer);
-    /*var model = new GameModel(DataProvider, language, chipsPerPlayer, gameId);
-
-
-
-    model.setOnPreFlopListener(preFlop);
-    model.setOnFlopListener(flop);
-    model.setOnTurnListener(turn);
-    model.setOnRiverListener(river);
-    model.setOnShowdownListener(showdown);
-    model.setCurrentPlayerListener(onChangedPlayer);
-    model.setOnPlayerLeftListener(onPlayerLeft);
-    model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
-    model.setOnNewGameRoundListener(setupNewGameRound);
-    model.setOnAllinListener(disableRaise);
-   
-
-    model.setMessageListener(sendMessage);*/
-
-    model.startGame(numberOfPlayers, chipsPerPlayer);
-
-    //games.push(model);
-
-    io.to('room' + gameId).emit('start', numberOfPlayers, chipsPerPlayer, model.getModelId(), model.getDealerIndex());
-    console.log("started game of " + numberOfPlayers);
-    //gamesStarted++;
-
-}
 
 function initModel(chipsPerPlayer, language) {
 
@@ -229,7 +191,6 @@ function initModel(chipsPerPlayer, language) {
     model.setOnPlayerLeftListener(onPlayerLeft);
     model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
     model.setOnNewGameRoundListener(setupNewGameRound);
-    model.setOnAllinListener(disableRaise);
     model.setMessageListener(sendMessage);
     games.push(model);
 

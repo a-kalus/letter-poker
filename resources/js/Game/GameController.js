@@ -25,20 +25,26 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         decreaseInpEl.addEventListener("click", onInputDown);
         increaseInpEl.addEventListener("click", onInputUp);
     }
+    
+    function disableTurnButtons(){
+        raiseEl.className = "btn btn-success btn-lg disabled no-click";
+        checkEl.className += "btn btn-primary btn-lg disabled no-click";
+        foldEl.className += "btn btn-danger btn-lg disabled no-click";
+    }
 
     function onQuitGame() {
         quitGameClicked();
     }
 
     function onInputUp() {
-        var val =  parseInt(raiseInputEl.value);
+        var val = parseInt(raiseInputEl.value);
         if (Number.isInteger(val)) {
             raiseInputEl.value = val + 10;
         }
     }
 
     function onInputDown() {
-        var val =  parseInt(raiseInputEl.value);
+        var val = parseInt(raiseInputEl.value);
         if (Number.isInteger(val)) {
             if ((val - 10) >= 5) {
                 raiseInputEl.value = val - 10;
@@ -46,22 +52,24 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         }
     }
 
-
-
     function onRaise() {
-        onRaiseClicked();
+        var raiseAmount = raiseInputEl.value;
+        raiseInputEl.value = 10;
+        if (raiseAmount > 0) {
+            onRaiseClicked(raiseAmount);
+            disableTurnButtons();
+        }
+
     }
 
     function onCheck() {
         onCheckClicked();
+        disableTurnButtons();
     }
-
-    // function hideShowHand(){
-    //     onHideShowHand();
-    // }
 
     function onFold() {
         onFoldClicked();
+        disableTurnButtons();
     }
 
     function onWord() {

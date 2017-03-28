@@ -154,9 +154,9 @@ LetterPoker.GameView = function (communityStackView, handView) {
             checkButton.className = "btn btn-primary btn-lg";
             foldButton.className = "btn btn-danger btn-lg";
         } else {
-            raiseButton.className = "btn btn-success btn-lg disabled no-click";
-            checkButton.className += "btn btn-primary btn-lg disabled no-click";
-            foldButton.className += "btn btn-danger btn-lg disabled no-click";
+            //raiseButton.className = "btn btn-success btn-lg disabled no-click";
+            //checkButton.className += "btn btn-primary btn-lg disabled no-click";
+            //foldButton.className += "btn btn-danger btn-lg disabled no-click";
         }
         for (var i = 0; i < playerView.length; i++) {
             if (playerView["seat" + i].id === "seat" + playerId) {
@@ -194,17 +194,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
         }
     }
 
-    function changeHandToCurrentPlayer() {
-
-    }
-
-    // function hideShowHand(){
-    //     console.log("show/hide hand"+handView[0].style.background )
-    //   if(handView[0].style.background === "black"){ handView[0].style.background ="var(--scrabble-tile)";
-    //     handView[1].style.background ="var(--scrabble-tile)";}
-    //   else{ handView[0].style.background ="black";
-    //     handView[1].style.background ="black";}
-    // }
 
     that.hidePlayerNames = hidePlayerNames;
     that.changeScreen = changeScreen;
@@ -213,7 +202,6 @@ LetterPoker.GameView = function (communityStackView, handView) {
     that.resetGameView = resetGameView;
     that.updatePlayerStack = updatePlayerStack;
     // that.hideShowHand=hideShowHand;
-    that.changeHandToCurrentPlayer = changeHandToCurrentPlayer;
     that.updatePlayerOut = updatePlayerOut;
     that.updateCurrentPlayer = updateCurrentPlayer;
     that.updateActionAlert = updateActionAlert;

@@ -155,7 +155,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
             foldButton.className = "btn btn-danger btn-lg";
         } else {
             raiseButton.className = "btn btn-success btn-lg disabled no-click";
-            //checkButton.className += "btn btn-primary btn-lg disabled no-click";
+            checkButton.className += "btn btn-primary btn-lg disabled no-click";
             foldButton.className += "btn btn-danger btn-lg disabled no-click";
         }
         for (var i = 0; i < playerView.length; i++) {

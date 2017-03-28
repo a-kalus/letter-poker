@@ -27,9 +27,9 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
     }
     
     function disableTurnButtons(){
-        raiseEl.className = "btn btn-success btn-lg disabled no-click";
-        checkEl.className += "btn btn-primary btn-lg disabled no-click";
-        foldEl.className += "btn btn-danger btn-lg disabled no-click";
+       // raiseEl.className = "btn btn-success btn-lg disabled no-click";
+        //checkEl.className += "btn btn-primary btn-lg disabled no-click";
+        //foldEl.className += "btn btn-danger btn-lg disabled no-click";
     }
 
     function onQuitGame() {
@@ -57,19 +57,19 @@ LetterPoker.GameController = function (leaveGameEl, raiseEl, checkEl, foldEl, lo
         raiseInputEl.value = 10;
         if (raiseAmount > 0) {
             onRaiseClicked(raiseAmount);
-            disableTurnButtons();
+            //disableTurnButtons();
         }
 
     }
 
     function onCheck() {
         onCheckClicked();
-        disableTurnButtons();
+        //disableTurnButtons();
     }
 
     function onFold() {
         onFoldClicked();
-        disableTurnButtons();
+        //disableTurnButtons();
     }
 
     function onWord() {

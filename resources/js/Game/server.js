@@ -85,18 +85,18 @@ io.on('connection', function (socket) {
         socket.emit('receiveHand', hand);
     });
 
-    socket.on('check', function (room) {
-        games[room].onCheck();
+    socket.on('check', function (room, pos) {
+        games[room].onCheck(pos);
         io.to("room" + room).emit('updatePot', games[room].getPot());
     });
 
-    socket.on('raise', function (raiseAmount, room) {
-        games[room].onRaise(raiseAmount);
+    socket.on('raise', function (raiseAmount, room, pos) {
+        games[room].onRaise(raiseAmount, pos);
         io.to("room" + room).emit('updatePot', games[room].getPot());
     });
 
-    socket.on('fold', function (room) {
-        games[room].onFold();
+    socket.on('fold', function (room, pos) {
+        games[room].onFold(pos);
         io.to("room" + room).emit('updatePot', games[room].getPot());
     });
 
@@ -132,9 +132,9 @@ function river(model) {
     io.to('room' + model.getModelId()).emit('river', model.getCommunity(), model.getScoreForChar(model.getCommunity()[4]))
 }
 
-function showdown(model) {
+function showdown(modelId, bettingPls) {
     console.log("showdown...");
-    io.to('room' + model.getModelId()).emit('showdown');
+    io.to('room' + modelId).emit('showdown', bettingPls);
 }
 
 function showTiles(modelId, hands) {

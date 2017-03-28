@@ -148,7 +148,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function showdown() {
-        onShowdown(that);
+        onShowdown(modelId, getBettingPlayerIndexes());
         sendMessage(modelId, "Showdown! " + STR_LOG_HINT);
     }
 
@@ -233,7 +233,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
 
-    function onFold() {
+    function onFold(pos) {
+        if (pos!=currentPlayerIndex){return;}
         if (bettingRound > 4) {
             return;
         }
@@ -261,7 +262,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
         }
     }
 
-    function onCheck() {
+    function onCheck(pos) {
+        if (pos!=currentPlayerIndex){return;}
         if (bettingRound > 4) {
             return;
         }
@@ -305,7 +307,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
 
 
-    function onRaise(input) {
+    function onRaise(input, pos) {
+        if (pos!=currentPlayerIndex){return;}
         if (bettingRound > 4) {
             return;
         }

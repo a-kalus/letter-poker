@@ -76,8 +76,12 @@ LetterPoker = (function () {
         view.onRiver(community, score);
     }
 
-    function showdown() {
-        view.enableWordInput(document.getElementById("logWordButton"));
+    function showdown(bettingPls) {
+        for (var i = 0; i < bettingPls.length; i++) {
+            if (bettingPls[i] == pos) {
+                view.enableWordInput(document.getElementById("logWordButton"));
+            }
+        }
     }
 
     function showLobby(hosts) {
@@ -85,7 +89,7 @@ LetterPoker = (function () {
     }
 
     function onCheckClicked() {
-        sock.emit('check', room);
+        sock.emit('check', room, pos);
         /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
          console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
          return;
@@ -97,11 +101,11 @@ LetterPoker = (function () {
     }
 
     function onRaiseClicked(raiseAmount) {
-        sock.emit('raise', raiseAmount, room);
+        sock.emit('raise', raiseAmount, room, pos);
     }
 
     function onFoldClicked() {
-        sock.emit('fold', room);
+        sock.emit('fold', room, pos);
 
     }
 

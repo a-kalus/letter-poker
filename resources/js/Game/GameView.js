@@ -150,12 +150,12 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
 
     function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton) {
         if (playerId === pos) {
-            startTurnTimer();
+            //startTurnTimer(timeUp);
             raiseButton.className = "btn btn-success btn-lg";
             checkButton.className = "btn btn-primary btn-lg";
             foldButton.className = "btn btn-danger btn-lg";
         } else {
-            clearTimer();
+            //clearTimer();
             raiseButton.className = "btn btn-success btn-lg disabled no-click";
             checkButton.className += "btn btn-primary btn-lg disabled no-click";
             foldButton.className += "btn btn-danger btn-lg disabled no-click";
@@ -169,10 +169,10 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
         }
     }
 
-    function startTurnTimer() {
+    function startTurnTimer(callback) {
         if (myTimer!=0){return;}
         timeEl.style.visibility = "visible"
-        var time = 10;
+        var time = 20;
             myTimer = setInterval(countDown, 1000);
 
         function countDown() {
@@ -184,16 +184,17 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
             time--;
             if (time < 0) {
                 clearTimer();
-                onTimeUp();
+                //onTimeUp();
+                callback();
                 
             }
         }
     }
-
-    function timeUp() {
+/*
+   function timeUp() {
         onTimeUp();
     }
-
+*/
     function clearTimer() {
         if (myTimer != 0) {
             console.log("clear" +myTimer)
@@ -231,10 +232,6 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
         }
     }
 
-    function setTimeUpListener(listener) {
-        onTimeUp = listener;
-
-    }
 
     that.hidePlayerNames = hidePlayerNames;
     that.changeScreen = changeScreen;
@@ -242,7 +239,6 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     that.enableWordInput = enableWordInput;
     that.resetGameView = resetGameView;
     that.updatePlayerStack = updatePlayerStack;
-    // that.hideShowHand=hideShowHand;
     that.updatePlayerOut = updatePlayerOut;
     that.updateCurrentPlayer = updateCurrentPlayer;
     that.updateActionAlert = updateActionAlert;
@@ -250,10 +246,10 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     that.updatePot = updatePot;
     that.clearTimer = clearTimer;
     that.displayHands = displayHands;
+    that.startTurnTimer = startTurnTimer;
     that.onHand = onHand;
     that.onRiver = onRiver;
     that.onFlop = onFlop;
     that.onTurn = onTurn;
-    that.setTimeUpListener = setTimeUpListener;
     return that;
 };

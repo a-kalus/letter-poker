@@ -149,8 +149,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function showdown() {
-        onShowdown(modelId, getBettingPlayerIndexes());
         onChangedPlayer(that, -1);
+        onShowdown(modelId, getBettingPlayerIndexes());
         sendMessage(modelId, "Showdown! " + STR_LOG_HINT);
     }
 
@@ -399,6 +399,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         if (bettingRound != 5) {
             return;
         }
+        if (input==undefined||input.length<=1){input="(invalid input)"}
 
         sendMessage(modelId, players[id].getName() + STR_LOGGED);
         players[id].setWord(input.toUpperCase());

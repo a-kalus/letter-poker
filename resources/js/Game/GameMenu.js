@@ -30,7 +30,7 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
   }
 
   function onPlJoined(sumPlayers) {
-    if (joinedHintEl === null) {
+    if (joinedHintEl === undefined) {
       return;
     }
     joinedHintEl.innerHTML = "<div> <strong>Players: </strong>You and " + parseInt(sumPlayers - 1) + " other players are in this room." + "</div>";

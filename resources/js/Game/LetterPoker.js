@@ -92,15 +92,17 @@ LetterPoker = (function () {
 
         /*local: */
         //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
-
+      view.clearTimer();
   }
 
   function onRaiseClicked(raiseAmount) {
     sock.emit("raise", raiseAmount, room, pos);
+      view.clearTimer();
   }
 
   function onFoldClicked() {
     sock.emit("fold", room, pos);
+      view.clearTimer();
 
   }
 
@@ -194,6 +196,10 @@ LetterPoker = (function () {
     sock.emit("joined", room, name);
     alert("Please wait for the host to start the game. This can take a couple of minutes.");
   }
+    
+    function onTimeUp(){
+        onFoldClicked();
+    }
 
   function init() {
 
@@ -205,6 +211,7 @@ LetterPoker = (function () {
         //gameController.setGameStartedListener(onGameStarted);
 
     view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+      view.setTimeUpListener(onTimeUp);
 
     gameMenu = new LetterPoker.GameMenu(document.getElementById("createNewGameButton"), document.getElementById("openGameLobby"), document.getElementById("startGame"));
     gameMenu.init();

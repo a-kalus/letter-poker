@@ -103,6 +103,8 @@ io.on("connection", function (socket) {
     });
 
     socket.on("quit", function (pos, room) {
+        //TODO: games[room] muss existieren
+        if(games[room]===undefined){return;}
         if ((pos >= 0) && (room >= 0)) {
             games[room].onGameLeft(pos);
         }

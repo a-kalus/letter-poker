@@ -645,12 +645,18 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function onGameLeft(pos) {
         players[pos].changeChipStack(-players[pos].getChipStack());
-        if (currentPlayerIndex == pos) {
-            onFold(pos);
+        if (bettingRound == 5) {
+            players[pos].setWord(" (left the game)");
+            players[pos].setScore(0);
+            onWordEvaluated(pos);
         } else {
-            players[pos].setOut();
-            onChipstackUpdated(modelId, pos, players[pos].getChipStack());
+            if (currentPlayerIndex == pos) {
+                onFold(pos);
+            } else {
+                players[pos].setOut();
+            }
         }
+         onChipstackUpdated(modelId, pos, players[pos].getChipStack());
         sendMessage(modelId, players[pos].getName() + STR_QUIT);
         if (getBettingPlayerIndexes().length == 1) {
             onUncalledHands();

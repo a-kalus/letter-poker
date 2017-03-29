@@ -360,6 +360,7 @@ h1 {
 }
 
 #timer {
+    visibility: hidden;
     width: 300px;
     border-radius: 60px;
     margin-left: auto;

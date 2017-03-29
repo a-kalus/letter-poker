@@ -210,7 +210,7 @@ LetterPoker = (function () {
     gameController.init();
         //gameController.setGameStartedListener(onGameStarted);
 
-    view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
+    view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"),document.getElementById("timer"));
       view.setTimeUpListener(onTimeUp);
 
     gameMenu = new LetterPoker.GameMenu(document.getElementById("createNewGameButton"), document.getElementById("openGameLobby"), document.getElementById("startGame"));

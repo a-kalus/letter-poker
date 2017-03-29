@@ -1,7 +1,7 @@
 /* eslint-env browser */
 /* global LetterPoker */
 
-LetterPoker.GameView = function (communityStackView, handView) {
+LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     "use strict";
     var that = {},
         onTimeUp,
@@ -155,7 +155,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
             checkButton.className = "btn btn-primary btn-lg";
             foldButton.className = "btn btn-danger btn-lg";
         } else {
-            //clearTimer();
+            clearTimer();
             raiseButton.className = "btn btn-success btn-lg disabled no-click";
             checkButton.className += "btn btn-primary btn-lg disabled no-click";
             foldButton.className += "btn btn-danger btn-lg disabled no-click";
@@ -171,8 +171,8 @@ LetterPoker.GameView = function (communityStackView, handView) {
 
     function startTurnTimer() {
         if (myTimer!=0){return;}
-        var time = 45,
-            timeEl = document.getElementById("timer");
+        timeEl.style.visibility = "visible"
+        var time = 45;
             myTimer = setInterval(countDown, 1000);
 
         function countDown() {
@@ -200,6 +200,7 @@ LetterPoker.GameView = function (communityStackView, handView) {
             clearInterval(myTimer);
             myTimer = 0;
         }
+        timeEl.style.visibility = "hidden"
     }
 
 

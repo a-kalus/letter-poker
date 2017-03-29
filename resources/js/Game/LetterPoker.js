@@ -173,6 +173,7 @@ LetterPoker = (function () {
     view.initPlayers(document.getElementsByClassName("seatouter"), players, chips, dealerIndex);
     onChangedPlayer(currentIndex);
     sock.emit("handRequest", pos, room);
+      window.addEventListener("unload", quitGameClicked);
   }
 
   function quitGameClicked() {
@@ -218,7 +219,7 @@ LetterPoker = (function () {
     gameController.setOnFoldListener(onFoldClicked);
     gameController.setOnWordListener(onWordLogged);
       
-    window.addEventListener("unload", quitGameClicked);
+    
         // gameController.setOnLeaveGameListener(onLeaveGameClicked);
         // gameController.setHideShowListener(onHideShowHand);
         //if local: startNewGame(5, 1000, 'de');

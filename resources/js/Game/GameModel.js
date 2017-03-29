@@ -150,6 +150,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function showdown() {
         onShowdown(modelId, getBettingPlayerIndexes());
+        onChangedPlayer(that, -1);
         sendMessage(modelId, "Showdown! " + STR_LOG_HINT);
     }
 
@@ -247,6 +248,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         }
 
         players[currentPlayerIndex].setOut();
+        
         sendMessage(modelId, players[currentPlayerIndex].getName() + STR_FOLD);
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         onPlayerLeft(modelId, currentPlayerIndex);
@@ -259,9 +261,12 @@ GameModel = function (dataProvider, language, chips, modelId) {
                 adjustFinalPlayer();
                 nextBettingRound();
             } else {
-                nextPlayer(players.length);
-                skipAllInPlayers();
-                console.log("Player " + currentPlayerIndex + " is on turn");
+                if (getBettingPlayerIndexes().length == 1) {
+                    onUncalledHands();
+                } else {
+                    nextPlayer(players.length);
+                    skipAllInPlayers();
+                }
             }
         }
     }
@@ -656,7 +661,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
                 players[pos].setOut();
             }
         }
-         onChipstackUpdated(modelId, pos, players[pos].getChipStack());
+        onChipstackUpdated(modelId, pos, players[pos].getChipStack());
         sendMessage(modelId, players[pos].getName() + STR_QUIT);
         if (getBettingPlayerIndexes().length == 1) {
             onUncalledHands();
@@ -666,10 +671,12 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function nextBettingRound() {
         bettingRound++;
         raisedBlind = 0;
-        currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
-        skipAllInPlayers();
-        adjustFinalPlayer();
-        onChangedPlayer(that, currentPlayerIndex);
+        if (bettingRound < 5) {
+            currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
+            skipAllInPlayers();
+            adjustFinalPlayer();
+            onChangedPlayer(that, currentPlayerIndex);
+        }
 
         for (var i = 0; i < players.length; i++) {
             players[i].onNextBettingRound();

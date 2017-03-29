@@ -172,7 +172,7 @@ function setupNewGameRound(model) {
 
         io.to("room" + model.getModelId()).emit("newGameRound", hand, model.getDealerIndex());
 
-    }, 4000);
+    }, 3000);
 
 }
 

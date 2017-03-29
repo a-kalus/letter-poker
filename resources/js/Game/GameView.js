@@ -172,7 +172,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     function startTurnTimer() {
         if (myTimer!=0){return;}
         timeEl.style.visibility = "visible"
-        var time = 45;
+        var time = 10;
             myTimer = setInterval(countDown, 1000);
 
         function countDown() {

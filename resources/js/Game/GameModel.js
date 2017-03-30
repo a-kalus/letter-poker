@@ -332,8 +332,9 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         if (players[currentPlayerIndex].getChipStack() < (blind + raisedBlind - players[currentPlayerIndex].getAmountBetted())) {
             raisedBlind = players[currentPlayerIndex].getChipStack() - blind + players[currentPlayerIndex].getAmountBetted();
-
         }
+        
+        if((raisedBlind-oldRaise)===0){onCheck(pos);return;}
         //TODO: dealchips statt unteren 2 zeilen
         pot = pot + blind + raisedBlind - players[currentPlayerIndex].getAmountBetted();
         players[currentPlayerIndex].changeChipStack(-(blind + raisedBlind) + players[currentPlayerIndex].getAmountBetted());

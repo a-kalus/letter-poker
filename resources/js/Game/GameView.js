@@ -184,17 +184,12 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
             time--;
             if (time < 0) {
                 clearTimer();
-                //onTimeUp();
                 callback();
                 
             }
         }
     }
-/*
-   function timeUp() {
-        onTimeUp();
-    }
-*/
+
     function clearTimer() {
         if (myTimer != 0) {
             console.log("clear" +myTimer)
@@ -203,7 +198,21 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
         }
         timeEl.style.visibility = "hidden"
     }
-
+    
+    function alertGameWon(){
+        timeEl.innerHTML="<span class='glyphicon glyphicon-star-empty'></span> You Win <span class='glyphicon glyphicon-star-empty'></span>";
+        timeEl.className="alert alert-warning";
+        timeEl.style.visibility="visible";  
+    }
+    
+    function alertGameLost(){
+        console.log("looooooser");
+        var alertEl=timeEl.cloneNode(false);
+        timeEl.innerHTML="You loose...";
+        timeEl.className="alert alert-danger";
+        timeEl.style.visibility="visible";  
+        timeEl=alertEl;
+    }
 
     function changeScreen(menuScreen, gameScreen, quitGameButton) {
         if (menuScreen.style.visibility === "hidden") {
@@ -232,7 +241,8 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
         }
     }
 
-
+    that.alertGameWon = alertGameWon;
+    that.alertGameLost = alertGameLost;
     that.hidePlayerNames = hidePlayerNames;
     that.changeScreen = changeScreen;
     that.disableWordInput = disableWordInput;

@@ -24,9 +24,11 @@ GameModel = function (dataProvider, language, chips, modelId) {
         STR_SIDEPOT_TO = " goes to: ",
         STR_UNCALLED_HANDS = "Uncalled Hands! Pot goes to: ",
         STR_CONGRATS = "Congratulations ",
-        STR_GAME_OVER = "! You have won the game!",
+        STR_GAME_WON = "! You have won the game!",
         STR_LOG_HINT = "(Please enter your word).",
         STR_QUIT = " has left the game.",
+        WIN_CODE =true,
+        LOOSE_CODE=false,
 
         CHIPS_PER_PLAYER = chips,
         Player = require("./Player.js"),
@@ -51,6 +53,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onRivered,
         onShowdown,
         sendMessage,
+        sendGameOverAlert,
         onChangedPlayer,
         onPlayerLeft,
         onChipstackUpdated,
@@ -78,7 +81,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
             STR_SIDEPOT_TO = " geht an: ",
             STR_UNCALLED_HANDS = "Uncalled Hands! " + STR_POT_TO,
             STR_CONGRATS = "Herzlichen Glückwunsch ",
-            STR_GAME_OVER = "! Du hast das Spiel gewonnen!",
+            STR_GAME_WON = "! Du hast das Spiel gewonnen!",
             STR_LOG_HINT = "(Bitte geben Sie ihr Wort ein.)",
             STR_QUIT = " hat das Spiel verlassen.";
     }
@@ -527,11 +530,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
             if (players[i].getChipStack() > 0) {
                 playersLeft.push(i);
-
-            }
+            }else{onGameOver(i,false)}
         }
         if (playersLeft.length == 1) {
-            onGameOver(playersLeft[0]);
+            onGameOver(playersLeft[0],true);
             return;
         }
 
@@ -546,8 +548,9 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     }
 
-    function onGameOver(index) {
-        sendMessage(modelId, STR_CONGRATS + players[index].getName() + STR_GAME_OVER);
+    function onGameOver(index, won) {
+        sendGameOverAlert(modelId,won,index);
+        if(won){sendMessage(modelId, STR_CONGRATS + players[index].getName() + STR_GAME_WON);}else{sendMessage(modelId, players[index].getName()+STR_QUIT)}
     }
 
     function getCommunity() {
@@ -762,6 +765,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function setMessageListener(listener) {
         sendMessage = listener;
     }
+    
+    function setGameOverListener(listener) {
+        sendGameOverAlert = listener;
+    }
 
     function setOnPreFlopListener(listener) {
         onPreFlopped = listener;
@@ -812,7 +819,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar;
     that.getModelId = getModelId;
-
+    
+    that.setGameOverListener = setGameOverListener;
     that.setShowTilesListener = setShowTilesListener;
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;

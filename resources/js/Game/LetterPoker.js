@@ -24,6 +24,7 @@ LetterPoker = (function () {
     sock.on("showdown", showdown);
     sock.on("receiveHosts", showLobby);
     sock.on("showTiles", showHands);
+    sock.on("gameOver", onGameOver);
 
     var that = {},
         room,
@@ -88,7 +89,7 @@ LetterPoker = (function () {
     }
 
     function showLobby(hosts) {
-        gameMenu.showGameLobby(hosts, document.getElementById("anzeigeTemplate"), document.getElementsByClassName("lobbyEntry")[0]);
+        gameMenu.showGameLobby(hosts, document.getElementById("lobbyTemplate"), document.getElementsByClassName("lobbyEntry")[0]);
     }
 
     function onCheckClicked() {
@@ -149,6 +150,7 @@ LetterPoker = (function () {
         sock.emit("wordInput", input, pos, room);
         document.getElementById("wordInput").value = "";
         view.disableWordInput(document.getElementById("logWordButton"));
+        view.clearTimer();
     }
 
     function onPlayerLeft(playerOutId) {
@@ -220,7 +222,11 @@ LetterPoker = (function () {
     }
 
     function onWordTimeUp() {
-        onWordLogged("")
+        onWordLogged("");
+    }
+    
+    function onGameOver(won, id){
+        if(pos===id){if(won){view.alertGameWon();}else{view.alertGameLost();}}
     }
 
     function init() {
@@ -246,7 +252,6 @@ LetterPoker = (function () {
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnWordListener(onWordLogged);
-
     }
     //that.startNewGame = startNewGame
     //that.onPlayerLeft = onPlayerLeft;

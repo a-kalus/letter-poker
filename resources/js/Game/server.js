@@ -165,11 +165,14 @@ function setupNewGameRound(model) {
 function sendMessage(roomId, message) {
     io.to("room" + roomId).emit("msg", message);
 }
+function sendGameOver(roomId, state, playerId) {
+    io.to("room" + roomId).emit("gameOver", state, playerId);
+}
 
 function startGameForRoomId(roomId) {
         console.log("raum" + roomId);
-        var room = io.sockets.adapter.rooms["room" + roomId];
-        var numberOfPlayers = room.length;
+        var room = io.sockets.adapter.rooms["room" + roomId],
+            numberOfPlayers = room.length;
 
         console.log("started game of " + numberOfPlayers);
 
@@ -204,6 +207,7 @@ function initModel(chipsPerPlayer, language) {
     model.setPlayersChipstackUpdatedListener(onChipstackUpdated);
     model.setOnNewGameRoundListener(setupNewGameRound);
     model.setMessageListener(sendMessage);
+    model.setGameOverListener(sendGameOver);
     games.push(model);
 
 }

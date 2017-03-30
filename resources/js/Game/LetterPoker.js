@@ -173,7 +173,7 @@ LetterPoker = (function () {
         
        /* gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
             document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);*/
-         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+         gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
     function onStartGameClicked() {
@@ -209,7 +209,8 @@ LetterPoker = (function () {
         var name = document.getElementById("joinGameName").value;
         
         //view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+         gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+       
         sock.emit("joined", room, name);
         //alert("Please wait for the host to start the game. This can take a couple of minutes.");
     }

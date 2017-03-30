@@ -33,7 +33,7 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
         if (joinedHintEl === undefined) {
             return;
         }
-        joinedHintEl.innerHTML = "<div> <strong>Players: </strong>You and " + parseInt(sumPlayers - 1) + " other players are in this room." + "</div>";
+        joinedHintEl.innerHTML = "<div> <strong>Co-Players: </strong>You and " + parseInt(sumPlayers - 1) + " other players are in this room." + "</div><br> Waiting for further players...";
     }
 
     function showGameLobby(hosts, template, lobbyEntryView) {
@@ -79,13 +79,13 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
 
     }
 
-    function newGameView(newGameRoundButton, openGameLobbyButton, waitRoomView, waitRoomPlayers) {
+    function newWaitView(newGameRoundButton, openGameLobbyButton, waitRoomView, waitRoomPlayers) {
         newGameRoundButton.className += " no-click disabled";
         openGameLobbyButton.className += " no-click disabled";
         waitRoomView.style.visibility = "visible";
         //waitRoomHost.innerHTML += "<div> <strong>Host: </strong>" + hostname + "</div>";
         joinedHintEl = waitRoomPlayers;
-        joinedHintEl.innerHTML += "<div> <strong>Players: </strong>" + "No one has joined you yet. Wait for some players before you start." + "</div>";
+        joinedHintEl.innerHTML += "<div> <strong>Co-Players: </strong>" + "No one has joined you yet. Waiting for some players..." + "</div>";
         //waitRoomLanguage.innerHTML += "<div> <strong>Language: </strong>" + language + "</div>";
 
     }
@@ -97,6 +97,7 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
         waitRoomLanguage.innerHTML = "";
 
     }
+  
 
     function allowStart() {
         startGameButton.classList.remove("disabled");
@@ -135,7 +136,7 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
     that.setOnJoinGameListener = setOnJoinGameListener;
     that.enableMenuButton = enableMenuButton;
     that.hideWaitRoom = hideWaitRoom;
-    that.newGameView = newGameView;
+    that.newWaitView = newWaitView;
     that.onStartGame = onStartGame;
     that.setOnStartGameListener = setOnStartGameListener;
     that.init = init;

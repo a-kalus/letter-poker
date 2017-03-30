@@ -11,6 +11,8 @@ var DataProvider = require("./../Data/DataProvider.js");
 var hosts = [];
 var games = [];
 var gamesStarted = 0;
+const MAX_PLAYERS =10,
+      CHIPS_PER_PL=1000;
 
 app.get("/", function (req, res) {
     res.sendFile(path.resolve("../../../index.html"));
@@ -24,7 +26,7 @@ io.on("connection", function (socket) {
         if(name==""){name="anon host"}
         var hostId = games.length;
         var roomName = "room" + hostId;
-        initModel(1000, lang);
+        initModel(CHIPS_PER_PL, lang);
         socket.emit("id", 0, hostId, name);
         socket.join(roomName);
 
@@ -51,33 +53,15 @@ io.on("connection", function (socket) {
         }
 
         socket.join(roomName);
-        io.to(roomName).emit("plJoined", room.length);
+        if(room.length===MAX_PLAYERS){startGameForRoomId(roomId);}else{
+        io.to(roomName).emit("plJoined", room.length);}
     });
 
     socket.on("requestHosts", function () {
         socket.emit("receiveHosts", hosts);
     });
 
-    //STARTBUTTON
-    socket.on("startClicked", function (roomId) {
-        console.log("raum" + roomId);
-        var room = io.sockets.adapter.rooms["room" + roomId];
-        var numberOfPlayers = room.length;
-
-        console.log("started game of " + numberOfPlayers);
-
-        //remove from hosts array
-
-        for (var i = 0; i < hosts.length; i++) {
-            if (hosts[i][0] == "room" + roomId) {
-                games[roomId].startGame(hosts[i][4]);
-                io.to("room" + roomId).emit("start", hosts[i][4], 1000, games[roomId].getDealerIndex(), games[roomId].players.indexOf(games[roomId].getCurrentPlayer()));
-                hosts.splice(i, 1);
-                break;
-            }
-        }
-
-    });
+    socket.on("startClicked", function (roomId){startGameForRoomId(roomId)});
 
     socket.on("handRequest", function (pos, room) {
         var hand = [games[room].players[pos].getHand(),
@@ -181,6 +165,28 @@ function setupNewGameRound(model) {
 function sendMessage(roomId, message) {
     io.to("room" + roomId).emit("msg", message);
 }
+
+function startGameForRoomId(roomId) {
+        console.log("raum" + roomId);
+        var room = io.sockets.adapter.rooms["room" + roomId];
+        var numberOfPlayers = room.length;
+
+        console.log("started game of " + numberOfPlayers);
+
+        //remove from hosts array
+
+        for (var i = 0; i < hosts.length; i++) {
+            if (hosts[i][0] == "room" + roomId) {
+                games[roomId].startGame(hosts[i][4]);
+                io.to("room" + roomId).emit("start", hosts[i][4], CHIPS_PER_PL, games[roomId].getDealerIndex(), games[roomId].players.indexOf(games[roomId].getCurrentPlayer()));
+                hosts.splice(i, 1);
+                break;
+            }
+        }
+
+    }
+
+
 
 function initModel(chipsPerPlayer, language) {
 

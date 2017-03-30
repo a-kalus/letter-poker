@@ -1,48 +1,61 @@
-
 /* eslint-env browser */
 
 var LetterPoker = LetterPoker || {};
 LetterPoker = (function () {
     "use strict";
-    var sock = io();
-    sock.on('id', onIdReceived);
-    sock.on('updatePot', onPotUpdate);
-    sock.on('start', startNewGame);
-    sock.on('preFlop', preFlop);
-    sock.on('flop', flop);
-    sock.on('turn', turn);
-    sock.on('river', river);
-    sock.on('changedPl', onChangedPlayer);
-    sock.on('playerLeft', onPlayerLeft);
-    sock.on('chipsUpdate', onChipstackUpdated);
-    sock.on('newGameRound', setupNewGameRound);
-    sock.on('msg', sendMessage);
-    sock.on('receiveHand',receiveHand);
-    sock.on('showdown', showdown);
-    sock.on('receiveHosts', showLobby);
+    
+    const MIN_PLAYERS = 2;
 
+    var sock = io();
+    sock.on("id", onIdReceived);
+    sock.on("updatePot", onPotUpdate);
+    sock.on("plJoined", onPlJoined);
+    sock.on("start", startNewGame);
+    sock.on("preFlop", preFlop);
+    sock.on("flop", flop);
+    sock.on("turn", turn);
+    sock.on("river", river);
+    sock.on("changedPl", onChangedPlayer);
+    sock.on("playerLeft", onPlayerLeft);
+    sock.on("chipsUpdate", onChipstackUpdated);
+    sock.on("newGameRound", setupNewGameRound);
+    sock.on("msg", sendMessage);
+    sock.on("receiveHand", receiveHand);
+    sock.on("showdown", showdown);
+    sock.on("receiveHosts", showLobby);
+    sock.on("showTiles", showHands);
+    sock.on("gameOver", onGameOver);
 
     var that = {},
-      handData=[],
-      room,
-      pos,
-      gameController,
-      view,
-      gameMenu;
+        room,
+        pos,
+        gameController,
+        view,
+        gameMenu;
 
+    function onPotUpdate(pot) {
+        view.updatePot(document.getElementsByClassName("pot")[0], pot);
+    }
 
-
-    function onPotUpdate(pot){view.updatePot(document.getElementsByClassName("pot")[0], pot);console.log("pot up to date")}
-    
-    function onIdReceived(id,roomId) {
+    function onIdReceived(id, roomId) {
         pos = id;
         room = roomId;
-        console.log("connected, your position: " + pos)
+        console.log("connected, your position: " + pos);
+    }
+
+    function onPlJoined(sumPlayers) {
+        gameMenu.onPlJoined(sumPlayers);
+        if(sumPlayers==MIN_PLAYERS){gameMenu.allowStart();}
     }
 
     function receiveHand(hand) {
-        view.onHand(hand[0], hand[1], hand[2])
-        console.log(pos+" got hand: " + hand[0])
+        view.onHand(hand[0], hand[1], hand[2]);
+        console.log(pos + " got hand: " + hand[0]);
+    }
+
+    function showHands(hands) {
+        view.displayHands(hands, document.getElementsByClassName("seatouter"));
+
     }
 
     function preFlop(hand) {
@@ -63,59 +76,64 @@ LetterPoker = (function () {
         view.onRiver(community, score);
     }
 
-    function showdown() {
-        view.enableWordInput(document.getElementById("logWordButton"));
+    function showdown(bettingPls) {
+        for (var i = 0; i < bettingPls.length; i++) {
+            if (bettingPls[i] == pos) {
+                view.enableButton(document.getElementById("logWordButton"));
+                view.clearTimer();
+                view.startTurnTimer(onWordTimeUp,45,"Log word in:");
+
+            }
+        }
     }
 
-    function showLobby(hosts){
-        gameMenu.showGameLobby(hosts, document.getElementById("anzeigeTemplate"), document.getElementsByClassName("lobbyEntry")[0]);
+    function showLobby(hosts) {
+        gameMenu.showGameLobby(hosts, document.getElementById("lobbyTemplate"), document.getElementsByClassName("lobbyEntry")[0]);
     }
 
     function onCheckClicked() {
-        sock.emit('check',room);
-        /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
-         console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
-         return;
-         }*/
-        console.log("that was the player on turn: " +pos);
-
-        /*local: */
-        //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
-
+        sock.emit("check", room, pos);
+        view.clearTimer();
     }
 
-    function onRaiseClicked() {
-        var raiseAmount = document.getElementById("raiseInput").value;
-        document.getElementById("raiseInput").value = "";
-        if (raiseAmount > 0) {
-            sock.emit('raise',raiseAmount,room);
-        } else {
-            //document.getElementById("noRaise").style.visibility = "visible";
-        }
-        //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
+    function onRaiseClicked(raiseAmount) {
+        sock.emit("raise", raiseAmount, room, pos);
+        view.clearTimer();
     }
 
     function onFoldClicked() {
-        sock.emit('fold',room);
+        sock.emit("fold", room, pos);
+        view.clearTimer();
 
     }
 
     function sendMessage(message) {
-        view.updateActionAlert(document.getElementById("protokollInput"), message);
+        var date = new Date(),
+            h = date.getHours();
+        if (h < 10) {
+            h = "0" + h;
+        }
+        var m = date.getMinutes();
+        if (m < 10) {
+            m = "0" + m;
+        }
+        view.updateActionAlert(document.getElementById("logInput"), h + ":" + m + " " + " - " + message);
     }
 
-    function onChangedPlayer(currentPlayer, hand) {
-        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seatouter"), pos, document.getElementById("raiseButton"),document.getElementById("checkButton"), document.getElementById("foldButton"));
+    function onChangedPlayer(currentPlayer) {
+        view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seatouter"), pos, document.getElementById("raiseButton"), document.getElementById("checkButton"), document.getElementById("foldButton"));
+
+        if (currentPlayer == pos) {
+            view.startTurnTimer(onTimeUp,30,"Your turn:");
+        } else {
+            view.clearTimer()
+        }
         //view.onHand(hand[0], hand[1], hand[2]);
 
     }
 
-    // function onHideShowHand() {
-    //     view.hideShowHand();
-    // }
-
     function setupNewGameRound(hand, dealerIndex) {
-        sock.emit('handRequest',pos,room);
+        sock.emit("handRequest", pos, room);
         view.onHand(hand[0], hand[1], hand[2]);
         view.resetGameView(document.getElementsByClassName("seatouter"), dealerIndex);
         //view.updateActionAlert(document.getElementsByClassName("alert alert-success")[0], "NEW ROUND");
@@ -123,12 +141,11 @@ LetterPoker = (function () {
 
     }
 
-    function onLeaveGameClicked() {}
-
     function onWordLogged(input) {
-        sock.emit('wordInput',input,pos,room);
+        sock.emit("wordInput", input, pos, room);
         document.getElementById("wordInput").value = "";
-        view.disableWordInput(document.getElementById("logWordButton"));
+        view.disableButton(document.getElementById("logWordButton"));
+        view.clearTimer();
     }
 
     function onPlayerLeft(playerOutId) {
@@ -138,82 +155,98 @@ LetterPoker = (function () {
     function onChipstackUpdated(currentPlayer, updatedStack) {
         view.updatePlayerStack(document.getElementsByClassName("seatouter"), updatedStack, currentPlayer);
     }
-    
-    function createNewGame(){
+
+    function createNewGame() {
         var language;
         var hostname = document.getElementById("hostName").value;
         document.getElementById("hostName").value = "";
-        if(document.getElementsByClassName("btn btn-primary active")[0].getElementsByClassName("language")[0].id === "en"){
+        if (document.getElementsByClassName("btn btn-primary active")[0].getElementsByClassName("language")[0].id === "en") {
             language = "en";
-        } else{ language ="de";}
-        sock.emit('hosted', language, hostname);
-        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0],
-          document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
-         }
+        } else {
+            language = "de";
+        }
+        sock.emit("hosted", language, hostname);
+         gameMenu.setOnStartGameListener(onStartGameClicked);
+        
+       /* gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
+            document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);*/
+         gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+    }
 
-    function onStartGameClicked(){
-        sock.emit('startClicked', room);
+    function onStartGameClicked() {
+        sock.emit("startClicked", room);
+    }
+
+    function startNewGame(players, chips, dealerIndex, currentIndex) {
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
         gameMenu.hideWaitRoom(document.getElementsByClassName("waitRoom")[0]);
         gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
-    }
-
-    function startNewGame(players, chips,dealerIndex) {
-        console.log("roomid ="+room);
+        
+        
+        
+        console.log("roomid =" + room);
         view.initPlayers(document.getElementsByClassName("seatouter"), players, chips, dealerIndex);
-        sock.emit('handRequest',pos,room);
+        onChangedPlayer(currentIndex);
+        sock.emit("handRequest", pos, room);
+        window.addEventListener("unload", quitGameClicked);
     }
 
-    function quitGameClicked(){
+    function quitGameClicked() {
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        view.hidePlayerNames(document.getElementsByClassName("seatouter"));
+        view.hidePlayerNames(document.getElementsByClassName("seatouter")); //TODO raus?
+        sock.emit("quit", pos, room);
+        location.reload();
     }
 
-    function onJoinGameClicked(){
-        // sock.emit('joined',0);
-        // view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        sock.emit('requestHosts');
+    function onJoinGameClicked() {
+        sock.emit("requestHosts");
     }
 
-    function onGameSelected(room){
+    function onGameSelected(room) {
         var name = document.getElementById("joinGameName").value;
-        // console.log(roomId);
-        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        sock.emit('joined', room, name);
+        
+        //view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+         gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+       
+        sock.emit("joined", room, name);
+        //alert("Please wait for the host to start the game. This can take a couple of minutes.");
+    }
+
+    function onTimeUp() {
+        onFoldClicked();
+    }
+
+    function onWordTimeUp() {
+        onWordLogged("");
+    }
+    
+    function onGameOver(won, id){
+        if(pos===id){if(won){view.alertGameWon();}else{view.alertGameLost();}}
     }
 
     function init() {
 
-
-
-        gameController = new LetterPoker.GameController(document.getElementById("leaveGame"), document.getElementById("raiseButton"), document.getElementById("checkButton"),
-          document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), /*document.getElementById("hideShowHand"),*/
+        gameController = new LetterPoker.GameController(document.getElementById("raiseButton"), document.getElementById("checkButton"),
+            document.getElementById("foldButton"), document.getElementById("logWordButton"), document.getElementById("wordInput"), document.getElementById("decrease"), document.getElementById("raiseInput"), document.getElementById("increase"),
             document.getElementById("quitGame"));
 
         gameController.init();
         //gameController.setGameStartedListener(onGameStarted);
 
-
-        view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"));
-
+        view = new LetterPoker.GameView(document.getElementsByClassName("community"), document.getElementsByClassName("hand"), document.getElementById("timer"));
 
         gameMenu = new LetterPoker.GameMenu(document.getElementById("createNewGameButton"), document.getElementById("openGameLobby"), document.getElementById("startGame"));
         gameMenu.init();
-        gameMenu.setOnStartGameListener(onStartGameClicked);
+       
         gameMenu.setCreateNewGameListener(createNewGame);
         gameMenu.setOnJoinGameListener(onJoinGameClicked);
         gameMenu.setOnGameClickedListener(onGameSelected);
-
 
         gameController.onQuitGameListener(quitGameClicked);
         gameController.setOnCheckListener(onCheckClicked);
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnWordListener(onWordLogged);
-        // gameController.setOnLeaveGameListener(onLeaveGameClicked);
-        // gameController.setHideShowListener(onHideShowHand);
-        //if local: startNewGame(5, 1000, 'de');
-
     }
     //that.startNewGame = startNewGame
     //that.onPlayerLeft = onPlayerLeft;

@@ -18,18 +18,21 @@ GameModel = function (dataProvider, language, chips, modelId) {
         STR_CALL = " calls the bet of ",
         STR_RAISE = " raises by ",
         STR_FOLD = " folds.",
-        STR_LOGGED = " has logged his word.",
+        STR_LOGGED = " has logged a word.",
+        STR_INVALID = "(invalid word)",
         STR_POT_TO = "Pot goes to: ",
         STR_SIDEPOT_OF = "Sidepot of ",
         STR_SIDEPOT_TO = " goes to: ",
         STR_UNCALLED_HANDS = "Uncalled Hands! Pot goes to: ",
         STR_CONGRATS = "Congratulations ",
-        STR_GAME_OVER = "! You have won the game!",
+        STR_GAME_WON = "! You have won the game!",
         STR_LOG_HINT = "(Please enter your word).",
-
+        STR_QUIT = " has left the game.",
+        WIN_CODE =true,
+        LOOSE_CODE=false,
 
         CHIPS_PER_PLAYER = chips,
-        Player = require('./Player.js'),
+        Player = require("./Player.js"),
 
         community = Array(5),
         players = [],
@@ -44,7 +47,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
         blind = standardBlind,
         raisedBlind = 0,
         allPlayersAllin = false,
-        raiseDisabled = false,
 
         onPreFlopped,
         onFlopped,
@@ -52,11 +54,12 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onRivered,
         onShowdown,
         sendMessage,
+        sendGameOverAlert,
         onChangedPlayer,
         onPlayerLeft,
         onChipstackUpdated,
         onNewGameRound,
-        disableRaise;
+        showTiles;
 
     if (language == "de") {
         letterStack = "AAAAABBCCDDDDEEEEEEEEEEEEEEEFFGGGHHHHIIIIIIJKKLLLMMMMNNNNNNNNNOOOPQRRRRRRSSSSTTTTTTUUUUUUVWXYZ",
@@ -68,19 +71,21 @@ GameModel = function (dataProvider, language, chips, modelId) {
             SIX_POINT_CHARS = "ÄJÜV",
             EIGHT_POINT_CHARS = "ÖX",
             TEN_POINT_CHARS = "QY",
-            
+
             STR_CHECK = " checkt (-",
             STR_CALL = " geht mit. Einsatz ",
             STR_RAISE = " erhöht um ",
             STR_FOLD = " ist raus.",
-            STR_LOGGED = " hat sein Wort eingeloggt.",
+            STR_LOGGED = " hat ein Wort eingeloggt.",
+            STR_INVALID = "(ungültiges Wort)",
             STR_POT_TO = "Der Pot geht an: ",
             STR_SIDEPOT_OF = "Der Sidepot von ",
             STR_SIDEPOT_TO = " geht an: ",
-            STR_UNCALLED_HANDS = "Uncalled Hands! "+STR_POT_TO,
+            STR_UNCALLED_HANDS = "Uncalled Hands! " + STR_POT_TO,
             STR_CONGRATS = "Herzlichen Glückwunsch ",
-            STR_GAME_OVER = "! Du hast das Spiel gewonnen!",
-            STR_LOG_HINT ="(Bitte geben Sie ihr Wort ein.)";
+            STR_GAME_WON = "! Du hast das Spiel gewonnen!",
+            STR_LOG_HINT = "(Bitte geben Sie ihr Wort ein.)",
+            STR_QUIT = " hat das Spiel verlassen.";
     }
 
     function startGame(nameList) {
@@ -93,7 +98,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function drawLetter() {
         var r = Math.floor((Math.random() * letterStack.length));
-        var c = letterStack.charAt(r)
+        var c = letterStack.charAt(r);
         letterStack = letterStack.slice(0, r) + letterStack.slice(r + 1);
         return c;
     }
@@ -107,20 +112,15 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function initPlayers(nameList) {
-        var numberOfPlayers = nameList.length
+        var numberOfPlayers = nameList.length;
         for (var i = 0; i < numberOfPlayers; i++) {
             var p = new Player(nameList[i], CHIPS_PER_PLAYER);
             p.setHand(drawLetter(), drawLetter());
             players.push(p);
-
         }
-        //setRandom?
-        currentPlayerIndex = 0;
+        currentPlayerIndex = Math.floor((Math.random() * numberOfPlayers));
         dealerIndex = getIndexOfFinalPlayer(currentPlayerIndex, 0);
-        console.log("DEALER: " + dealerIndex)
         players[dealerIndex].setlastPlayerToMove(true);
-
-
     }
 
     function getDealerIndex() {
@@ -128,6 +128,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function preFlop() {
+        //preflop überflüssig?
 
         onPreFlopped(that);
         sendMessage(modelId, "Preflop.");
@@ -153,8 +154,9 @@ GameModel = function (dataProvider, language, chips, modelId) {
     }
 
     function showdown() {
-        onShowdown(that);
-        sendMessage(modelId, "Showdown! "+STR_LOG_HINT);
+        onChangedPlayer(that, -1);
+        onShowdown(modelId, getBettingPlayerIndexes());
+        sendMessage(modelId, "Showdown! " + STR_LOG_HINT);
     }
 
     /**
@@ -164,17 +166,16 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function calcWinners(bettingPlayerIndexes) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
-        //TODO: nächste Schleife überflüssig?
+
         if (bettingPlayerIndexes.length == 1) {
             winningPlayersIndexes.push(bettingPlayerIndexes[0]);
-            return winningPlayersIndexes
+            return winningPlayersIndexes;
         }
         for (var i = 0; i < bettingPlayerIndexes.length; i++) {
 
             var wordVal = getWordValue(players[bettingPlayerIndexes[i]].getWord(), bettingPlayerIndexes[i]);
             players[bettingPlayerIndexes[i]].setScore(wordVal);
-            
-            
+
             if (winningPlayersIndexes.length == 0) {
                 winningPlayersIndexes.push(bettingPlayerIndexes[i]);
                 highestWordValue = wordVal;
@@ -198,8 +199,11 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         var c1 = players[playerIndex].getHand()[0],
             c2 = players[playerIndex].getHand()[1];
-        console.log("Player " + playerIndex + "s Hand is " + c1 + c2)
+        console.log("Player " + playerIndex + "s Hand is " + c1 + c2);
         if (validCombination(word, c1, c2) == false) {
+            return 0;
+        }
+        if (word.length == 1) {
             return 0;
         }
 
@@ -218,7 +222,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
      */
 
     function nextPlayer(playersIn) {
-        console.log("Player " + currentPlayerIndex + "s chipstack: " + players[currentPlayerIndex].getChipStack());
         if (currentPlayerIndex < players.length - 1) {
 
             currentPlayerIndex++;
@@ -230,29 +233,28 @@ GameModel = function (dataProvider, language, chips, modelId) {
         if (players[currentPlayerIndex].getIfOut() == true) {
 
             if (playersIn != 0) {
-                console.log("Player " + currentPlayerIndex + " must be skipped!")
                 nextPlayer(playersIn - 1);
             } else {
-                console.log("No player is in!")
+                console.log("No player is in!");
             }
         }
         onChangedPlayer(that, currentPlayerIndex);
     }
 
-
-    function onFold() {
+    function onFold(pos) {
+        if (pos != currentPlayerIndex) {
+            return;
+        }
         if (bettingRound > 4) {
             return;
         }
         if (bettingRound <= 1) {
-            //players[currentPlayerIndex].changeChipStack(-blind);
-            //pot = pot + blind;;
             dealChips(blind, 0);
         }
 
         players[currentPlayerIndex].setOut();
+        
         sendMessage(modelId, players[currentPlayerIndex].getName() + STR_FOLD);
-        console.log("Player " + currentPlayerIndex + " is out!")
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         onPlayerLeft(modelId, currentPlayerIndex);
 
@@ -261,27 +263,30 @@ GameModel = function (dataProvider, language, chips, modelId) {
         } else {
 
             if (players[currentPlayerIndex].getIflastPlayerToMove()) {
-                console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
                 adjustFinalPlayer();
                 nextBettingRound();
             } else {
-                nextPlayer(players.length);
-                skipAllInPlayers();
-                console.log("Player " + currentPlayerIndex + " is on turn");
+                if (getBettingPlayerIndexes().length == 1) {
+                    onUncalledHands();
+                } else {
+                    nextPlayer(players.length);
+                    skipAllInPlayers();
+                }
             }
         }
     }
 
-    function onCheck() {
+    function onCheck(pos) {
+        if (pos != currentPlayerIndex) {
+            return;
+        }
         if (bettingRound > 4) {
             return;
         }
 
-
         dealChips(blind + raisedBlind, players[currentPlayerIndex].getAmountBetted());
 
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
-        console.log("Player " + currentPlayerIndex + " checks " + parseInt(blind + raisedBlind) + " . Pot: " + pot);
 
         if (raisedBlind > 0) {
             sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CALL + parseInt(blind + raisedBlind));
@@ -289,14 +294,13 @@ GameModel = function (dataProvider, language, chips, modelId) {
             sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CHECK + parseInt(blind + raisedBlind) + "$).");
         }
 
-
         if (players[currentPlayerIndex].getIflastPlayerToMove() == true) {
-            console.log("Player " + currentPlayerIndex + " is final Player -> nextbettinground");
+
             nextBettingRound();
         } else {
             nextPlayer(players.length);
             skipAllInPlayers();
-            console.log("Player " + currentPlayerIndex + " is on turn");
+
         }
 
     }
@@ -306,42 +310,43 @@ GameModel = function (dataProvider, language, chips, modelId) {
         toPay = toPay - plBetted;
 
         if (plChips <= toPay) {
-            disableRaise();
             pot = pot + plChips;
             players[currentPlayerIndex].changeChipStack(-plChips);
-            sendMessage(modelId, "All In.")
-                //players[currentPlayerIndex].forceAllIn();
-                //console.log("Player " + currentPlayerIndex + " forcedallin is " + players[currentPlayerIndex].getForcedAllIn())
+            sendMessage(modelId, "All In.");
         } else {
             pot = pot + toPay;
             players[currentPlayerIndex].changeChipStack(-toPay);
         }
     }
 
-
-
-    function onRaise(input) {
+    function onRaise(input, pos) {
+        if (pos != currentPlayerIndex) {
+            return;
+        }
         if (bettingRound > 4) {
             return;
         }
         adjustFinalPlayer();
 
+        var oldRaise = raisedBlind;
+
         raisedBlind = raisedBlind + parseInt(input);
+
+        if (players[currentPlayerIndex].getChipStack() < (blind + raisedBlind - players[currentPlayerIndex].getAmountBetted())) {
+            raisedBlind = players[currentPlayerIndex].getChipStack() - blind + players[currentPlayerIndex].getAmountBetted();
+        }
+        
+        if((raisedBlind-oldRaise)===0){onCheck(pos);return;}
         //TODO: dealchips statt unteren 2 zeilen
         pot = pot + blind + raisedBlind - players[currentPlayerIndex].getAmountBetted();
         players[currentPlayerIndex].changeChipStack(-(blind + raisedBlind) + players[currentPlayerIndex].getAmountBetted());
 
-        console.log("Player " + currentPlayerIndex + " raises by " +
-            parseInt(input) + " . Pot: " + pot);
-        sendMessage(modelId, players[currentPlayerIndex].getName() + STR_RAISE + parseInt(input) + "$.");
+        sendMessage(modelId, players[currentPlayerIndex].getName() + STR_RAISE + parseInt(raisedBlind - oldRaise) + "$.");
+
         onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
         nextPlayer(players.length);
         skipAllInPlayers();
-        console.log("Player " + currentPlayerIndex + " is on turn");
-
     }
-
-
 
     function skipAllInPlayers() {
         var i = getBettingPlayerIndexes().length;
@@ -358,7 +363,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function lookUpWord(id) {
 
         if (dataProvider.wordExists() == false) {
-            players[id].setWord(players[id].getWord() + "(>invalid word<)");
+            players[id].setWord(players[id].getWord() + STR_INVALID);
         }
         onWordEvaluated(id);
     }
@@ -367,7 +372,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
         var wait = false;
         for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
-            console.log("player" + getBettingPlayerIndexes()[i] + "s word " + players[getBettingPlayerIndexes()[i]].getWord())
+            console.log("player" + getBettingPlayerIndexes()[i] + "s word " + players[getBettingPlayerIndexes()[i]].getWord());
             if (players[getBettingPlayerIndexes()[i]].getWord() === "") {
                 wait = true;
             }
@@ -400,9 +405,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
         if (bettingRound != 5) {
             return;
         }
+        if (input==undefined||input.length<=1){input="(invalid input)"}
 
-        sendMessage(modelId, players[id].getName() + STR_LOGGED)
-        players[id].setWord(input);
+        sendMessage(modelId, players[id].getName() + STR_LOGGED);
+        players[id].setWord(input.toUpperCase());
 
         if (language != "de") {
             dataProvider.update(lookUpWord, input.toLowerCase(), language, id);
@@ -413,20 +419,25 @@ GameModel = function (dataProvider, language, chips, modelId) {
             dataProvider.update(lookUpWordCapitalized, input, language, id);
         }
 
-
     }
 
     function onAllWordsLoggedIn() {
-        
+
         var winners = calcWinners(getBettingPlayerIndexes()),
             winMessage = STR_POT_TO;
 
         dealWinners(winners, winMessage);
 
+        //send win message and show tiles
+        var hands = [];
         for (var i = 0; i < getBettingPlayerIndexes().length; i++) {
-            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord()+"  ("+players[getBettingPlayerIndexes()[i]].getScore()+" p.)");
+            sendMessage(modelId, players[getBettingPlayerIndexes()[i]].getName() + ": " + players[getBettingPlayerIndexes()[i]].getWord() + "  (" + players[getBettingPlayerIndexes()[i]].getScore() + " p.)");
+
+            var hand = [getBettingPlayerIndexes()[i], players[getBettingPlayerIndexes()[i]].getHand(), getScoreForChar(players[getBettingPlayerIndexes()[i]].getHand()[0]), getScoreForChar(players[getBettingPlayerIndexes()[i]].getHand()[1]), ];
+            hands.push(hand);
         }
-        
+
+        showTiles(modelId, hands);
         initNextGameRound();
 
     }
@@ -443,7 +454,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
                 win = (getWinForAllinPl(players[winners[i]]) + sidePot);
                 if (win > pot) {
-                    console.log("win " + win + " > " + "pot" + pot)
+                    console.log("win " + win + " > " + "pot" + pot);
                     win = pot;
                 }
             }
@@ -451,7 +462,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
             players[winners[i]].changeChipStack(Math.round(win / winners.length));
             dealt += Math.round(win / winners.length);
-            winMessage = winMessage + players[winners[i]].getName() + ", "
+            winMessage = winMessage + players[winners[i]].getName() + ", ";
             onChipstackUpdated(modelId, winners[i], players[winners[i]].getChipStack());
 
         }
@@ -459,7 +470,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         sidePot = pot - dealt;
         if (sidePot != 0) {
             handleSidePot(winners);
-            winMessage = winMessage + "The Rest of " + sidePot + " remains in the Pot."
+            winMessage = winMessage + "The Rest of " + sidePot + " remains in the Pot.";
         }
         sendMessage(modelId, winMessage);
 
@@ -488,7 +499,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
                 console.log("SidePot of " + sidePot + " remains in the pot");
             } else {
                 pot = sidePot;
-                dealWinners(calcWinners(runnerUps), STR_SIDEPOT_OF + sidePot + STR_SIDEPOT_TO)
+                dealWinners(calcWinners(runnerUps), STR_SIDEPOT_OF + sidePot + STR_SIDEPOT_TO);
             }
         }
     }
@@ -496,10 +507,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function getWinForAllinPl(player) {
         var win = 0;
         for (var i = 0; i < players.length; i++) {
-            console.log("Player " + i + " contributed " + players[i].getPotContribution())
+            console.log("Player " + i + " contributed " + players[i].getPotContribution());
             if (players[i].getPotContribution() > player.getPotContribution()) {
                 win = win + player.getPotContribution();
-                console.log("becomes" + player.getPotContribution())
+                console.log("becomes" + player.getPotContribution());
             } else {
                 win = win + players[i].getPotContribution();
             }
@@ -513,7 +524,6 @@ GameModel = function (dataProvider, language, chips, modelId) {
             //sidePot = 0,
             blind = standardBlind,
             raisedBlind = 0,
-            raiseDisabled = false,
             allPlayersAllin = false;
 
         var playersLeft = [];
@@ -523,11 +533,10 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
             if (players[i].getChipStack() > 0) {
                 playersLeft.push(i);
-
-            }
+            }else{onGameOver(i,false)}
         }
         if (playersLeft.length == 1) {
-            onGameOver(playersLeft[0]);
+            onGameOver(playersLeft[0],true);
             return;
         }
 
@@ -542,15 +551,14 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     }
 
-    function onGameOver(index) {
-        sendMessage(modelId, STR_CONGRATS + players[index].getName() + STR_GAME_OVER)
+    function onGameOver(index, won) {
+        sendGameOverAlert(modelId,won,index);
+        if(won){sendMessage(modelId, STR_CONGRATS + players[index].getName() + STR_GAME_WON);}else{sendMessage(modelId, players[index].getName()+STR_QUIT)}
     }
 
     function getCommunity() {
         return community.slice();
     }
-
-
 
     /**
      * Returns the betting player on the dealer's left
@@ -568,7 +576,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
             if (playersIn != 0) {
                 return getFirstPosition(playersIn - 1, firstPos);
             } else {
-                console.log("No player is in!")
+                console.log("No player is in!");
             }
         }
         return firstPos;
@@ -638,7 +646,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     function onUncalledHands() {
         var winMessage = STR_UNCALLED_HANDS;
-        var winners = [getBettingPlayerIndexes()[0]];
+        var winners = [getBettingPlayerIndexes()[0], ];
         dealWinners(winners, winMessage);
         //players[getBettingPlayerIndexes()[0]].changeChipStack(pot);
         //onChipstackUpdated(getBettingPlayerIndexes()[0], players[getBettingPlayerIndexes()[0]].getChipStack());
@@ -647,14 +655,35 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     }
 
+    function onGameLeft(pos) {
+        players[pos].changeChipStack(-players[pos].getChipStack());
+        if (bettingRound == 5) {
+            players[pos].setWord(" (left the game)");
+            players[pos].setScore(0);
+            onWordEvaluated(pos);
+        } else {
+            if (currentPlayerIndex == pos) {
+                onFold(pos);
+            } else {
+                players[pos].setOut();
+            }
+        }
+        onChipstackUpdated(modelId, pos, players[pos].getChipStack());
+        sendMessage(modelId, players[pos].getName() + STR_QUIT);
+        if (getBettingPlayerIndexes().length == 1) {
+            onUncalledHands();
+        }
+    }
+
     function nextBettingRound() {
         bettingRound++;
         raisedBlind = 0;
-        raiseDisabled = false;
-        currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
-        skipAllInPlayers();
-        adjustFinalPlayer();
-        onChangedPlayer(that, currentPlayerIndex);
+        if (bettingRound < 5) {
+            currentPlayerIndex = getFirstPosition(players.length, dealerIndex);
+            skipAllInPlayers();
+            adjustFinalPlayer();
+            onChangedPlayer(that, currentPlayerIndex);
+        }
 
         for (var i = 0; i < players.length; i++) {
             players[i].onNextBettingRound();
@@ -720,11 +749,9 @@ GameModel = function (dataProvider, language, chips, modelId) {
 
     }
 
-
     function getPot() {
         return pot;
     }
-
 
     function getCurrentPlayer() {
         return players[currentPlayerIndex];
@@ -741,25 +768,29 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function setMessageListener(listener) {
         sendMessage = listener;
     }
+    
+    function setGameOverListener(listener) {
+        sendGameOverAlert = listener;
+    }
 
     function setOnPreFlopListener(listener) {
-        onPreFlopped = listener
+        onPreFlopped = listener;
     }
 
     function setOnFlopListener(listener) {
-        onFlopped = listener
+        onFlopped = listener;
     }
 
     function setOnTurnListener(listener) {
-        onTurned = listener
+        onTurned = listener;
     }
 
     function setOnRiverListener(listener) {
-        onRivered = listener
+        onRivered = listener;
     }
 
     function setOnShowdownListener(listener) {
-        onShowdown = listener
+        onShowdown = listener;
     }
 
     function setOnPlayerLeftListener(listener) {
@@ -774,8 +805,8 @@ GameModel = function (dataProvider, language, chips, modelId) {
         onNewGameRound = listener;
     }
 
-    function setOnAllinListener(listener) {
-        disableRaise = listener;
+    function setShowTilesListener(listener) {
+        showTiles = listener;
     }
 
     that.getDealerIndex = getDealerIndex;
@@ -785,13 +816,15 @@ GameModel = function (dataProvider, language, chips, modelId) {
     that.onCheck = onCheck;
     that.onRaise = onRaise;
     that.onWordInput = onWordInput;
+    that.onGameLeft = onGameLeft;
     that.getCommunity = getCommunity;
     that.getCurrentPlayer = getCurrentPlayer;
     that.getPot = getPot;
     that.getScoreForChar = getScoreForChar;
     that.getModelId = getModelId;
-
-    that.setOnAllinListener = setOnAllinListener;
+    
+    that.setGameOverListener = setGameOverListener;
+    that.setShowTilesListener = setShowTilesListener;
     that.setOnPreFlopListener = setOnPreFlopListener;
     that.setOnFlopListener = setOnFlopListener;
     that.setOnTurnListener = setOnTurnListener;

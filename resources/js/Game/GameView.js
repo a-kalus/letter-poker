@@ -169,10 +169,10 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
         }
     }
 
-    function startTurnTimer(callback) {
+    function startTurnTimer(callback, startTime, hint) {
         if (myTimer!=0){return;}
         timeEl.style.visibility = "visible"
-        var time = 20;
+        var time = startTime;
             myTimer = setInterval(countDown, 1000);
 
         function countDown() {
@@ -180,7 +180,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
             if (time < 10) {
                 sec = "0" + sec;
             }
-            timeEl.innerHTML = "Your turn: 0:" + sec;
+            timeEl.innerHTML = hint+ " 0:" + sec;
             time--;
             if (time < 0) {
                 clearTimer();

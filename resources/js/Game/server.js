@@ -21,6 +21,7 @@ app.use(exp.static(path.resolve("../../../")));
 io.on("connection", function (socket) {
 
     socket.on("hosted", function (lang, name) {
+        if(name==""){name="anon host"}
         var hostId = games.length;
         var roomName = "room" + hostId;
         initModel(1000, lang);
@@ -34,12 +35,13 @@ io.on("connection", function (socket) {
     });
 
     socket.on("joined", function (roomName, name) {
-
+        
+        
         var room = io.sockets.adapter.rooms[roomName],
             roomId = roomName.replace("room", "");
 
         socket.emit("id", room.length, roomId);
-
+        if(name==""){name="Player "+ parseInt(room.length+1)}
         for (var i = 0; i < hosts.length; i++) {
             if (hosts[i][0] == roomName) {
                 hosts[i][1] = room.length + 1;

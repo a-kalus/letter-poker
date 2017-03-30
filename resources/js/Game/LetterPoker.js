@@ -76,7 +76,7 @@ LetterPoker = (function () {
             if (bettingPls[i] == pos) {
                 view.enableWordInput(document.getElementById("logWordButton"));
                 view.clearTimer();
-                view.startTurnTimer(onWordTimeUp);
+                view.startTurnTimer(onWordTimeUp,45,"Log word in:");
 
             }
         }
@@ -127,7 +127,7 @@ LetterPoker = (function () {
         view.updateCurrentPlayer(currentPlayer, document.getElementsByClassName("seatouter"), pos, document.getElementById("raiseButton"), document.getElementById("checkButton"), document.getElementById("foldButton"));
 
         if (currentPlayer == pos) {
-            view.startTurnTimer(onTimeUp);
+            view.startTurnTimer(onTimeUp,30,"Your turn:");
         } else {
             view.clearTimer()
         }
@@ -200,6 +200,7 @@ LetterPoker = (function () {
 
     function onGameSelected(room) {
         var name = document.getElementById("joinGameName").value;
+        
         view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
 
         sock.emit("joined", room, name);

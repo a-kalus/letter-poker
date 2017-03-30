@@ -31,7 +31,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
             setTimeout(flipStone, (i) * 300, communityStackView[i], community[i], flopScore[i]);
         }
     }
-
+/*
     function enableWordInput(wordInputButton) {
         wordInputButton.className = "btn btn-primary btn-lg";
     }
@@ -39,7 +39,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     function disableWordInput(wordInputButton) {
         wordInputButton.className = "btn btn-primary btn-lg disabled no-click";
     }
-
+*/
     function onTurn(community, turnScore) {
         flipStone(communityStackView[3], community[3], turnScore);
     }
@@ -77,7 +77,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     }
 
     function updatePot(potView, pot) {
-        potView.innerHTML = "Pot: " + pot+"$";
+        potView.innerHTML = "Pot: " + pot + "$";
     }
 
     function spreadPlayersOnTable(numberPl, playerView) {
@@ -151,14 +151,20 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     function updateCurrentPlayer(playerId, playerView, pos, raiseButton, checkButton, foldButton) {
         if (playerId === pos) {
             //startTurnTimer(timeUp);
-            raiseButton.className = "btn btn-success btn-lg";
-            checkButton.className = "btn btn-primary btn-lg";
-            foldButton.className = "btn btn-danger btn-lg";
+            enableButton(raiseButton);
+            enableButton(checkButton);
+            enableButton(foldButton);
+            //raiseButton.className = "btn btn-success btn-lg";
+            //checkButton.className = "btn btn-primary btn-lg";
+            //foldButton.className = "btn btn-danger btn-lg";
         } else {
             //clearTimer();
-            raiseButton.className = "btn btn-success btn-lg disabled no-click";
-            checkButton.className += "btn btn-primary btn-lg disabled no-click";
-            foldButton.className += "btn btn-danger btn-lg disabled no-click";
+            disableButton(raiseButton);
+            disableButton(checkButton);
+            disableButton(foldButton);
+            //raiseButton.className = "btn btn-success btn-lg disabled no-click";
+            //checkButton.className += "btn btn-primary btn-lg disabled no-click";
+            //foldButton.className += "btn btn-danger btn-lg disabled no-click";
         }
         for (var i = 0; i < playerView.length; i++) {
             if (playerView["seat" + i].id === "seat" + playerId) {
@@ -170,48 +176,61 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     }
 
     function startTurnTimer(callback, startTime, hint) {
-        if (myTimer!=0){return;}
+        if (myTimer != 0) {
+            return;
+        }
         timeEl.style.visibility = "visible"
         var time = startTime;
-            myTimer = setInterval(countDown, 1000);
+        myTimer = setInterval(countDown, 1000);
 
         function countDown() {
             var sec = time;
             if (time < 10) {
                 sec = "0" + sec;
             }
-            timeEl.innerHTML = hint+ " 0:" + sec;
+            timeEl.innerHTML = hint + " 0:" + sec;
             time--;
             if (time < 0) {
                 clearTimer();
                 callback();
-                
+
             }
         }
     }
 
     function clearTimer() {
         if (myTimer != 0) {
-            console.log("clear" +myTimer)
+            console.log("clear" + myTimer)
             clearInterval(myTimer);
             myTimer = 0;
         }
         timeEl.style.visibility = "hidden"
     }
-    
-    function alertGameWon(){
-        timeEl.innerHTML="<span class='glyphicon glyphicon-star-empty'></span> You Win <span class='glyphicon glyphicon-star-empty'></span>";
-        timeEl.className="alert alert-warning";
-        timeEl.style.visibility="visible";  
+
+    function alertGameWon() {
+        timeEl.innerHTML = "<span class='glyphicon glyphicon-star-empty'></span> You Win <span class='glyphicon glyphicon-star-empty'></span>";
+        timeEl.className = "alert alert-warning";
+        timeEl.style.visibility = "visible";
     }
-    
-    function alertGameLost(){
-        var alertEl=timeEl.cloneNode(false);
-        timeEl.innerHTML="You loose...";
-        timeEl.className="alert alert-danger";
-        timeEl.style.visibility="visible";  
-        timeEl=alertEl;
+
+    function alertGameLost() {
+        var alertEl = timeEl.cloneNode(false);
+        timeEl.innerHTML = "You loose...";
+        timeEl.className = "alert alert-danger";
+        timeEl.style.visibility = "visible";
+        timeEl = alertEl;
     }
+
+    function enableButton(button) {
+        button.classList.remove("disabled");
+        button.classList.remove("no-click");
+    }
+
+    function disableButton(button) {
+        button.classList.add("disabled");
+        button.classList.add("no-click");
+    }
+
 
     function changeScreen(menuScreen, gameScreen, quitGameButton) {
         if (menuScreen.style.visibility === "hidden") {
@@ -244,8 +263,10 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     that.alertGameLost = alertGameLost;
     that.hidePlayerNames = hidePlayerNames;
     that.changeScreen = changeScreen;
-    that.disableWordInput = disableWordInput;
-    that.enableWordInput = enableWordInput;
+    //that.disableWordInput = disableWordInput;
+    //that.enableWordInput = enableWordInput;
+    that.disableButton = disableButton;
+    that.enableButton = enableButton;
     that.resetGameView = resetGameView;
     that.updatePlayerStack = updatePlayerStack;
     that.updatePlayerOut = updatePlayerOut;

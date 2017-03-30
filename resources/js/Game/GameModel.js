@@ -19,6 +19,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
         STR_RAISE = " raises by ",
         STR_FOLD = " folds.",
         STR_LOGGED = " has logged a word.",
+        STR_INVALID = "(invalid word)",
         STR_POT_TO = "Pot goes to: ",
         STR_SIDEPOT_OF = "Sidepot of ",
         STR_SIDEPOT_TO = " goes to: ",
@@ -76,6 +77,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
             STR_RAISE = " erhöht um ",
             STR_FOLD = " ist raus.",
             STR_LOGGED = " hat ein Wort eingeloggt.",
+            STR_INVALID = "(ungültiges Wort)",
             STR_POT_TO = "Der Pot geht an: ",
             STR_SIDEPOT_OF = "Der Sidepot von ",
             STR_SIDEPOT_TO = " geht an: ",
@@ -361,7 +363,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function lookUpWord(id) {
 
         if (dataProvider.wordExists() == false) {
-            players[id].setWord(players[id].getWord() + "(>invalid word<)");
+            players[id].setWord(players[id].getWord() + STR_INVALID);
         }
         onWordEvaluated(id);
     }

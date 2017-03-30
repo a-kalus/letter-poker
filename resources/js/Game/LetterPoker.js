@@ -5,7 +5,7 @@ LetterPoker = (function () {
     "use strict";
     
     const MIN_PLAYERS = 2;
-    const MAX_PLAYERS =10;
+
     var sock = io();
     sock.on("id", onIdReceived);
     sock.on("updatePot", onPotUpdate);
@@ -45,8 +45,7 @@ LetterPoker = (function () {
 
     function onPlJoined(sumPlayers) {
         gameMenu.onPlJoined(sumPlayers);
-        if(sumPlayers==MIN_PLAYERS){console.log("allow start");gameMenu.allowStart();}
-        if(sumPlayers==MAX_PLAYERS){}
+        if(sumPlayers==MIN_PLAYERS){gameMenu.allowStart();}
     }
 
     function receiveHand(hand) {
@@ -80,7 +79,7 @@ LetterPoker = (function () {
     function showdown(bettingPls) {
         for (var i = 0; i < bettingPls.length; i++) {
             if (bettingPls[i] == pos) {
-                view.enableWordInput(document.getElementById("logWordButton"));
+                view.enableButton(document.getElementById("logWordButton"));
                 view.clearTimer();
                 view.startTurnTimer(onWordTimeUp,45,"Log word in:");
 
@@ -145,7 +144,7 @@ LetterPoker = (function () {
     function onWordLogged(input) {
         sock.emit("wordInput", input, pos, room);
         document.getElementById("wordInput").value = "";
-        view.disableWordInput(document.getElementById("logWordButton"));
+        view.disableButton(document.getElementById("logWordButton"));
         view.clearTimer();
     }
 

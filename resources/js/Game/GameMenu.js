@@ -79,14 +79,14 @@ LetterPoker.GameMenu = function (createGameButton, openGameLobby, startGameButto
 
   }
 
-  function newGameView(newGameRoundButton, openGameLobbyButton, waitRoomView, waitRoomHost, waitRoomLanguage, waitRoomPlayers, hostname, language) {
+  function newGameView(newGameRoundButton, openGameLobbyButton, waitRoomView, /*waitRoomHost, waitRoomLanguage,*/ waitRoomPlayers/*, hostname, language*/) {
     newGameRoundButton.className += " no-click disabled";
     openGameLobbyButton.className += " no-click disabled";
     waitRoomView.style.visibility = "visible";
-    waitRoomHost.innerHTML += "<div> <strong>Host: </strong>" + hostname + "</div>";
+    //waitRoomHost.innerHTML += "<div> <strong>Host: </strong>" + hostname + "</div>";
     joinedHintEl = waitRoomPlayers;
-    joinedHintEl.innerHTML += "<div> <strong>Players: </strong>" + "No one has joined you yet. Please wait." + "</div>";
-    waitRoomLanguage.innerHTML += "<div> <strong>Language: </strong>" + language + "</div>";
+    joinedHintEl.innerHTML += "<div> <strong>Players: </strong>" + "No one has joined you yet. Wait for some players before you start." + "</div>";
+    //waitRoomLanguage.innerHTML += "<div> <strong>Language: </strong>" + language + "</div>";
 
   }
 

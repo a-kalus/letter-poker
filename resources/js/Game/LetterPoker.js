@@ -168,18 +168,23 @@ LetterPoker = (function () {
             language = "de";
         }
         sock.emit("hosted", language, hostname);
-        gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
-            document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);
+         gameMenu.setOnStartGameListener(onStartGameClicked);
+       /* gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
+            document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);*/
+         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
     function onStartGameClicked() {
         sock.emit("startClicked", room);
-        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-        gameMenu.hideWaitRoom(document.getElementsByClassName("waitRoom")[0]);
-        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
     }
 
     function startNewGame(players, chips, dealerIndex, currentIndex) {
+        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+        gameMenu.hideWaitRoom(document.getElementsByClassName("waitRoom")[0]);
+        gameMenu.enableMenuButton(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
+        
+        
+        
         console.log("roomid =" + room);
         view.initPlayers(document.getElementsByClassName("seatouter"), players, chips, dealerIndex);
         onChangedPlayer(currentIndex);
@@ -201,8 +206,8 @@ LetterPoker = (function () {
     function onGameSelected(room) {
         var name = document.getElementById("joinGameName").value;
         
-        view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-
+        //view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
+         gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
         sock.emit("joined", room, name);
         //alert("Please wait for the host to start the game. This can take a couple of minutes.");
     }
@@ -228,7 +233,7 @@ LetterPoker = (function () {
 
         gameMenu = new LetterPoker.GameMenu(document.getElementById("createNewGameButton"), document.getElementById("openGameLobby"), document.getElementById("startGame"));
         gameMenu.init();
-        gameMenu.setOnStartGameListener(onStartGameClicked);
+       
         gameMenu.setCreateNewGameListener(createNewGame);
         gameMenu.setOnJoinGameListener(onJoinGameClicked);
         gameMenu.setOnGameClickedListener(onGameSelected);

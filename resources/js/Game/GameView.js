@@ -77,7 +77,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     }
 
     function updatePot(potView, pot) {
-        potView.innerHTML = "Pot: " + pot;
+        potView.innerHTML = "Pot: " + pot+"$";
     }
 
     function spreadPlayersOnTable(numberPl, playerView) {

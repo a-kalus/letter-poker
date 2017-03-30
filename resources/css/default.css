@@ -412,6 +412,7 @@ h1 {
     margin-top: 50px;
     margin-left: 600px;
     margin-right: auto;
+     visibility: hidden;
 }
 
 .waitRoom {

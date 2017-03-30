@@ -3,6 +3,9 @@
 var LetterPoker = LetterPoker || {};
 LetterPoker = (function () {
     "use strict";
+    
+    const MIN_PLAYERS = 2;
+    const MAX_PLAYERS =10;
     var sock = io();
     sock.on("id", onIdReceived);
     sock.on("updatePot", onPotUpdate);
@@ -41,6 +44,8 @@ LetterPoker = (function () {
 
     function onPlJoined(sumPlayers) {
         gameMenu.onPlJoined(sumPlayers);
+        if(sumPlayers==MIN_PLAYERS){console.log("allow start");gameMenu.allowStart();}
+        if(sumPlayers==MAX_PLAYERS){}
     }
 
     function receiveHand(hand) {
@@ -92,9 +97,6 @@ LetterPoker = (function () {
          console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
          return;
          }*/
-
-        /*local: */
-        //view.updatePot(document.getElementsByClassName("pot")[0], model.getPot());
         view.clearTimer();
     }
 
@@ -119,7 +121,6 @@ LetterPoker = (function () {
         if (m < 10) {
             m = "0" + m;
         }
-        //var s = date.getSeconds();
         view.updateActionAlert(document.getElementById("logInput"), h + ":" + m + " " + " - " + message);
     }
 
@@ -169,6 +170,7 @@ LetterPoker = (function () {
         }
         sock.emit("hosted", language, hostname);
          gameMenu.setOnStartGameListener(onStartGameClicked);
+        
        /* gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
             document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);*/
          gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
@@ -243,11 +245,6 @@ LetterPoker = (function () {
         gameController.setOnRaiseListener(onRaiseClicked);
         gameController.setOnFoldListener(onFoldClicked);
         gameController.setOnWordListener(onWordLogged);
-
-
-        // gameController.setOnLeaveGameListener(onLeaveGameClicked);
-        // gameController.setHideShowListener(onHideShowHand);
-        //if local: startNewGame(5, 1000, 'de');
 
     }
     //that.startNewGame = startNewGame

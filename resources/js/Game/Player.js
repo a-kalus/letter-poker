@@ -53,10 +53,9 @@ var Player = function (name, chips) {
     potContribution = 0;
     score =0;
     allIn = false;
-        //forcedAllIn = false;
     out = false;
+      
     if (getIfBroke()) {
-      console.log("Player is broke");
       out = true;
     }
     hand = ["","",],
@@ -72,19 +71,11 @@ var Player = function (name, chips) {
   function setlastPlayerToMove(lastToMove) {
     lastPlayerToMove = lastToMove;
   }
-  /*  
-    function forceAllIn(){
-        allIn= true;
-        forcedAllIn=true;
-    }
-*/
+
   function getAllIn() {
     return allIn;
   }
-   /* function getForcedAllIn() {
-        return forcedAllIn;
-    }
-    */
+
 
   function getChipStack() {
     return chipstack;
@@ -95,9 +86,6 @@ var Player = function (name, chips) {
   }
 
   function getIfOut() {
-        /*if (allIn) {
-            return true;
-        }*/
     return out;
   }
 
@@ -133,7 +121,6 @@ var Player = function (name, chips) {
     
   that.getName = getName;
   that.getAllIn = getAllIn;
-    //that.getForcedAllIn = getForcedAllIn
   that.getAmountBetted = getAmountBetted;
   that.getPotContribution = getPotContribution;
   that.setOut = setOut;

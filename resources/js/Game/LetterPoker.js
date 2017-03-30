@@ -94,10 +94,6 @@ LetterPoker = (function () {
 
     function onCheckClicked() {
         sock.emit("check", room, pos);
-        /* if (position != model.players.indexOf(model.getCurrentPlayer())) {
-         console.log("not your turn, turn of: " + model.players.indexOf(model.getCurrentPlayer()));
-         return;
-         }*/
         view.clearTimer();
     }
 

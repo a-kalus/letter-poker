@@ -13,7 +13,6 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
     quitGameClicked;
 
   function init() {
-        // hideShowButton.addEventListener("click", hideShowHand);
     raiseEl.addEventListener("click", onRaise);
     checkEl.addEventListener("click", onCheck);
     foldEl.addEventListener("click", onFold);
@@ -78,10 +77,6 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
     quitGameClicked = listener;
   }
 
-    // function setHideShowListener(listener){
-    //     onHideShowHand = listener;
-    // }
-
   function setOnRaiseListener(listener) {
     onRaiseClicked = listener;
   }
@@ -105,9 +100,7 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
 
   that.onQuitGame = onQuitGame;
   that.onQuitGameListener = onQuitGameListener;
-    // that.hideShowHand=hideShowHand;
   that.setGameStartedListener = setGameStartedListener;
-    // that.setHideShowListener=setHideShowListener;
   that.onRaise = onRaise;
   that.onCheck = onCheck;
   that.onFold = onFold;

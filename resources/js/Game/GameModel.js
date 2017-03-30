@@ -164,7 +164,7 @@ GameModel = function (dataProvider, language, chips, modelId) {
     function calcWinners(bettingPlayerIndexes) {
         var winningPlayersIndexes = [],
             highestWordValue = 0;
-        //TODO: nächste Schleife überflüssig?
+
         if (bettingPlayerIndexes.length == 1) {
             winningPlayersIndexes.push(bettingPlayerIndexes[0]);
             return winningPlayersIndexes;

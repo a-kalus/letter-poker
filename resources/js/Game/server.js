@@ -1,16 +1,16 @@
 /* eslint-env node */
-var app = require("express")();
-var exp = require("express");
-var http = require("http").Server(app);
-var io = require("socket.io")(http);
-var port = process.env.PORT || 3000;
-var path = require("path");
-var Player = require("./Player.js");
-var GameModel = require("./GameModel.js");
-var DataProvider = require("./../Data/DataProvider.js");
-var hosts = [];
-var games = [];
-var gamesStarted = 0;
+var app = require("express")(),
+    exp = require("express"),
+    http = require("http").Server(app),
+    io = require("socket.io")(http),
+    port = process.env.PORT || 3000,
+    path = require("path"),
+    Player = require("./Player.js"),
+    GameModel = require("./GameModel.js"),
+    DataProvider = require("./../Data/DataProvider.js"),
+    hosts = [],
+    games = ,
+    gamesStarted = 0;
 const MAX_PLAYERS =10,
       CHIPS_PER_PL=1000;
 
@@ -89,7 +89,6 @@ io.on("connection", function (socket) {
     });
 
     socket.on("quit", function (pos, room) {
-        //TODO: games[room] muss existieren
         if(games[room]===undefined){return;}
         if ((pos >= 0) && (room >= 0)) {
             games[room].onGameLeft(pos);

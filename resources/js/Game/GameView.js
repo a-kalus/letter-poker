@@ -206,7 +206,6 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     }
     
     function alertGameLost(){
-        console.log("looooooser");
         var alertEl=timeEl.cloneNode(false);
         timeEl.innerHTML="You loose...";
         timeEl.className="alert alert-danger";

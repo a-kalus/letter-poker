@@ -3,7 +3,7 @@
 
 LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, wordInputEl, decreaseInpEl, raiseInputEl, increaseInpEl, quitGameButton) {
   "use strict";
-
+  const RAISE_SCROLL_VAL=10;
   var that = {},
 
     onRaiseClicked,
@@ -21,12 +21,6 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
     decreaseInpEl.addEventListener("click", onInputDown);
     increaseInpEl.addEventListener("click", onInputUp);
   }
-    
-  function disableTurnButtons(){
-       // raiseEl.className = "btn btn-success btn-lg disabled no-click";
-        //checkEl.className += "btn btn-primary btn-lg disabled no-click";
-        //foldEl.className += "btn btn-danger btn-lg disabled no-click";
-  }
 
   function onQuitGame() {
     quitGameClicked();
@@ -35,15 +29,15 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
   function onInputUp() {
     var val = parseInt(raiseInputEl.value);
     if (Number.isInteger(val)) {
-      raiseInputEl.value = val + 10;
+      raiseInputEl.value = val + RAISE_SCROLL_VAL;
     }
   }
 
   function onInputDown() {
     var val = parseInt(raiseInputEl.value);
     if (Number.isInteger(val)) {
-      if ((val - 10) >= 5) {
-        raiseInputEl.value = val - 10;
+      if ((val - RAISE_SCROLL_VAL) >= 1) {
+        raiseInputEl.value = val - RAISE_SCROLL_VAL;
       }
     }
   }
@@ -93,14 +87,8 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
     onWordLogged = listener;
   }
 
-  function setGameStartedListener(listener) {
-        //onGameStarted = listener;
-
-  }
-
   that.onQuitGame = onQuitGame;
   that.onQuitGameListener = onQuitGameListener;
-  that.setGameStartedListener = setGameStartedListener;
   that.onRaise = onRaise;
   that.onCheck = onCheck;
   that.onFold = onFold;

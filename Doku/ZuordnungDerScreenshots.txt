@@ -1,0 +1,6 @@
+flop.png - Ein laufendes Spiel während der 2.Setzrunde
+lobby.png - der user wählt aus welchem Spiel er beitreten möchte
+showdown_deutsch.png - Es kommt zum showdown in der deutschen version. Der Spieler gibt sein Wort ein.
+start.png - der Startbildschirm
+win.png - der Spieler verbleibt als einziger und gewinnt den Pot.
+	Außerdem sind die jeweiligen Pokerhände zu sehen

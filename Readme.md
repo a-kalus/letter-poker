@@ -6,15 +6,15 @@ Das Spiel verläuft in vier Wettrunden, analog zu den Texas Hold’em Wettrunden
 
 ## Testing
 
-Die Anwendung ist derzeit unter http://132.199.139.24:23698/ spielbar.
+Die Anwendung ist unter http://132.199.139.24:23698/ spielbar.
 
-Um Letter Poker lokal zu testen, einfach das Repository clonen und folgendermaßen vorgehen:
+Um Letter Poker zu testen, einfach das Repository clonen und folgendermaßen vorgehen:
 
 npm install express
 npm install socket.io
 npm install xmlhttprequest
 
-per node server.js starten
+per Konsolenbefehl node --harmony server.js oder noder server.js starten
 
 ## Anforderungen 
 "express": "^4.15.2",

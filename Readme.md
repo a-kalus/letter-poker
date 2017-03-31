@@ -11,8 +11,11 @@ Die Anwendung ist derzeit unter http://132.199.139.24:23698/ spielbar.
 Um Letter Poker lokal zu testen, einfach das Repository clonen und folgendermaßen vorgehen:
 
 npm install express
+
 npm install socket.io
+
 npm install xmlhttprequest
+
 
 per node server.js starten
 

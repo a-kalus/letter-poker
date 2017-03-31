@@ -1,6 +1,3 @@
-/* eslint-env browser */
-/* global GameModel */
-
 var Player = function (name, chips) {
   "use strict";
   var that = {},

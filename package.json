@@ -17,7 +17,7 @@
        "start": "node server.js"
   },
     "engines": {
-    "node": "7.4.0"
+    "node": "6.9.2"
   },
   "repository": {
     "type": "git",

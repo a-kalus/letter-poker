@@ -16,6 +16,9 @@
     "test": "node server.js",
        "start": "node server.js"
   },
+    "engines": {
+    "node": "7.4.0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/UniRegensburg/letter-poker.git"

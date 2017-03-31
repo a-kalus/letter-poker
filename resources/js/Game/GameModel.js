@@ -298,7 +298,7 @@ var GameModel = function (dataProvider, language, chips, modelId) {
     onChipstackUpdated(modelId, currentPlayerIndex, players[currentPlayerIndex].getChipStack());
 
     if (raisedBlind > 0) {
-      sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CALL + parseInt(blind + raisedBlind));
+      sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CALL + parseInt(blind + raisedBlind)+ "$).");
     } else {
       sendMessage(modelId, players[currentPlayerIndex].getName() + STR_CHECK + parseInt(blind + raisedBlind) + "$).");
     }
@@ -812,10 +812,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
     sendGameOverAlert = listener;
   }
 
-  function setOnPreFlopListener(listener) {
-    onPreFlopped = listener;
-  }
-
   function setOnFlopListener(listener) {
     onFlopped = listener;
   }
@@ -847,7 +843,11 @@ var GameModel = function (dataProvider, language, chips, modelId) {
   function setShowTilesListener(listener) {
     showTiles = listener;
   }
-
+  /*
+  function setOnPreFlopListener(listener) {
+    onPreFlopped = listener;
+  }
+  */
   that.getDealerIndex = getDealerIndex;
   that.players = players;
   that.startGame = startGame;
@@ -864,7 +864,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
 
   that.setGameOverListener = setGameOverListener;
   that.setShowTilesListener = setShowTilesListener;
-  that.setOnPreFlopListener = setOnPreFlopListener;
   that.setOnFlopListener = setOnFlopListener;
   that.setOnTurnListener = setOnTurnListener;
   that.setOnRiverListener = setOnRiverListener;
@@ -874,6 +873,7 @@ var GameModel = function (dataProvider, language, chips, modelId) {
   that.setPlayersChipstackUpdatedListener = setPlayersChipstackUpdatedListener;
   that.setCurrentPlayerListener = setCurrentPlayerListener;
   that.setMessageListener = setMessageListener;
+  //that.setOnPreFlopListener = setOnPreFlopListener;
   return that;
 };
 module.exports = GameModel;

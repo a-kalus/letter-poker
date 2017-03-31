@@ -13,7 +13,7 @@ LetterPoker = (function () {
   sock.on("updatePot", onPotUpdate);
   sock.on("plJoined", onPlJoined);
   sock.on("start", startNewGame);
-  sock.on("preFlop", preFlop);
+  //sock.on("preFlop", preFlop);
   sock.on("flop", flop);
   sock.on("turn", turn);
   sock.on("river", river);
@@ -61,11 +61,11 @@ LetterPoker = (function () {
     view.displayHands(hands, document.getElementsByClassName("seatouter"));
 
   }
-
+/*
   function preFlop(hand) {
         //view.onHand(hand);
 
-  }
+  }*/
 
   function flop(community, flopScore) {
     view.onFlop(community, flopScore);

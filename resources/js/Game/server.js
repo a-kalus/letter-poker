@@ -103,12 +103,11 @@ io.on("connection", function (socket) {
 http.listen(port, function () {
   console.log("listening on *:" + port);
 });
-
+/*
 function preFlop(model) {
   io.to("room" + model.getModelId()).emit("preFlop", model.getCurrentPlayer().getHand(), model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1]));
-
 }
-
+*/
 function flop(model) {
   var flopScore = [model.getScoreForChar(model.getCommunity()[0]), model.getScoreForChar(model.getCommunity()[1]), model.getScoreForChar(model.getCommunity()[2]), ];
 
@@ -121,12 +120,10 @@ function turn(model) {
 }
 
 function river(model) {
-
   io.to("room" + model.getModelId()).emit("river", model.getCommunity(), model.getScoreForChar(model.getCommunity()[4]));
 }
 
 function showdown(modelId, bettingPls) {
-  console.log("showdown...");
   io.to("room" + modelId).emit("showdown", bettingPls);
 }
 
@@ -135,8 +132,6 @@ function showTiles(modelId, hands) {
 }
 
 function onChangedPlayer(model, currentPlayer) {
-    /*var hand = [model.getCurrentPlayer().getHand(),
-    model.getScoreForChar(model.getCurrentPlayer().getHand()[0]), model.getScoreForChar(model.getCurrentPlayer().getHand()[1])];*/
   io.to("room" + model.getModelId()).emit("changedPl", currentPlayer);
 
 }
@@ -196,7 +191,7 @@ function initModel(chipsPerPlayer, language) {
     model = new GameModel(dP, language, chipsPerPlayer, games.length);
 
   model.setShowTilesListener(showTiles);
-  model.setOnPreFlopListener(preFlop);
+  //model.setOnPreFlopListener(preFlop);
   model.setOnFlopListener(flop);
   model.setOnTurnListener(turn);
   model.setOnRiverListener(river);

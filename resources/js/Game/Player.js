@@ -26,8 +26,6 @@ var Player = function (name, chips) {
       amountBetted -= difference;
       potContribution -= difference;
     }
-        
-    console.log("amount betted: " + amountBetted);
     if (chipstack <= 0) {
       allIn = true;
             
@@ -72,7 +70,6 @@ var Player = function (name, chips) {
   function getAllIn() {
     return allIn;
   }
-
 
   function getChipStack() {
     return chipstack;

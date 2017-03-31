@@ -394,7 +394,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
     var wait = false,
       i;
     for (i = 0; i < getBettingPlayerIndexes().length; i++) {
-      console.log("player" + getBettingPlayerIndexes()[i] + "s word " + players[getBettingPlayerIndexes()[i]].getWord());
       if (players[getBettingPlayerIndexes()[i]].getWord() === "") {
         wait = true;
       }
@@ -482,7 +481,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
 
         win = (getWinForAllinPl(players[winners[i]]) + sidePot);
         if (win > pot) {
-          console.log("win " + win + " > " + "pot" + pot);
           win = pot;
         }
       }
@@ -525,7 +523,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
         }
       }
       if (runnerUps.length == 0) {
-        console.log("SidePot of " + sidePot + " remains in the pot");
       } else {
         pot = sidePot;
         dealWinners(calcWinners(runnerUps), STR_SIDEPOT_OF + sidePot + STR_SIDEPOT_TO);
@@ -540,10 +537,8 @@ var GameModel = function (dataProvider, language, chips, modelId) {
     var win = 0,
       i;
     for (i = 0; i < players.length; i++) {
-      console.log("Player " + i + " contributed " + players[i].getPotContribution());
       if (players[i].getPotContribution() > player.getPotContribution()) {
         win = win + player.getPotContribution();
-        console.log("becomes" + player.getPotContribution());
       } else {
         win = win + players[i].getPotContribution();
       }
@@ -616,8 +611,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
       if (playersIn != 0) {
         return getFirstPosition(playersIn - 1, firstPos);
       }
-      console.log("No player is in!");
-
     }
     return firstPos;
   }
@@ -625,7 +618,6 @@ var GameModel = function (dataProvider, language, chips, modelId) {
     //get index of the player who ends the round
   function getIndexOfFinalPlayer(index, iterations) {
     if (iterations > players.length) {
-      console.log("All players all in");
       allPlayersAllin = true;
       return index;
     }

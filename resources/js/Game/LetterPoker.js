@@ -169,9 +169,6 @@ LetterPoker = (function () {
     }
     sock.emit("hosted", language, hostname);
     gameMenu.setOnStartGameListener(onStartGameClicked);
-
-        /* gameMenu.newGameView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0],
-             document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0], hostname, language);*/
     gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
   }
 
@@ -193,7 +190,7 @@ LetterPoker = (function () {
 
   function quitGameClicked() {
     //view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
-    //view.hidePlayerNames(document.getElementsByClassName("seatouter")); //TODO raus?
+    //view.hidePlayerNames(document.getElementsByClassName("seatouter"));
     sock.emit("quit", pos, room);
     location.reload();
   }
@@ -204,8 +201,6 @@ LetterPoker = (function () {
 
   function onGameSelected(room) {
     var name = document.getElementById("joinGameName").value;
-
-        //view.changeScreen(document.getElementById("menu-screen"), document.getElementById("game-screen"), document.getElementById("quitGame"));
     gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
 
     sock.emit("joined", room, name);
@@ -216,7 +211,7 @@ LetterPoker = (function () {
   }
 
   function onWordTimeUp() {
-    onWordLogged("");
+    onWordLogged("(Time Out!)");
   }
 
   function onGameOver(won, id) {

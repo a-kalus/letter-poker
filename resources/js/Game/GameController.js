@@ -47,19 +47,16 @@ LetterPoker.GameController = function (raiseEl, checkEl, foldEl, logWordEl, word
     raiseInputEl.value = 10;
     if (raiseAmount > 0) {
       onRaiseClicked(raiseAmount);
-            //disableTurnButtons();
     }
 
   }
 
   function onCheck() {
     onCheckClicked();
-        //disableTurnButtons();
   }
 
   function onFold() {
     onFoldClicked();
-        //disableTurnButtons();
   }
 
   function onWord() {

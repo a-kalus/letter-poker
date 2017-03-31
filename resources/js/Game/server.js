@@ -29,12 +29,13 @@ io.on("connection", function (socket) {
       plNames = [],
       name=hostName;
     if(name===""){name="anon host";}
+    
     initModel(CHIPS_PER_PL, lang);
+    
     socket.emit("id", 0, hostId, name);
     socket.join(roomName);
     
     plNames.push(name);
-
     hosts.push([roomName, 1, lang, name, plNames, ]);
   });
 
@@ -161,19 +162,13 @@ function setupNewGameRound(model) {
 function sendMessage(roomId, message) {
   io.to("room" + roomId).emit("msg", message);
 }
-function sendGameOver(roomId, state, playerId) {
+function sendGameOver(roomId, state, playerId, pot) {
   io.to("room" + roomId).emit("gameOver", state, playerId);
+  io.to("room" + roomId).emit("updatePot",pot);
 }
 
 function startGameForRoomId(roomId) {
-  console.log("raum" + roomId);
-  var room = io.sockets.adapter.rooms["room" + roomId],
-    numberOfPlayers = room.length;
-
-  console.log("started game of " + numberOfPlayers);
-
         //remove from hosts array
-
   for (var i = 0; i < hosts.length; i++) {
     if (hosts[i][0] == "room" + roomId) {
       games[roomId].startGame(hosts[i][4]);

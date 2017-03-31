@@ -588,7 +588,7 @@ var GameModel = function (dataProvider, language, chips, modelId) {
   }
 
   function onGameOver(index, won) {
-    sendGameOverAlert(modelId, won, index);
+    sendGameOverAlert(modelId, won, index, pot);
     if (won) {
       sendMessage(modelId, STR_CONGRATS + players[index].getName() + STR_GAME_WON);
     } else {

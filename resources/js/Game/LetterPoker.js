@@ -209,7 +209,6 @@ LetterPoker = (function () {
     gameMenu.newWaitView(document.getElementById("newGameRound"), document.getElementById("openNameFormular"), document.getElementsByClassName("waitRoom")[0], document.getElementsByClassName("waitRoom")[0].getElementsByClassName("waitRoomElement")[0]);
 
     sock.emit("joined", room, name);
-        //alert("Please wait for the host to start the game. This can take a couple of minutes.");
   }
 
   function onTimeUp() {
@@ -222,11 +221,7 @@ LetterPoker = (function () {
 
   function onGameOver(won, id) {
     if (pos === id) {
-      if (won) {
-        view.alertGameWon();
-      } else {
-        view.alertGameLost();
-      }
+      view.alertGameOver(won);
     }
   }
 

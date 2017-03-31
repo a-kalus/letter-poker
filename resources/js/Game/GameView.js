@@ -6,8 +6,10 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
   var that = {},
     myTimer = 0,
     numberOfPlayers = 0;
-    
-  const STONE_DELAY=300;
+
+  const STONE_DELAY = 300,
+    WIN_MSG = "<span class='glyphicon glyphicon-star-empty' style='margin-right: 20px;'></span> You Win <span class='glyphicon glyphicon-star-empty'style='margin-left: 20px;'></span>",
+    LOSE_MSG = "Game Over";
 
   function setStoneLabel(stoneElement, letter, letterScore) {
     stoneElement.innerHTML = letter + "<sub>" + letterScore + "</sub>";
@@ -37,7 +39,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
   }
 
   function resetGameView(playerView, dealer) {
-    var i,z,y,x;
+    var i, z, y, x;
     for (i = 0; i < playerView.length; i++) {
       playerView["seat" + i].getElementsByClassName("seat")[0].style.background = "var(--poker-brown)";
     }
@@ -193,25 +195,23 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
 
   function clearTimer() {
     if (myTimer != 0) {
-      console.log("clear" + myTimer);
       clearInterval(myTimer);
       myTimer = 0;
     }
     timeEl.style.visibility = "hidden";
   }
 
-  function alertGameWon() {
-    timeEl.innerHTML = "<span class='glyphicon glyphicon-star-empty'></span> You Win <span class='glyphicon glyphicon-star-empty'></span>";
-    timeEl.className = "alert alert-warning";
+  function alertGameOver(won) {
+    var clone = timeEl.cloneNode(false);
+    if (won === true) {
+      timeEl.innerHTML = WIN_MSG;
+      timeEl.className = "alert alert-warning";
+    } else {
+      timeEl.innerHTML = LOSE_MSG;
+      timeEl.className = "alert alert-danger";
+    }
     timeEl.style.visibility = "visible";
-  }
-
-  function alertGameLost() {
-    var alertEl = timeEl.cloneNode(false);
-    timeEl.innerHTML = "You loose...";
-    timeEl.className = "alert alert-danger";
-    timeEl.style.visibility = "visible";
-    timeEl = alertEl;
+    timeEl = clone;
   }
 
   function enableButton(button) {
@@ -251,8 +251,7 @@ LetterPoker.GameView = function (communityStackView, handView, timeEl) {
     }
   }
 
-  that.alertGameWon = alertGameWon;
-  that.alertGameLost = alertGameLost;
+  that.alertGameOver = alertGameOver;
   that.hidePlayerNames = hidePlayerNames;
   that.changeScreen = changeScreen;
   that.disableButton = disableButton;
